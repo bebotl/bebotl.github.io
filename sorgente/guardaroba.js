@@ -10,7 +10,6 @@ await p.click('#a-chiudi');await p.waitForTimeout(1500);console.log(await p.text
 await p.evaluate(()=>{const P=__bebo.P();P.posto='casa';for(const[d,x]of[['tappeto','tappeto'],['pianta','pianta'],['parete','poster'],['luci','luci'],['libreria','libreria'],['casa','acquario']]){P.premi.push(x);P.addosso[d]=x}P.vita.x={giocoso:6};__bebo.B.prossima=Date.now()+1e7;__bebo.B.tx=100});await p.waitForTimeout(9500);console.log(await p.textContent('#fum'));await f();
 await p.click('#scatta');await p.waitForTimeout(900);console.log(await p.textContent('#toast'));
 for(let i=0;i<4;i++){await p.waitForTimeout(6000);if(i%2)await f();console.log(await p.textContent('#fum'))}
-await p.click('#schede [data-sez="cura"]');await p.waitForTimeout(300);await p.click('#c-diario');await p.waitForTimeout(600);await p.evaluate(()=>document.querySelector('.fotine').scrollIntoView({block:'center'}));await f();await p.click('.fotine button');await p.waitForTimeout(300);await f();await p.click('#fo-chiudi');
-await p.evaluate(()=>{const P=__bebo.P();P.addosso={};P.posto='giardino'});await p.click('#pchiudi');
+await p.evaluate(()=>{const P=__bebo.P();P.addosso={};P.posto='giardino'});
 for(const x of['carnevale','pasqua','zucche','capodanno','comple']){await p.evaluate(x=>{__bebo.B.festaProva=x==='comple'?'':x;__bebo.B.compleProva=x==='comple'},x);await p.waitForTimeout(700);await f()}
 console.log('foto KB',await p.evaluate(()=>Math.round(Object.entries(localStorage).filter(([k])=>k.startsWith('bebo-foto')).reduce((a,[,v])=>a+v.length,0)/1024)));console.log(n);await b.close()})()
