@@ -265,7 +265,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <h4>Un segno sulla nuca</h4>
   <p>Quando si gira, sulla nuca si vede un piccolo segno a spirale con scritto <b>N°1</b>. Bedo dice che c'era già quando l'ha montato… e nessuno sa chi ce l'abbia messo.</p>
   <p style="text-align:center;font-style:italic;font-size:21px;margin-top:22px">… ma questa è tutta fantasia.</p>
-  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 56 del 21/12/2026</p>
+  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 57 del 21/12/2026</p>
 </article></div>
 <div id="riciclo" hidden role="dialog" aria-label="Raccolta differenziata"><div>
   <div class="qt"><span id="r-punti">Rifiuto 1 di 6</span><button class="x" type="button" id="r-chiudi" aria-label="Chiudi">✕</button></div>
@@ -326,7 +326,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <section class="gruppo"><h3>Aiuto e informazioni</h3>
       <details><summary>Come si gioca</summary><ul><li>Tocca BeBotl per farlo parlare.</li><li>Prendilo con il dito per spostarlo.</li><li>Striscia il dito nel cielo per far soffiare il vento.</li><li>Se non lo tocchi per 2 minuti, si addormenta.</li><li>Fame, energia, allegria e pulizia scendono anche quando l'app è chiusa: ricordati di lui!</li></ul></details>
       <details><summary>La tua storia con BeBotl</summary><p id="eta"></p></details>
-      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 56 del 21/12/2026</b></p></section></div>
+      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 57 del 21/12/2026</b></p></section></div>
   <div class="tasti" id="tasti" hidden></div>
 </div>
 <nav id="schede" aria-label="Sezioni">
@@ -361,13 +361,7 @@ let ctx=null;const buf={},inCarico={};window.__bebo={get ctx(){return ctx},rompi
 function avvisoAudio(m){statoEl.textContent="Voce: "+m;setTimeout(()=>{statoEl.textContent=NOMI[B.umore]||""},4000)}
 function carica(p){const n=p.replace(/ /g,"-");if(buf[n])return Promise.resolve(buf[n]);return inCarico[n]||(inCarico[n]=fetch("voce-"+n+".mp3").then(r=>{if(!r.ok)throw new Error("file "+n+" "+r.status);return r.arrayBuffer()}).then(ab=>new Promise((ok,ko)=>ctx.decodeAudioData(ab,ok,ko))).then(b=>(buf[n]=b)).catch(e=>{delete inCarico[n];throw e}))}
 /* ---------- suoni fatti al momento, senza file (BEDO 21/12/2026: "manca il sonoro") ----------
-   borbotta: la vocina da robottino quando il fumetto e' in italiano e non c'e' la voce registrata */
-let borbT=0,ultimoBorb=0;
-function borbotta(t){if(!ctx||!voce||!sbloccato||P.nanna||B.umore==="dorme"||!voceSpontaneaOk()||Date.now()-ultimoBorb<1200)return;if(typeof P==="object"&&P.compiti&&P.compiti.fase==="studio")return;ultimoBorb=Date.now();
-  try{const sil=(t.toLowerCase().match(/[^aeiouàèéìòù]*[aeiouàèéìòù]+/g)||["o"]).slice(0,11),dom=/\?\s*$/.test(t);let x=ctx.currentTime+.03;const F0={a:430,e:500,i:590,o:380,u:340};
-   sil.forEach((q,i)=>{const v=q.slice(-1).normalize("NFD")[0],f=(F0[v]||430)*(1+.05*Math.sin(i*2.1))*(dom&&i===sil.length-1?1.35:i===sil.length-1?.88:1),d=.085+(i%3===0?.03:0),o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),bp=ctx.createBiquadFilter();
-     o.type="square";o2.type="triangle";o.frequency.setValueAtTime(f*.93,x);o.frequency.linearRampToValueAtTime(f*1.07,x+d);o2.frequency.setValueAtTime(f*2,x);o2.frequency.linearRampToValueAtTime(f*2.1,x+d);bp.type="bandpass";bp.frequency.value=f*2.4;bp.Q.value=1.1;
-     g.gain.setValueAtTime(0,x);g.gain.linearRampToValueAtTime(.1,x+.014);g.gain.setValueAtTime(.1,x+d*.6);g.gain.linearRampToValueAtTime(0,x+d);o.connect(bp);o2.connect(bp);bp.connect(g);g.connect(ctx.destination);o.start(x);o2.start(x);o.stop(x+d+.02);o2.stop(x+d+.02);x+=d+.022+(/[,.!?…:]/.test(t[0])?0:0)})}catch(e){}}
+   La vocina "bip bip" che accompagnava i fumetti in italiano e' stata tolta (BEDO: fastidiosa). Restano le parole registrate in ocramese */
 let rumoreBuf=null;function rumore(){if(!rumoreBuf){const n=ctx.sampleRate*2;rumoreBuf=ctx.createBuffer(1,n,ctx.sampleRate);const d=rumoreBuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}const s=ctx.createBufferSource();s.buffer=rumoreBuf;s.loop=true;return s}
 const suoniOk=()=>ctx&&voce&&sbloccato&&ctx.state==="running"&&!document.hidden&&!(P.compiti&&P.compiti.fase==="studio");
 /* colpo breve di rumore filtrato: schizzi, pagine, starnuti */
@@ -397,7 +391,7 @@ setInterval(()=>{try{sottofondo()}catch(e){}},150);
 document.addEventListener("click",e=>{if(e.target.closest("button")&&suoniOk())tono(520,760,.06,.05)},true);
 /* BEDO 21/12/2026: "cualli" si sente come "Wally": non si dice piu' a voce, al suo posto altre parole sue */
 const AL_POSTO={cualli:"quema","cualli-cualli":"ahuiyac"};
-async function suona(lista){if(lista.length)clearTimeout(borbT);lista=[...new Set(lista.map(p=>AL_POSTO[p]||p))];if(!ctx)return;try{if(ctx.state!=="running")await Promise.race([ctx.resume(),new Promise(r=>setTimeout(r,500))])}catch(e){}let t=ctx.currentTime+.03;for(const p of lista){try{const b=await carica(p);t=Math.max(t,ctx.currentTime+.02);const s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(t);t+=b.duration+.22}catch(e){avvisoAudio("non riesco a suonare ("+(e.message||e)+")");break}}}
+async function suona(lista){lista=[...new Set(lista.map(p=>AL_POSTO[p]||p))];if(!ctx)return;try{if(ctx.state!=="running")await Promise.race([ctx.resume(),new Promise(r=>setTimeout(r,500))])}catch(e){}let t=ctx.currentTime+.03;for(const p of lista){try{const b=await carica(p);t=Math.max(t,ctx.currentTime+.02);const s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(t);t+=b.duration+.22}catch(e){avvisoAudio("non riesco a suonare ("+(e.message||e)+")");break}}}
 /* BEDO: interattivo ma non fastidioso. La voce parte sempre se l'hai appena toccato; da solo parla a voce solo se lo stai usando,
    mai di notte (21:30-8) e mai in modalita' tranquilla. Altrimenti solo il fumetto. */
 function modo(){return P.modo||"normale"}
@@ -440,7 +434,7 @@ function luce(){const e=emo();let[col,vel]=PANCIA[e]||PANCIA.normale;if(!col)col
 function tempoLettura(t,sec){const n=String(t).trim().split(/\s+/).length;return Math.min(16,Math.max(sec||4.5,2.5+n*.5))}
 function scriviFum(t){fum.textContent=t;fum.classList.toggle("lungo",t.length>44)}
 function codaFum(cx){const w=fum.offsetWidth,h=fum.offsetHeight;let dy=0;if(!fum.classList.contains("lungo")){cx=Math.max(w*.16,Math.min(w*.84-22,cx));const u=Math.min(.95,Math.abs((cx+11-w/2)/(w/2)));dy=h/2*(1-Math.sqrt(1-u*u))}else cx=Math.max(20,Math.min(w-46,cx));fum.style.setProperty("--cx",cx+"px");fum.style.setProperty("--cy",(dy-14)+"px")}
-function fumetto(txt,secondi){if(B.fermo&&Date.now()<B.fermo)return;txt=adatta(txt);B.testo=txt;B.testoFine=Date.now()+tempoLettura(txt,secondi)*1000;clearTimeout(borbT);{const io=italiano(txt);borbT=setTimeout(()=>borbotta(io),70)}scriviFum(colNome(italiano(txt)));fum.classList.add("su")}
+function fumetto(txt,secondi){if(B.fermo&&Date.now()<B.fermo)return;txt=adatta(txt);B.testo=txt;B.testoFine=Date.now()+tempoLettura(txt,secondi)*1000;scriviFum(colNome(italiano(txt)));fum.classList.add("su")}
 function frase(txt,forza){txt=adatta(txt);fumetto(txt);B.parla=Math.max(B.parla,14);dici(parole(txt),forza)}
 function umore(u,sec){B.umore=u;B.fine=sec?Date.now()+sec*1000:0;statoEl.textContent=NOMI[u]||u}
 
