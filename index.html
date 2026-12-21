@@ -208,7 +208,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <div class="psez" data-sez="parole"><div class="voc" id="voc"></div><h3>Ufficio (per provare gli avvisi)</h3><div class="tasti" id="s-ufficio"></div>
     <h3>Quanto parla BeBotl?</h3><div class="modi" id="modi"><button data-m="tranquillo">Tranquillo</button><button data-m="normale">Normale</button><button data-m="chiacchierone">Chiacchierone</button></div><p class="modonota" id="modonota"></p>
     <h3>Come ti chiama BeBotl?</h3><div class="nomebox"><input id="nome" type="text" maxlength="20" placeholder="Il tuo nome (es. Bertina)" autocomplete="off"><button id="nome-ok" type="button">Salva</button></div>
-    <p id="eta"></p><p class="nota">Tocca BeBotl per farlo parlare, oppure prendilo con il dito e spostalo. Se non lo tocchi per 2 minuti si addormenta. Fame, energia, allegria e pulizia scendono anche quando la pagina è chiusa: ricordati di lui! Sono salvate su questo telefono. <b id="ver">Versione 41 del 21/12/2026</b></p></div>
+    <p id="eta"></p><p class="nota">Tocca BeBotl per farlo parlare, oppure prendilo con il dito e spostalo. Se non lo tocchi per 2 minuti si addormenta. Fame, energia, allegria e pulizia scendono anche quando la pagina è chiusa: ricordati di lui! Sono salvate su questo telefono. <b id="ver">Versione 42 del 21/12/2026</b></p></div>
   <div class="tasti" id="tasti" hidden></div>
 </div>
 <nav id="schede" aria-label="Sezioni">
@@ -326,7 +326,7 @@ function dormi(){umore("dorme");fumetto("Yohualtl...",2.5);verso("sbadiglio")}
 // la voce si sblocca da sola al primo tocco in qualunque punto
 for(const ev of ["pointerdown","touchend","click"])document.addEventListener(ev,()=>sblocca(),{capture:true,passive:true});
 setTimeout(()=>{B.ultimoTocco=Date.now();if(P.nanna||B.umore==="dorme"){umore("dorme");return}umore("felice",3);B.saluta=30;if(ASSENZA>3*36e5){const m=STATB.map(([k2])=>[k2,P[k2]]).sort((a,b)=>a[1]-b[1])[0];fumetto("Niltze"+tu()+"! Sei tornato, mi sei mancato!"+(m[1]<35?{pancia:" Ho tanta fame…",energia:" Sono stanco…",allegria:" Mi sono annoiato…",pulizia:" Sono tutto sporco…",fiori:" I fiori hanno sete!"}[m[0]]:""),4.5)}else fumetto("Niltze"+tu()+"! "+salutoGiusto()+" Quen tinemi?",3.5);B.parla=12},700);
-cv.addEventListener("click",e=>{if(B.noClick){B.noClick=false;return}sblocca();B.ultimoTocco=Date.now();
+cv.addEventListener("click",e=>{if(B.noClick){B.noClick=false;return}if(CURA)return;sblocca();B.ultimoTocco=Date.now();
   if(B.smontato&&!B.gioco){rimonta();P.allegria=lim(P.allegria+2);return}
   if(B.gioco){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const i=B.gioco.stelle.findIndex(s=>Math.hypot(s.x-x,s.y-y)<34);if(i>=0){const s=B.gioco.stelle.splice(i,1)[0];B.gioco.punti++;B.vy=-4;for(let j=0;j<10;j++)B.coriandoli.push({x:s.x,y:s.y,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3,c:"#FFE066"});if(B.gioco.punti%3===0){fumetto("Ahuiyac!",1.2);B.parla=6}}return}
   if(B.svegliando)return;if(P.nanna){nanna(false);disegnaBarre();return}
@@ -380,7 +380,7 @@ document.getElementById("p-no").addEventListener("click",()=>{chiudiProposta(600
 setInterval(()=>{const now=Date.now();
   if(PROP){const r=fum.getBoundingClientRect(),pr=palco.getBoundingClientRect();propEl.style.left=Math.max(8,r.left-pr.left+r.width/2-80)+"px";propEl.style.top=(r.bottom-pr.top+22)+"px";
     if(now>PROP.fino||B.att||B.gioco||P.nanna||B.uovo)chiudiProposta(480000*fattore());return}
-  const attivo=now-B.ultimoTocco<90000,libero=!B.att&&!B.mossa&&!B.gioco&&!P.nanna&&!B.tel&&!B.chiuso&&!B.svegliando&&B.umore==="normale"&&pannello.hidden&&storia.hidden&&domEl.hidden&&quizEl.hidden&&riciEl.hidden&&!B.testo;
+  const attivo=now-B.ultimoTocco<90000,libero=!B.att&&!B.mossa&&!B.gioco&&!P.nanna&&!B.tel&&!B.chiuso&&!B.svegliando&&B.umore==="normale"&&pannello.hidden&&storia.hidden&&domEl.hidden&&quizEl.hidden&&riciEl.hidden&&!B.testo&&!CURA;
   if(attivo&&libero&&now>prossProposta&&modo()!=="tranquillo")proponi()},250);
 function carezza(){const now=Date.now();P.allegria=lim(P.allegria+3);umore("felice",2.5);B.vy=0;
   if(now-ultimaCarezza<5000){fumetto(pick(["Mmm… ancora!","Che bello… mmm","Ihih, mi piace!"]),2);B.parla=5}
@@ -443,8 +443,35 @@ function rispostaTocco(){const now=Date.now();tocchi=tocchi.filter(x=>now-x<6000
   umore("felice",2.5);frase(pick(op),true)}
 function mangia(k){const v=CIBI[k];sveglia();if(P.pancia>92){umore("normale");frase("Ayyo! Basta tlacualli! Cualli!",true);return}
   B.cibo={k,fine:Date.now()+2800};B.ultimoCibo=Date.now();P.pancia=lim(P.pancia+v.p);P.energia=lim(P.energia+v.e);P.allegria=lim(P.allegria+v.a);umore("felice",3);frase((k.charAt(0).toUpperCase()+k.slice(1))+"! Gnam gnam!",true)}
-function lava(){sveglia();B.bolle=[];for(let i=0;i<40;i++)B.bolle.push({x:B.x+(Math.random()-.5)*30*k,y:G-Math.random()*60*k,r:(2+Math.random()*4)*k/3,v:.3+Math.random()*.6});P.pulizia=100;P.allegria=lim(P.allegria+4);umore("felice",3.5);frase("Atl! Ahuiyac!",true)}
-function coccole(){sveglia();P.allegria=lim(P.allegria+12);B.saluta=30;umore("felice",3);for(let i=0;i<8;i++)B.coriandoli.push({x:B.x+(Math.random()-.5)*40*k/3,y:G-55*k,vx:(Math.random()-.5)*.8,vy:-.8-Math.random()*.6,c:"#FF6FA8",cuore:1});frase("Tlazohcamati"+tu(.7)+"! Cualli-cualli!",true)}
+/* ---------- lavarlo e fargli le coccole con il dito (BEDO 21/12/2026) ----------
+   Si strofina BeBotl con il dito per qualche secondo (al massimo una decina) finche' arriva al 100%.
+   Intanto fa versi di piacere, senza fumetto. */
+let CURA=null;
+function iniziaCura(tipo){sveglia();sblocca();fermaScena();if(P.nanna)nanna(false);if(!pannello.hidden)chiudiPannello();
+  CURA={tipo,ultimo:0,prog:0,fine:Date.now()+20000,prossSuono:0,toccato:false};B.prossima=Date.now()+1e9;B.tx=B.x;
+  fum.classList.remove("su");B.testo=null;umore("normale");statoEl.textContent=tipo==="lava"?"Strofinalo con il dito!":"Accarezzalo con il dito!"}
+function fusa(acuta){if(!ctx||!voce||!sbloccato||B.tel)return;try{const t=ctx.currentTime+.02,o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter(),l=ctx.createOscillator(),lg=ctx.createGain();
+  const base=(acuta?330:230)*(.9+Math.random()*.25),d=.55+Math.random()*.35;o.type="triangle";o.frequency.setValueAtTime(base,t);o.frequency.linearRampToValueAtTime(base*1.22,t+d*.35);o.frequency.linearRampToValueAtTime(base*.92,t+d);
+  l.frequency.value=acuta?9:6;lg.gain.value=base*.035;l.connect(lg);lg.connect(o.frequency);f.type="lowpass";f.frequency.value=1500;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.07);g.gain.linearRampToValueAtTime(.13,t+d*.7);g.gain.linearRampToValueAtTime(0,t+d);
+  o.connect(f);f.connect(g);g.connect(ctx.destination);o.start(t);l.start(t);o.stop(t+d+.05);l.stop(t+d+.05)}catch(e){}}
+function strofina(x,y){if(!CURA)return;const now=Date.now(),cy=G+B.y-32*k;if(Math.hypot(x-B.x,(y-cy)*.8)>38*k)return;
+  const dt=CURA.ultimo?Math.min(120,now-CURA.ultimo):0;CURA.ultimo=now;CURA.toccato=true;CURA.prog+=dt;CURA.fine=now+15000;B.ultimoTocco=now;B.tx=B.x;
+  const chiave=CURA.tipo==="lava"?"pulizia":"allegria",v=Math.min(100,P[chiave]+dt/1000*9);P[chiave]=v;
+  if(CURA.tipo==="lava"){if(Math.random()<.55)(B.bolle=B.bolle||[]).push({x:x+rnd(-8,8),y:y+rnd(-8,8),r:(2+Math.random()*4)*k/3,v:.15+Math.random()*.35})}
+  else if(Math.random()<.1)B.coriandoli.push({x,y,vx:rnd(-.4,.4),vy:-.5-Math.random()*.5,c:"#FF6FA8",cuore:1});
+  if(B.umore!=="felice"||B.fine-now<600)umore("felice",1.5);statoEl.textContent=(CURA.tipo==="lava"?"Pulizia ":"Allegria ")+Math.round(v)+"%";
+  if(now>CURA.prossSuono){CURA.prossSuono=now+rnd(650,1050);if(Math.random()<.15)verso("risatina");else fusa(CURA.tipo==="lava")}
+  if(!CURA.barre||now-CURA.barre>300){CURA.barre=now;disegnaBarre()}
+  if(v>=100&&CURA.prog>=3000)fineCura(true)}
+function fineCura(ok){const t=CURA.tipo;CURA=null;if(B.dito){B.noClick=true;setTimeout(()=>{B.noClick=false},1500)}B.prossima=Date.now()+8000;disegnaBarre();salva();if(!ok){umore("normale");return}
+  if(t==="lava"){B.bolle=B.bolle||[];for(let i=0;i<30;i++)B.bolle.push({x:B.x+(Math.random()-.5)*30*k,y:G-Math.random()*60*k,r:(2+Math.random()*4)*k/3,v:.3+Math.random()*.6});P.allegria=lim(P.allegria+4);umore("felice",3.5);frase("Atl! Ahuiyac! Che pulito!",true)}
+  else{B.saluta=30;umore("felice",3);for(let i=0;i<8;i++)B.coriandoli.push({x:B.x+(Math.random()-.5)*40*k/3,y:G-55*k,vx:(Math.random()-.5)*.8,vy:-.8-Math.random()*.6,c:"#FF6FA8",cuore:1});frase("Tlazohcamati"+tu(.7)+"! Cualli-cualli!",true)}
+  disegnaBarre()}
+function disegnaCura(){if(!CURA)return;if(Date.now()>CURA.fine){fineCura(CURA.toccato&&CURA.prog>1500);return}
+  if(!CURA.toccato){const q=(Date.now()%1600)/1600,dx=Math.sin(q*Math.PI*2)*18*k/3;c.save();c.font=Math.round(30*k/3)+"px sans-serif";c.textAlign="center";c.globalAlpha=.9;c.fillText(CURA.tipo==="lava"?"👆🧽":"👆",B.x+dx+20*k/3,G+B.y-20*k);c.restore()}}
+function lava(){if(P.pulizia>=99.5){sveglia();umore("felice",2);frase("Sono già pulitissimo! Guarda come brillo!",true);return}iniziaCura("lava")}
+function coccole(){iniziaCura("coccole")}
 function nanna(si){const eraUovo=P.nannaUovo;P.nanna=si;etichettaNanna();if(si){P.nannaUovo=true;fermaScena();umore("dorme");fumetto("Yohualtl...",2.5);verso("sbadiglio")}else{P.nannaUovo=false;risveglio()}salva()}
 /* si sveglia piano: apre gli occhi, sbadiglia, si alza lento, inciampa, sbaglia il saluto e poi saluta giusto */
 function salutoGiusto(){const h=new Date().getHours();return h>=5&&h<12?"Buongiorno!":h<18?"Buon pomeriggio!":h<22?"Buonasera!":"Ma è ancora notte!"}
@@ -584,11 +611,12 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&!storia.hidden)chiudiStoria(
 /* ---------- prendilo con il dito e spostalo; gli occhi seguono il dito ---------- */
 function puntoPalco(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
 cv.addEventListener("pointerdown",e=>{const[x,y]=puntoPalco(e);B.guarda={x,y,fino:Date.now()+3000};
+  if(CURA){B.dito=true;CURA.ultimo=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}strofina(x,y);return}
   if(B.gioco||P.nanna||B.umore==="dorme"||B.smontato||B.mossa)return;if(Math.hypot(x-B.x,y-(G+B.y-32*k))<30*k){B.drag={x0:x,y0:y,mosso:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}}});
-cv.addEventListener("pointermove",e=>{const[x,y]=puntoPalco(e);B.guarda={x,y,fino:Date.now()+3000};const d=B.drag;if(!d)return;
+cv.addEventListener("pointermove",e=>{const[x,y]=puntoPalco(e);B.guarda={x,y,fino:Date.now()+3000};if(CURA){if(B.dito)strofina(x,y);return}const d=B.drag;if(!d)return;
   if(!d.mosso&&Math.hypot(x-d.x0,y-d.y0)>10){d.mosso=true;B.preso=true;fermaScena();sblocca();fumetto(pick(["Wiii!","Ayyo! Wiii!","Tlein?!"]),1.8);B.parla=6}
   if(d.mosso){B.x=Math.max(20,Math.min(W-20,x));B.tx=B.x;B.y=Math.min(0,y+40*k-G);B.vy=0}});
-function lascia(){const d=B.drag;B.drag=null;if(d&&d.mosso){B.preso=false;B.noClick=true;B.vy=0;B.ultimoTocco=Date.now();setTimeout(()=>{B.noClick=false},400)}}
+function lascia(){B.dito=false;if(CURA)CURA.ultimo=0;const d=B.drag;B.drag=null;if(d&&d.mosso){B.preso=false;B.noClick=true;B.vy=0;B.ultimoTocco=Date.now();setTimeout(()=>{B.noClick=false},400)}}
 cv.addEventListener("pointerup",lascia);cv.addEventListener("pointercancel",lascia);
 
 /* ---------- disegno ---------- */
@@ -1210,7 +1238,7 @@ function effetti(){
   // cuoricini quando saluta
 }
 
-function posFumetto(){if(!fum.classList.contains("su"))return;const r=fum.getBoundingClientRect(),w=r.width,h=r.height;const destra=B.x<W*.55;let x=destra?B.x+14*k:B.x-14*k-w;x=Math.max(6,Math.min(W-w-6,x));let y=G+B.y-62*k-h-6;y=Math.max(6,y);for(const id of["riciclo","quiz"]){const el=document.getElementById(id);if(el&&!el.hidden){const sb=el.firstElementChild.getBoundingClientRect().bottom-palco.getBoundingClientRect().top;if(y<sb+10)y=sb+10}}fum.style.left=x+"px";fum.style.top=y+"px";const cx=Math.max(14,Math.min(w-30,B.x-x-6));fum.style.setProperty("--cx",cx+"px")}
+function posFumetto(){if(!fum.classList.contains("su"))return;const r=fum.getBoundingClientRect(),w=r.width,h=r.height;const destra=B.x<W*.55;let x=destra?B.x+14*k:B.x-14*k-w;x=Math.max(6,Math.min(W-w-6,x));/* fumetto fermo: non segue i salti, e in orizzontale si sposta piano (BEDO 21/12) */const yb=B.preso?B.y:Math.max(0,B.y)*0;let y=G+yb-62*k-h-6;if(fum._x!=null&&fum._t===B.testo){const dx=x-fum._x;x=Math.abs(dx)<40?fum._x:fum._x+dx*.06}fum._x=x;fum._t=B.testo;y=Math.max(6,y);for(const id of["riciclo","quiz"]){const el=document.getElementById(id);if(el&&!el.hidden){const sb=el.firstElementChild.getBoundingClientRect().bottom-palco.getBoundingClientRect().top;if(y<sb+10)y=sb+10}}fum.style.left=x+"px";fum.style.top=y+"px";const cx=Math.max(14,Math.min(w-30,B.x-x-6));fum.style.setProperty("--cx",cx+"px")}
 
 // Il tempo va come sul PC: un "passo" di BeBotl = 70 millesimi di secondo, qualunque sia lo schermo (60 o 120 Hz).
 let t0=null,tPrec=null,nPasso=0,F=1;
@@ -1255,11 +1283,11 @@ function passo(ts){
   if(B.y<0)B.saltoOk=0;
   if(!B.preso&&!B.volo){B.vy+=.3*F;B.y+=B.vy*F;if(B.y>0){B.y=0;B.saltoOk=0;if(B.vy>2)B.hrv=(B.hrv||0)+(Math.random()<.5?-1:1)*B.vy*.006;if(B.vy>3&&B.pose){B.pose.sq=Math.min(1,B.vy/8);if(B.vy>7){fumetto("Pataplotl!",1.6);B.parla=5}}B.vy=B.umore==="festa"?-3.5-Math.random()*1.5:0}}
   c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
-  sfondo();robot();effetti();posFumetto();
+  sfondo();robot();effetti();disegnaCura();posFumetto();
   requestAnimationFrame(passo);
 }
 requestAnimationFrame(passo);
-window.__bebo.prova=(t,pos)=>{if(pos)P.posto=pos;fermaScena();const A=ATT[t],x={tipo:t,inizio:Date.now(),dur:A.dur};B.att=x;A.avvio(x)};window.__bebo.meteo=meteo;window.__bebo.MONDO=MONDO;
+window.__bebo.prova=(t,pos)=>{if(pos)P.posto=pos;fermaScena();const A=ATT[t],x={tipo:t,inizio:Date.now(),dur:A.dur};B.att=x;A.avvio(x)};window.__bebo.meteo=meteo;window.__bebo.centro=()=>({x:B.x,y:G+B.y-32*k,cura:CURA&&CURA.tipo,P});window.__bebo.MONDO=MONDO;
 }
 </script>
 <script>if("serviceWorker"in navigator){const avevaSW=!!navigator.serviceWorker.controller;addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update()})}).catch(()=>{}));navigator.serviceWorker.addEventListener("controllerchange",()=>{if(avevaSW&&!window.__rl){window.__rl=1;location.reload()}})}</script>
