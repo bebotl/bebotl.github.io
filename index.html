@@ -83,7 +83,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #proposta button.si{background:#FFC107}
 #riciclo{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 64px);z-index:21;display:flex;justify-content:center;padding:0 8px}#riciclo[hidden]{display:none}
 #riciclo>div{background:var(--card);color:var(--ink);width:min(720px,100%);border-radius:20px;padding:10px 14px 14px;box-shadow:0 -10px 30px rgba(0,0,0,.35);text-align:center}
-#riciclo .ro{font-size:46px;line-height:1.1}#riciclo .rn{font:800 20px Nunito,sans-serif;margin:0}#riciclo .ri{font-size:14px;min-height:2.6em;margin:4px 0 8px;opacity:.85}
+#riciclo .ro{font-size:38px;line-height:1.1}#riciclo .rn{font:800 20px Nunito,sans-serif;margin:0}#riciclo .ri{font-size:14px;min-height:2.6em;margin:4px 0 8px;opacity:.85}
 #r-bidoni{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#r-bidoni button{display:flex;align-items:center;gap:6px;justify-content:center;font:800 13px/1.1 Nunito,sans-serif;padding:10px 4px;border-radius:12px;border:2px solid var(--c);background:transparent;color:var(--ink);cursor:pointer}
 #r-bidoni button i{width:12px;height:14px;border-radius:3px;background:var(--c);flex:none}#r-bidoni button.ok{background:#43A047;border-color:#43A047;color:#fff}#r-bidoni button.no{background:#E53935;border-color:#E53935;color:#fff}
 #riciclo .qt{display:flex;justify-content:space-between;align-items:center;font:800 15px Nunito,sans-serif;opacity:.85}#riciclo .x{width:40px;height:40px;border-radius:20px;border:0;background:var(--line);color:var(--ink);font:800 18px Nunito,sans-serif;cursor:pointer}
@@ -208,7 +208,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <div class="psez" data-sez="parole"><div class="voc" id="voc"></div><h3>Ufficio (per provare gli avvisi)</h3><div class="tasti" id="s-ufficio"></div>
     <h3>Quanto parla BeBotl?</h3><div class="modi" id="modi"><button data-m="tranquillo">Tranquillo</button><button data-m="normale">Normale</button><button data-m="chiacchierone">Chiacchierone</button></div><p class="modonota" id="modonota"></p>
     <h3>Come ti chiama BeBotl?</h3><div class="nomebox"><input id="nome" type="text" maxlength="20" placeholder="Il tuo nome (es. Bertina)" autocomplete="off"><button id="nome-ok" type="button">Salva</button></div>
-    <p id="eta"></p><p class="nota">Tocca BeBotl per farlo parlare, oppure prendilo con il dito e spostalo. Se non lo tocchi per 2 minuti si addormenta. Fame, energia, allegria e pulizia scendono anche quando la pagina è chiusa: ricordati di lui! Sono salvate su questo telefono. <b id="ver">Versione 40 del 21/12/2026</b></p></div>
+    <p id="eta"></p><p class="nota">Tocca BeBotl per farlo parlare, oppure prendilo con il dito e spostalo. Se non lo tocchi per 2 minuti si addormenta. Fame, energia, allegria e pulizia scendono anche quando la pagina è chiusa: ricordati di lui! Sono salvate su questo telefono. <b id="ver">Versione 41 del 21/12/2026</b></p></div>
   <div class="tasti" id="tasti" hidden></div>
 </div>
 <nav id="schede" aria-label="Sezioni">
@@ -267,7 +267,9 @@ function emo(){if(B.tel)return B.umore==="dorme"?"dorme":"telefono";if(B.umore==
 function toni(col,acc){const r=parseInt(col.slice(1,3),16),g=parseInt(col.slice(3,5),16),b=parseInt(col.slice(5,7),16);const mix=(f,w)=>"rgb("+[r,g,b].map(v=>Math.round(w?v+(255-v)*f:v*(1-f))).join(",")+")";const k=.55*(1-acc);return[mix(Math.min(.85,.45+k),0),mix(k,0),mix(Math.max(0,.35-k),1),mix(Math.max(0,.75-k),1)]}
 function luce(){const e=emo();let[col,vel]=PANCIA[e]||PANCIA.normale;if(!col)col=["#FF1744","#FFC107","#2ECC71","#00B0FF","#D500F9"][Math.floor(B.t/7)%5];const acc=e==="avviso"?(Math.floor(B.t/3)%2?.15:1):.55+.45*Math.sin(B.t*vel);return toni(col,Math.max(0,Math.min(1,acc)))}
 
-function fumetto(txt,secondi){txt=adatta(txt);B.testo=txt;B.testoFine=Date.now()+(secondi||4.5)*1000;fum.textContent=italiano(txt);fum.classList.add("su")}
+/* tempo per leggere (BEDO 21/12: i fumetti duravano troppo poco): almeno 2,5 s + mezzo secondo per parola */
+function tempoLettura(t,sec){const n=String(t).trim().split(/\s+/).length;return Math.min(16,Math.max(sec||4.5,2.5+n*.5))}
+function fumetto(txt,secondi){txt=adatta(txt);B.testo=txt;B.testoFine=Date.now()+tempoLettura(txt,secondi)*1000;fum.textContent=italiano(txt);fum.classList.add("su")}
 function frase(txt,forza){txt=adatta(txt);fumetto(txt);B.parla=Math.max(B.parla,14);dici(parole(txt),forza)}
 function umore(u,sec){B.umore=u;B.fine=sec?Date.now()+sec*1000:0;statoEl.textContent=NOMI[u]||u;segnaTasti()}
 
@@ -350,7 +352,7 @@ function nuovoRifiuto(){if(RC.n>=6){fineRiciclo();return}let r;do{r=pick(RIFIUTI
 document.getElementById("r-bidoni").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!RC||RC.risposto)return;RC.risposto=true;const r=RC.r;
   if(b.dataset.b===r[2]){b.className="ok";RC.ok++;P.pianeta=lim((P.pianeta??60)+3);umore("festa",1.5);frase(pick(["Quema! Giusto!","Ahuiyac! Il pianeta ringrazia!","Cualli-cualli!"]),true);rInfo.textContent="Giusto! "+r[3]}
   else{b.className="no";document.querySelector(`#r-bidoni button[data-b="${r[2]}"]`).className="ok";umore("pensa",1.5);fumetto("Quasi! Va in: "+BIDONI[r[2]][0],2.5);B.parla=6;rInfo.textContent=r[3]}
-  rPunti.textContent="Rifiuto "+RC.n+" di 6 · giusti: "+RC.ok;disegnaBarre();setTimeout(()=>{if(!riciEl.hidden)nuovoRifiuto()},2600)});
+  rPunti.textContent="Rifiuto "+RC.n+" di 6 · giusti: "+RC.ok;disegnaBarre();setTimeout(()=>{if(!riciEl.hidden)nuovoRifiuto()},Math.max(4500,tempoLettura(r[3],0)*1000))});
 function fineRiciclo(){B.prossima=Date.now()+8000;const n=RC.ok;riciEl.hidden=true;RC=null;if(n>(P.recordRiciclo||0))P.recordRiciclo=n;salva();umore(n>=5?"festa":n>=3?"felice":"normale",3);
   frase((n>=5?"Ahuiyac! Sei un campione del pianeta! ":n>=3?"Cualli! ":"Tlein? Riproviamo! ")+n+" su 6 giusti!",true)}
 document.getElementById("r-chiudi").addEventListener("click",()=>{riciEl.hidden=true;RC=null;B.prossima=Date.now()+5000});
@@ -514,7 +516,7 @@ function chiudiStoria(){storia.hidden=true}
 const quizEl=document.getElementById("quiz"),qParola=document.getElementById("q-parola"),qRisp=document.getElementById("q-risposte"),qPunti=document.getElementById("q-punti");
 const Q_PAROLE=Object.keys(BEBOTL).filter(p=>!["buonotl","chiamatl","messaggiotl","segreteriatl","amo","quema"].includes(p));
 let Q=null;
-function fumettoCrudo(t,sec){B.testo=t;B.testoFine=Date.now()+(sec||3)*1000;fum.textContent=t;fum.classList.add("su")}
+function fumettoCrudo(t,sec){B.testo=t;B.testoFine=Date.now()+tempoLettura(t,sec||3)*1000;fum.textContent=t;fum.classList.add("su")}
 function apriQuiz(){B.prossima=Date.now()+1e9;sblocca();sveglia();fermaScena();if(P.nanna)nanna(false);Q={n:0,ok:0,fatte:[]};quizEl.hidden=false;nuovaParola()}
 function nuovaParola(){if(Q.n>=5){fineQuiz();return}let p;do{p=pick(Q_PAROLE)}while(Q.fatte.includes(p));Q.fatte.push(p);Q.p=p;Q.n++;Q.risposto=false;
   qPunti.textContent="Parola "+Q.n+" di 5 · giuste: "+Q.ok;qParola.textContent=p;
@@ -525,7 +527,7 @@ qParola.addEventListener("click",()=>{if(Q){B.parla=10;dici([Q.p],true)}});
 qRisp.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!Q||Q.risposto)return;Q.risposto=true;const giusta=BEBOTL[Q.p];
   if(b.dataset.o===giusta){b.classList.add("ok");Q.ok++;umore("festa",1.6);frase(pick(["Quema! Cualli-cualli!","Ahuiyac! Giusto!","Quema! Bravo!"])+tu(.4),true)}
   else{b.classList.add("no");qRisp.querySelectorAll("button").forEach(x=>{if(x.dataset.o===giusta)x.classList.add("ok")});umore("triste",1.6);fumettoCrudo("No… "+Q.p+" vuol dire "+giusta.toUpperCase()+"!",2.4);B.parla=8;verso("uh")}
-  qPunti.textContent="Parola "+Q.n+" di 5 · giuste: "+Q.ok;setTimeout(()=>{if(!quizEl.hidden)nuovaParola()},1700)});
+  qPunti.textContent="Parola "+Q.n+" di 5 · giuste: "+Q.ok;setTimeout(()=>{if(!quizEl.hidden)nuovaParola()},3500)});
 function fineQuiz(){B.prossima=Date.now()+8000;const n=Q.ok;quizEl.hidden=true;const rec=n>(P.recordParole||0);if(rec)P.recordParole=n;salva();
   if(n>=4){umore("festa",4);for(let i=0;i<50;i++)B.coriandoli.push({x:B.x+(Math.random()-.5)*60,y:-Math.random()*60,vx:(Math.random()-.5)*1.5,vy:Math.random()*1.5+.5,c:["#FF1744","#FFC107","#2ECC71","#00B0FF","#D500F9","#fff"][i%6]})}else umore(n>=2?"felice":"normale",3);
   frase((n>=4?"Ahuiyac! ":n>=2?"Cualli! ":"Tlein? ")+"Hai indovinato "+n+" parole su 5!"+(rec&&n>0?" Record!":""),true);Q=null}
@@ -1208,7 +1210,7 @@ function effetti(){
   // cuoricini quando saluta
 }
 
-function posFumetto(){if(!fum.classList.contains("su"))return;const r=fum.getBoundingClientRect(),w=r.width,h=r.height;const destra=B.x<W*.55;let x=destra?B.x+14*k:B.x-14*k-w;x=Math.max(6,Math.min(W-w-6,x));let y=G+B.y-62*k-h-6;y=Math.max(6,y);fum.style.left=x+"px";fum.style.top=y+"px";const cx=Math.max(14,Math.min(w-30,B.x-x-6));fum.style.setProperty("--cx",cx+"px")}
+function posFumetto(){if(!fum.classList.contains("su"))return;const r=fum.getBoundingClientRect(),w=r.width,h=r.height;const destra=B.x<W*.55;let x=destra?B.x+14*k:B.x-14*k-w;x=Math.max(6,Math.min(W-w-6,x));let y=G+B.y-62*k-h-6;y=Math.max(6,y);for(const id of["riciclo","quiz"]){const el=document.getElementById(id);if(el&&!el.hidden){const sb=el.firstElementChild.getBoundingClientRect().bottom-palco.getBoundingClientRect().top;if(y<sb+10)y=sb+10}}fum.style.left=x+"px";fum.style.top=y+"px";const cx=Math.max(14,Math.min(w-30,B.x-x-6));fum.style.setProperty("--cx",cx+"px")}
 
 // Il tempo va come sul PC: un "passo" di BeBotl = 70 millesimi di secondo, qualunque sia lo schermo (60 o 120 Hz).
 let t0=null,tPrec=null,nPasso=0,F=1;
