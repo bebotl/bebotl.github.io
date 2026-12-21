@@ -150,12 +150,6 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #storia .chiudi{background:#E3D0A8;color:#5A2E14}
 #storia .pancia span{font-size:17px}
 @media (display-mode:standalone){html,body{height:100vh}}
-.tondo{flex:none;width:44px;height:44px;padding:0!important;border:0;border-radius:50%!important;background:#2C4E78;color:#fff;display:grid;place-items:center;cursor:pointer}.tondo svg{width:24px;height:24px}#suono+#imp{margin-left:0}#suono[aria-pressed=false]{opacity:.75}#imp[aria-expanded=true]{background:#FF5722}
-.gruppo{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px}.psez .gruppo h3{margin:0 0 10px;font-size:17px;opacity:1}.gruppo #chi-gioca{margin-bottom:0}.gruppo .modi button{flex:1 1 auto}@media(max-width:380px){.gruppo .modi button{font-size:13px}}.gruppo .sotto{font:700 15px Nunito,sans-serif;margin:12px 0 6px}
-#i-suoni{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer}#i-suoni span{flex:1;text-align:left}#i-suoni small{font-size:14px;opacity:.75}#i-suoni i{flex:none;width:52px;height:30px;border-radius:15px;background:#8494A8;position:relative;transition:background .2s}#i-suoni i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}#i-suoni[aria-checked=true] i{background:#43A047}#i-suoni[aria-checked=true] i::after{transform:translateX(22px)}
-#pannello details{border-top:1px solid var(--line);margin-top:10px}#pannello summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:46px;font:700 15px Nunito,sans-serif;cursor:pointer}#pannello summary::-webkit-details-marker{display:none}#pannello summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border-right:2.500px solid;border-bottom:2.500px solid;transform:rotate(45deg);transition:transform .15s;opacity:.6}#pannello details[open]>summary::after{transform:rotate(225deg)}#pannello details ul{margin:0 0 8px;padding-left:20px;font-size:15px}#pannello details li{margin:4px 0}#pannello details #eta{margin:0 0 8px}
-.gruppo h3+details{border-top:0;margin-top:0}.gruppo details+details{margin-top:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.chips button{min-height:44px;border-radius:22px;border:2px dashed var(--line);background:var(--card);color:var(--ink);padding:4px 16px;font:800 14px Nunito,sans-serif;cursor:pointer}.chips button:empty{display:none}
-#voc details{width:100%;margin-top:0}#voc .voc{padding-bottom:10px}
 @media (max-width:400px){header{flex-wrap:nowrap;gap:7px;padding-left:10px;padding-right:10px}header h1{font-size:23px}header button{white-space:nowrap;padding-left:11px!important;padding-right:11px!important;font-size:14px!important}}
 @media (max-height:760px){:is(#quiz,#calc,#forme,#compiti,#benv)>*,#riciclo>*{padding:8px 12px 10px!important}:is(#quiz,#calc,#forme,#compiti,#benv) .x,#riciclo .x{width:36px;height:36px;min-width:36px;min-height:36px}
 #calc .qp{font-size:27px;line-height:1.1;margin:0}#calc .fr{font-size:20px;line-height:1.2;min-height:24px;margin:2px 0 6px}#calc .fr.testo{font-size:14px}#calc .qr button{min-height:44px;font-size:20px;padding:4px}
@@ -165,7 +159,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
-<header><h1>BeBotl</h1><p>il robottino da accudire</p><button id="chi">Chi è BeBotl?</button><button id="suono" class="tondo" aria-pressed="true" aria-label="Suoni"></button><button id="imp" class="tondo" aria-label="Impostazioni" aria-expanded="false"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.200h-4l-.4 2.700a7.400 7.400 0 0 0-1.700 1l-2.500-1-2 3.500L6.500 11a7.600 7.600 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1a7.400 7.400 0 0 0 1.700 1l.4 2.700h4l.4-2.700a7.400 7.400 0 0 0 1.700-1l2.500 1 2-3.500zM13 15.300a3.300 3.300 0 1 1 0-6.600 3.300 3.300 0 0 1 0 6.600z" transform="translate(-1 0)"/></svg></button></header>
+<header><h1>BeBotl</h1><p>il robottino da accudire</p><button id="chi">Chi è BeBotl?</button><button id="suono" aria-pressed="true">Suoni: sì</button></header>
 <div id="storia" hidden role="dialog" aria-modal="true" aria-labelledby="st-tit"><article>
   <button class="chiudi" id="st-chiudi" aria-label="Chiudi">✕</button>
   <h3 id="st-tit">Chi è BeBotl?</h3>
@@ -218,7 +212,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <h4>Cresce con te</h4>
   <p>BeBotl si ricorda di quello che fate insieme e un po' alla volta cambia. Se leggete e fate i calcoli diventa <b>curioso</b>, se aiutate la natura diventa <b>amico della natura</b>, con le coccole diventa <b>affettuoso</b>, con i giochi <b>giocherellone</b>, con le scenette un gran <b>buffone</b>. Cambiano le cose che fa da solo, quelle che dice e perfino il suo cibo preferito. Trovi tutto nel <b>suo diario</b>, dentro Cura.</p>
   <h4>Ti chiama per nome</h4>
-  <p>Se gli dici come ti chiami, se lo ricorda. Se giocate in più di uno, ogni nome ha il suo BeBotl: premi, colori, record e diario. Si cambia nelle <b>Impostazioni</b>: l'ingranaggio in alto a destra.</p>
+  <p>Se gli dici come ti chiami, se lo ricorda. Se giocate in più di uno, ogni nome ha il suo BeBotl: premi, colori, record e diario. Si cambia nella sezione <b>Parole</b>.</p>
   <h4>Amico del pianeta</h4>
   <p>BeBotl mangia sole: quando è scarico, o quando dorme al sole, apre i pannelli solari e si ricarica senza fumo e senza rumore. La ruota rossa che ha sulla testa è una piccola pala eolica: quando c'è vento gli dà energia, anche mentre dorme. Prova a strisciare il dito nel cielo per far soffiare il vento! Gli piace aiutare il pianeta: fa la raccolta differenziata, raccoglie le cartacce, pulisce il mare e pianta alberi. La foglia verde in alto ti dice come sta il pianeta.</p>
   <h4>Per i genitori</h4>
@@ -272,16 +266,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <div class="psez" data-sez="gioca"><div class="tasti" id="s-gioca"></div></div>
   <div class="psez" data-sez="mondo"><div class="tasti" id="s-mondo"></div></div>
   <div class="psez" data-sez="mosse"><div class="tasti" id="s-mosse"></div></div>
-  <div class="psez" data-sez="parole"><div class="tasti" id="s-parole"></div><h3>L'ocramese, la lingua inventata di BeBotl</h3><p class="nota">È un gioco: è una lingua di fantasia, la parla solo lui. Apri un gruppo e tocca una parola per sentirla.</p><div id="voc"></div></div>
-  <div class="psez" data-sez="impostazioni">
-    <section class="gruppo"><h3>Chi gioca</h3><div id="chi-gioca"></div><p class="modonota">Ogni nome ha i suoi bulloni, premi, colori, record e diario.</p>
-      <details id="mod-nomi"><summary>Correggi o togli un nome</summary><div class="nomebox"><input id="nome" type="text" maxlength="14" placeholder="Il tuo nome" aria-label="Correggi il tuo nome" autocomplete="off"><button id="nome-ok" type="button">Salva</button></div><div id="togli-nomi" class="chips"></div></details></section>
-    <section class="gruppo"><h3>Suoni e voce</h3><button id="i-suoni" type="button" role="switch" aria-checked="true"><span>Suoni</span><small id="i-suoni-t"></small><i></i></button>
-      <p class="sotto">Quanto parla BeBotl</p><div class="modi" id="modi"><button data-m="tranquillo">Tranquillo</button><button data-m="normale">Normale</button><button data-m="chiacchierone">Chiacchierone</button></div><p class="modonota" id="modonota"></p></section>
-    <section class="gruppo"><h3>Aiuto e informazioni</h3>
-      <details><summary>Come si gioca</summary><ul><li>Tocca BeBotl per farlo parlare.</li><li>Prendilo con il dito per spostarlo.</li><li>Striscia il dito nel cielo per far soffiare il vento.</li><li>Se non lo tocchi per 2 minuti, si addormenta.</li><li>Fame, energia, allegria e pulizia scendono anche quando l'app è chiusa: ricordati di lui!</li></ul></details>
-      <details><summary>La tua storia con BeBotl</summary><p id="eta"></p></details>
-      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 50 del 21/12/2026</b></p></section></div>
+  <div class="psez" data-sez="parole"><div class="tasti" id="s-parole"></div><h3>L'ocramese, la lingua inventata di BeBotl</h3><p class="nota">È un gioco: è una lingua di fantasia, la parla solo lui. Tocca una parola per sentirla.</p><div class="voc" id="voc"></div>
+    <h3>Quanto parla BeBotl?</h3><div class="modi" id="modi"><button data-m="tranquillo">Tranquillo</button><button data-m="normale">Normale</button><button data-m="chiacchierone">Chiacchierone</button></div><p class="modonota" id="modonota"></p>
+    <h3>Chi sta giocando?</h3><div id="chi-gioca"></div><p class="nota">Ogni nome ha le sue scelte: bulloni, premi, cappelli, colori, record, missioni e diario.</p><h3>Correggi il tuo nome</h3><div class="nomebox"><input id="nome" type="text" maxlength="14" placeholder="Il tuo nome" autocomplete="off"><button id="nome-ok" type="button">Salva</button></div>
+    <p id="eta"></p><p class="nota">Tocca BeBotl per farlo parlare, oppure prendilo con il dito e spostalo. Se non lo tocchi per 2 minuti si addormenta. Fame, energia, allegria e pulizia scendono anche quando la pagina è chiusa: ricordati di lui! Sono salvate su questo telefono. <b id="ver">Versione 50 del 21/12/2026</b></p></div>
   <div class="tasti" id="tasti" hidden></div>
 </div>
 <nav id="schede" aria-label="Sezioni">
@@ -434,13 +422,11 @@ const tasti=document.getElementById("tasti");
 tasti.innerHTML=AZ.map(a=>`<button id="t-${a.id}" style="--c:${a.c}"${a.toggle?' aria-pressed="false"':""}><i></i>${a.n}</button>`).join("");
 AZ.forEach(a=>document.getElementById("t-"+a.id).addEventListener("click",()=>{sblocca();if(a.id!=="inventa")fermaScena();a.f();if(["vola","corsa","piroetta","capriola","rotola"].includes(a.id))impara("giocoso",.5);else if(a.id==="festa")impara("buffo",.5);else if(a.id==="vento")impara("verde",.5,"vento");B.ultimoTocco=Date.now()}));
 const voc=document.getElementById("voc");
-{const G_VOC=[["Salutare e rispondere",["niltze","quen tinemi","tlazohcamati","quema","amo","yohualtl","tlein"]],["Come si sente",["cualli","cualli-cualli","ahuiyac","ayyo","totonqui","cecec","pataplotl"]],["Noi due, giochi e nanna",["nehuatl","tehuatl","mitotia","cuica","goltl","cochi"]],["Da mangiare",["tlacualli","pizzatl","ciambelotl","xocolatl","caffetl"]],["Natura e tempo",["tonatiuh","metztli","quiahuitl","atl","xochitl"]],["Casa e lavoro",["calli","tletl","caloriferotl","tecnicotl","tepoztli","pistolotl","chiamatl"]]];
- const tutte=Object.keys(BEBOTL).filter(p=>!AL_POSTO[p]),altre=tutte.filter(p=>!G_VOC.some(g=>g[1].includes(p)));if(altre.length)G_VOC.push(["Altre parole",altre]);
- voc.innerHTML=G_VOC.map(([n,l])=>[n,l.filter(p=>tutte.includes(p))]).filter(g=>g[1].length).map(([n,l])=>`<details name="voc"><summary>${n}</summary><div class="voc">${l.map(p=>`<button data-p="${p}"><b>${p}</b> · ${BEBOTL[p]}</button>`).join("")}</div></details>`).join("")}
+voc.innerHTML=Object.keys(BEBOTL).filter(p=>!AL_POSTO[p]).map(p=>`<button data-p="${p}"><b>${p}</b> · ${BEBOTL[p]}</button>`).join("");
 voc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sblocca();sveglia();const p=b.dataset.p;fumetto(p.charAt(0).toUpperCase()+p.slice(1)+"!",3);B.parla=10;dici([p],true);B.ultimoTocco=Date.now()});
 const suono=document.getElementById("suono");
-function mostraSuono(){suono.innerHTML=`<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="${voce?"M15.500 8.800a4.500 4.500 0 0 1 0 6.400M18.200 6a8.500 8.500 0 0 1 0 12":"M16 9.500l5 5M21 9.500l-5 5"}"/></svg>`;suono.setAttribute("aria-pressed",voce);suono.title=voce?"Suoni accesi":"Suoni spenti";const i=document.getElementById("i-suoni");i.setAttribute("aria-checked",voce);document.getElementById("i-suoni-t").textContent=voce?"Accesi":"Spenti"}
-suono.addEventListener("click",()=>{voce=!voce;try{localStorage.setItem("bebo-voce",voce?"si":"no")}catch(e){}mostraSuono();sblocca()});mostraSuono();document.getElementById("i-suoni").addEventListener("click",()=>suono.click());
+function mostraSuono(){suono.textContent="Suoni: "+(voce?"sì":"no");suono.setAttribute("aria-pressed",voce)}
+suono.addEventListener("click",()=>{voce=!voce;try{localStorage.setItem("bebo-voce",voce?"si":"no")}catch(e){}mostraSuono();sblocca()});mostraSuono();
 
 /* BEDO 21/12/2026: "ogni tanto non va il sonoro". Su iPhone, dopo il blocco schermo, una telefonata o un'altra app, l'audio puo' restare muto anche se risulta acceso.
    Allora: si risveglia al tocco (click/touchend, gli unici che iPhone accetta) e, se l'orologio dell'audio e' fermo o l'app e' stata in secondo piano, si rifa' da capo. */
@@ -585,7 +571,7 @@ function rispostaTocco(){const now=Date.now();tocchi=tocchi.filter(x=>now-x<6000
   op.push("Tlein? Mi hai chiamato?","Niltze! Nehuatl BeBotl!");if(NOME)op.push("Niltze "+NOME+"!","Ahuiyac! C'è "+NOME+"!",NOME+", giochi con me?");
   umore("felice",2.5);frase(pick(op),true)}
 function mangia(k){const v=CIBI[k];sveglia();if(P.pancia>92){umore("normale");frase("Ayyo! Basta tlacualli! Cualli!",true);return}
-  {const v=vita();v.cibi[k]=(v.cibi[k]||0)+1}B.cibo={k,fine:Date.now()+2800};B.ultimoCibo=Date.now();P.pancia=lim(P.pancia+v.p);P.energia=lim(P.energia+v.e);P.allegria=lim(P.allegria+v.a);umore("felice",3);frase((k.charAt(0).toUpperCase()+k.slice(1))+(preferito()===k?"! La mia preferita! Gnam!".replace("La mia preferita",k==="caffetl"||k==="xocolatl"?"Il mio preferito":"La mia preferita"):"! Gnam gnam!"),true)}
+  {const v=vita();v.cibi[k]=(v.cibi[k]||0)+1}B.cibo={k,fine:Date.now()+2800};B.ultimoCibo=Date.now();P.pancia=lim(P.pancia+v.p);P.energia=lim(P.energia+v.e);P.allegria=lim(P.allegria+v.a);umore("felice",3);frase((k.charAt(0).toUpperCase()+k.slice(1))+(preferito()===k?"! La mia preferita! Gnam!".replace("La mia preferita",k==="caffetl"||k==="xocolatl"?"Il mio preferito":"La mia preferita"):k==="caffetl"?"! Slurp, slurp!":"! Gnam gnam!"),true)}
 /* ---------- lavarlo e fargli le coccole con il dito (BEDO 21/12/2026) ----------
    Si strofina BeBotl con il dito per qualche secondo (al massimo una decina) finche' arriva al 100%.
    Intanto fa versi di piacere, senza fumetto. */
@@ -717,7 +703,7 @@ disegnaBarre();etichettaNanna();etichettaCopri();
 /* ---------- barra delle sezioni in fondo e pannelli ---------- */
 /* BEDO 21/12/2026: ogni tasto al suo posto. Cura = i suoi bisogni; Gioca = giochi da fare insieme; Mondo = posto e tempo; Mosse = quello che gli fai fare; Parole = parlare con lui */
 const SEZ={cura:["c-mangia","c-lava","c-nanna","c-coccole","c-abbraccio","c-copri","c-annaffia"],gioca:["c-gioca","t-compiti","t-calcoli","t-forme","t-quiz","t-riciclo","t-pulisci","t-inventa"],mondo:["t-casa","t-giardino","t-mare","t-sole","t-pioggia","t-neve","t-vento"],mosse:["t-buffo","t-ciao","t-dorme","t-leggi","t-festa","t-felice","t-triste","t-vola","t-corsa","t-piroetta","t-capriola","t-rotola"],parole:["t-domanda","t-parla"]};
-const TIT={impostazioni:"Impostazioni",diario:"Il diario di BeBotl",missione:"Missione del giorno",cura:"Prenditi cura di BeBotl",gioca:"Gioca e impara",mondo:"Il suo mondo",mosse:"Cosa gli fai fare?",parole:"Parla con BeBotl"};
+const TIT={diario:"Il diario di BeBotl",missione:"Missione del giorno",cura:"Prenditi cura di BeBotl",gioca:"Gioca e impara",mondo:"Il suo mondo",mosse:"Cosa gli fai fare?",parole:"Parla con BeBotl"};
 for(const[sz,ids]of Object.entries(SEZ)){const box=sz==="cura"?document.getElementById("cure"):document.getElementById("s-"+sz);ids.forEach(id=>{const el=document.getElementById(id);if(el)box.appendChild(el)})}
 /* BEDO 21/12/2026: ogni barra ha accanto il tasto che la fa salire, cosi' si capisce cosa fare */
 {const AIUTO={pancia:["Se è bassa ha fame",["c-mangia"]],energia:["Dorme, prende il sole o il vento",["c-nanna","c-soffia"]],allegria:["Vuole un po' d'affetto",["c-coccole","c-abbraccio"]],pulizia:["Se è bassa è sporco",["c-lava"]],fiori:["Se è bassa hanno sete",["c-annaffia"]],pianeta:["Aiutalo a tenerlo pulito",["c-ricicla","c-pulisci"]]};
@@ -728,12 +714,12 @@ for(const[sz,ids]of Object.entries(SEZ)){const box=sz==="cura"?document.getEleme
   for(const id of ids){const b=document.getElementById(id);b.style.setProperty("--c",col);az.appendChild(b)}r.append(bar,az);document.getElementById("barre").appendChild(r);if(k2==="pancia")document.getElementById("barre").appendChild(document.getElementById("cibi"))}}
 const pannello=document.getElementById("pannello");let sezAperta=null;
 function apri(sz){if(inStudio()){shhh();return}if(sezAperta===sz){chiudiPannello();return}sezAperta=sz;for(const id of["r-chiudi","q-chiudi","k-chiudi","f-chiudi","s-chiudi","b-chiudi"]){const x=document.getElementById(id);if(!x.closest("[role=dialog]").hidden)x.click()}pannello.hidden=false;document.getElementById("ptit").textContent=TIT[sz];
-  pannello.querySelectorAll(".psez").forEach(p=>p.hidden=p.dataset.sez!==sz);document.querySelectorAll("#schede button").forEach(b=>b.setAttribute("aria-selected",b.dataset.sez===sz));document.getElementById("imp").setAttribute("aria-expanded",sz==="impostazioni");pannello.scrollTop=0;sblocca()}
-function chiudiPannello(){document.getElementById("imp").setAttribute("aria-expanded","false");sezAperta=null;pannello.hidden=true;document.querySelectorAll("#schede button").forEach(b=>b.setAttribute("aria-selected","false"))}
+  pannello.querySelectorAll(".psez").forEach(p=>p.hidden=p.dataset.sez!==sz);document.querySelectorAll("#schede button").forEach(b=>b.setAttribute("aria-selected",b.dataset.sez===sz));pannello.scrollTop=0;sblocca()}
+function chiudiPannello(){sezAperta=null;pannello.hidden=true;document.querySelectorAll("#schede button").forEach(b=>b.setAttribute("aria-selected","false"))}
 document.querySelectorAll("#schede button").forEach(b=>b.addEventListener("click",()=>apri(b.dataset.sez)));
-document.getElementById("pchiudi").addEventListener("click",chiudiPannello);document.getElementById("imp").addEventListener("click",()=>apri("impostazioni"));
+document.getElementById("pchiudi").addEventListener("click",chiudiPannello);
 {const b=document.getElementById("d-via");let f=0;b.addEventListener("click",()=>{if(Date.now()<f){f=0;b.textContent="Ricomincia il diario";delete P.vita;vita();salva();disegnaDiario()}else{f=Date.now()+5000;b.textContent="Sicuro? Cancella tutti i ricordi";setTimeout(()=>{b.textContent="Ricomincia il diario"},5000)}})}
-pannello.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.id==="pchiudi")return;if(b.id==="c-mangia"||b.id==="d-via"||b.closest("#voc")||sezAperta==="impostazioni")return;setTimeout(chiudiPannello,120)});
+pannello.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.id==="pchiudi")return;if(b.id==="c-mangia"||b.id==="d-via"||b.closest("#voc"))return;setTimeout(chiudiPannello,120)});
 cv.addEventListener("pointerdown",()=>{if(!pannello.hidden)chiudiPannello()},true);
 /* ---------- Missione del giorno e premi (BEDO 21/12/2026) ----------
    Ogni giorno 3 cose: una per imparare, una per il pianeta, una per BeBotl. 1 bullone l'una, 2 in piu' se le fai tutte.
@@ -929,15 +915,15 @@ function salvaNome(n){NOME=n;try{localStorage.setItem("bebo-nome",n);localStorag
 function cambiaChi(n){const pr=leggiProfili();salva();if(NOME)pr[NOME]=JSON.parse(JSON.stringify(P));const k2=Object.keys(pr).find(x=>stesso(x,n)),dati=k2?pr[k2]:null;if(k2)delete pr[k2];scriviProfili(pr);cambioNome=true;
   try{localStorage.setItem("bebo-nome",k2||n);localStorage.setItem("bebo-chiesto","1");if(dati)localStorage.setItem("bebo-cura-v1",JSON.stringify(dati));else localStorage.removeItem("bebo-cura-v1")}catch(e){}location.replace(location.pathname)}
 let togliFino=0,togliChi="";
-function disegnaChi(){let e=document.getElementById("chi-gioca");const altri=Object.keys(leggiProfili());e.textContent="";const add=(t,cl,f)=>{const b=document.createElement("button");b.type="button";b.textContent=t;if(cl)b.className=cl;b.addEventListener("click",f);e.appendChild(b)};
+function disegnaChi(){const e=document.getElementById("chi-gioca"),altri=Object.keys(leggiProfili());e.textContent="";const add=(t,cl,f)=>{const b=document.createElement("button");b.type="button";b.textContent=t;if(cl)b.className=cl;b.addEventListener("click",f);e.appendChild(b)};
   if(NOME)add("✓ "+NOME,"on",()=>{sveglia();fumetto("Ciao "+NOME+"! Sono qui con te!",3);B.parla=5});altri.forEach(n=>add(n,"",()=>cambiaChi(n)));add("+ Un altro nome","",()=>{chiudiPannello();chiediNome(true)});
-  e=document.getElementById("togli-nomi");e.textContent="";altri.forEach(n=>add(togliChi===n&&Date.now()<togliFino?"Sicuro? Cancella "+n:"Togli "+n,"via",()=>{if(togliChi===n&&Date.now()<togliFino){const pr=leggiProfili();delete pr[n];scriviProfili(pr);togliChi=""}else{togliChi=n;togliFino=Date.now()+5000;setTimeout(disegnaChi,5100)}disegnaChi()}))}
+  altri.forEach(n=>add(togliChi===n&&Date.now()<togliFino?"Sicuro? Cancella "+n:"Togli "+n,"via",()=>{if(togliChi===n&&Date.now()<togliFino){const pr=leggiProfili();delete pr[n];scriviProfili(pr);togliChi=""}else{togliChi=n;togliFino=Date.now()+5000;setTimeout(disegnaChi,5100)}disegnaChi()}))}
 const benvEl=document.getElementById("benv"),bNome=document.getElementById("b-nome");let benvAltro=false;
 function chiediNome(altro){benvAltro=!!altro;B.prossima=Date.now()+1e9;sveglia();fermaScena();document.getElementById("b-sopra").textContent=altro?"Un nuovo amico!":"Ciao!";document.getElementById("b-tit").textContent=altro?"Come ti chiami?":"Io sono BeBotl. E tu come ti chiami?";bNome.value="";benvEl.hidden=false;B.testo=null;fum.classList.remove("su");umore("felice",4);if(altro)bNome.focus()}
 document.getElementById("b-form").addEventListener("submit",e=>{e.preventDefault();const n=pulisciNome(bNome.value);if(!n){bNome.focus();return}bNome.blur();sblocca();if(benvAltro&&NOME&&!stesso(n,NOME)){cambiaChi(n);return}benvEl.hidden=true;salvaNome(n);B.prossima=Date.now()+9000;umore("felice",5);B.saluta=30;frase("Niltze "+NOME+"! Che bel nome!",true)});
 document.getElementById("b-chiudi").addEventListener("click",()=>{benvEl.hidden=true;try{localStorage.setItem("bebo-chiesto","1")}catch(e){}B.prossima=Date.now()+5000});
 disegnaChi();setTimeout(()=>{let gia="1";try{gia=localStorage.getItem("bebo-chiesto")}catch(e){}if(!NOME&&!gia&&!P.nanna&&!inStudio())chiediNome(false)},1200);
-document.getElementById("nome-ok").addEventListener("click",()=>{const n=pulisciNome(nomeIn.value);if(!n){nomeIn.value=NOME;nomeIn.focus();return}if(Object.keys(leggiProfili()).some(x=>stesso(x,n))){fumetto("Questo nome c'è già: toccalo in alto!",4);toast("Questo nome c'è già");return}nomeIn.blur();sveglia();salvaNome(n);umore("felice",3);B.saluta=30;frase("Niltze "+NOME+"! Ahuiyac!",true)});
+document.getElementById("nome-ok").addEventListener("click",()=>{const n=pulisciNome(nomeIn.value);if(!n){nomeIn.value=NOME;nomeIn.focus();return}if(Object.keys(leggiProfili()).some(x=>stesso(x,n))){fumetto("Questo nome c'è già: toccalo qui sopra!",4);toast("Questo nome c'è già");return}nomeIn.blur();sveglia();salvaNome(n);umore("felice",3);B.saluta=30;frase("Niltze "+NOME+"! Ahuiyac!",true)});
 /* ---------- Fagli una domanda: risponde se sa, altrimenti dice che non lo sa ---------- */
 const domEl=document.getElementById("domanda"),domIn=document.getElementById("dom-testo");
 const ESEMPI=["Che ore sono?","Ora dormi","Come stai?","Hai fame?","Che tempo fa?","Quanto fa 7 x 8?","Perché il cielo è azzurro?","Qual è la capitale della Francia?","Dove butto la lattina?"];
@@ -1266,7 +1252,10 @@ function robot(){
     c.save();c.clip();for(let i=0;i<6;i+=2){c.beginPath();c.moveTo(ox,oy-RR);c.lineTo(ox-RR+i*RR/3,oy+1);c.lineTo(ox-RR+(i+1)*RR/3,oy+1);c.closePath();c.fillStyle="#FFFFFF";c.globalAlpha=.85;c.fill();c.globalAlpha=1}c.restore();ell(ox,oy-RR,1.2,1.2,"#5D4037")}
   if(B.annaffia&&B.annaffia.fase==="versa"&&libero)OGG.annaffiatoio(55,34,.85+Math.sin(t*.5)*.05);
   if(B.cibo&&Date.now()<B.cibo.fine&&libero){const q=Math.abs(Math.sin(t*.7)),kk=B.cibo.k,yy=33-h+q*1.5;
-    if(kk==="caffetl")OGG.tazzina(44,yy,.95);else if(kk==="pizzatl")OGG.pizza(44,yy,.5);else if(kk==="ciambelotl")OGG.ciambella(44,yy);else OGG.cioccolato(44,yy,.3)}
+    /* a ogni morso il cibo diventa piu' piccolo, con le briciole */
+    c.save();if(kk!=="caffetl"){const mo=Math.min(5,Math.floor((2800-(B.cibo.fine-Date.now()))/480));if(mo!==B.cibo.mo){B.cibo.mo=mo;if(mo>0){fruscio(2600,.09,.12);const[bx,by]=R(41,36);for(let i=0;i<5;i++)B.coriandoli.push({x:bx,y:by,vx:rnd(-.8,.8),vy:-rnd(.1,.7),c:pick(["#F6C177","#C98B4B","#8D5A33"])})}}
+      for(let i=0;i<mo;i++){const[mx,my,mr]=[[38,-6,4.2],[41,-1,4.4],[46,-6,4.6],[42,4,4.8],[49,0,5]][i];c.beginPath();c.rect(0,-60,90,180);c.arc(mx,yy+my,mr,0,7);c.clip("evenodd")}}
+    if(kk==="caffetl")OGG.tazzina(44,yy,.95);else if(kk==="pizzatl")OGG.pizza(44,yy,.5);else if(kk==="ciambelotl")OGG.ciambella(44,yy);else OGG.cioccolato(44,yy,.3);c.restore()}
   if(B.oggetto==="orologio"&&libero){const d=new Date(),hh=d.getHours()%12+d.getMinutes()/60,mm=d.getMinutes()+d.getSeconds()/60;c.save();c.translate(10,24+Math.sin(t*.5)*.6);
     linea(-4.5,5.5,-6,8,1,"#5D4037");linea(4.5,5.5,6,8,1,"#5D4037");c.beginPath();c.arc(-4.2,-5.2,2.6,Math.PI,0);c.fillStyle="#C62828";c.fill();c.beginPath();c.arc(4.2,-5.2,2.6,Math.PI,0);c.fill();linea(0,-6.8,0,-8.2,1,"#5D4037");
     ell(0,0,7.2,7.2,"#C62828");ell(0,0,6,6,"#FFFDF5");for(let i=0;i<12;i++){const a=i*Math.PI/6;linea(Math.sin(a)*4.8,-Math.cos(a)*4.8,Math.sin(a)*5.5,-Math.cos(a)*5.5,i%3?.3:.6,"#37474F")}
@@ -1532,9 +1521,9 @@ const ATT={
    if(q>.3){linea(x,G-1,x,G-hh,Math.max(1.5,(1+2*cr)*k),"#795548");
      for(const [dx,dy,r] of [[-6,-.75,6],[6,-.8,6],[0,-1,7.5]]){const rr2=r*k*cr;if(rr2>1){c.fillStyle="#43A047";c.beginPath();c.arc(x+dx*k*cr,G-hh+dy*k*6*cr,rr2,0,7);c.fill()}}}},
   fine(){P.pianeta=lim((P.pianeta??60)+5);umore("festa",3);frase("Un albero nuovo! Fa aria pulita per tutti.",true)}},
- nascondino:{n:"Nascondino",dove:"*",dur:9000,
+ nascondino:{n:"Nascondino",dove:"*",dur:12500,
   avvio(a){a.v={lato:Math.random()<.5};B.tx=a.v.lato?-60:W+60;fumetto("Cochi... no! Nascondino!",2)},
-  ogni(a,q){if(q>.55&&!a.v.f){a.v.f=1;B.x=a.v.lato?W+50:-50;B.tx=a.v.lato?W-28*k:28*k;setTimeout(()=>{if(B.att===a){umore("felice",3);fumetto("Cucù!",2.5);verso("risatina")}},900)}},
+  ogni(a,q){if(q>.24&&q<.5&&!a.v.c&&(B.x<-10*k||B.x>W+10*k)){a.v.c=1;B.tx=a.v.lato?5*k:W-5*k;fumetto("Non ci sono! Non guardare!",2.2);B.parla=6}if(q>.48&&q<.55)B.tx=a.v.lato?-60:W+60;if(q>.55&&!a.v.f){a.v.f=1;B.x=a.v.lato?W+50:-50;B.tx=a.v.lato?W-28*k:28*k;setTimeout(()=>{if(B.att===a){umore("felice",3);fumetto("Cucù!",2.5);verso("risatina")}},900)}},
   fine(){B.tx=W/2}}
 };
 /* ---------- mosse: vola, rotola, piroetta, capriola, corsa ---------- */
@@ -1677,7 +1666,7 @@ vita();setInterval(()=>{if(!document.hidden)vita()},60000);
 const MOSSE={
  trottola:{n:"Trottola impazzita",dur:4300,avvio(m){m.d=Math.random()<.5?-1:1;m.x0=B.x;fumetto("Wiii! Più veloce!",1.5);B.parla=6},fine(m){const f=24*k;B.x=m.d>0?W+f:-f;B.tx=W*.5;B.vx=0;B.affranto=Date.now();B.affrantoF=0;umore("triste",18)}},
  piroetta:{n:"Piroetta",dur:1800,avvio(){fumetto(pick(["Mitotia!","Wiii!"]),1.6);B.parla=6}},
- rotola:{n:"Rotola",dur:2600,avvio(m){m.x0=B.x;m.x1=B.x<W/2?W*.82:W*.18;fumetto("Wiii!",1.4)},fine(){umore("felice",2);frase("Pataplotl! Ahuiyac!",true)}},
+ rotola:{n:"Rotola",dur:2600,avvio(m){m.x0=B.x;m.x1=B.x<W/2?Math.min(W*.82,W-41*k):Math.max(W*.18,41*k);fumetto("Wiii!",1.4)},fine(){umore("felice",2);frase("Pataplotl! Ahuiyac!",true)}},
  capriola:{n:"Capriola",dur:1250,avvio(){B.vy=-8},fine(){fumetto("Ahuiyac!",1.4);B.parla=5}},
  vola:{n:"Vola",dur:8000,avvio(m){m.x0=B.x;frase("Ahuiyac! Wiii!",true)},fine(){B.vy=1;fumetto("Cualli!",1.5)}},
  voltati:{n:"Guarda lontano",dur:6500,avvio(){fumetto(pick(["Hm? Cos'è laggiù?","Ehi… chi c'è là?","Hm? Ho sentito un rumore…"]),1.8);B.parla=6},fine(){fumetto(pick(["Niente… mi sembrava!","Boh! Cualli!","Hihi, niente!"]),1.6);B.parla=5}},
@@ -1697,7 +1686,7 @@ function passoMossa(now){const m=B.mossa;if(!m)return;const q=(now-m.inizio)/m.d
   else if(m.tipo==="piroetta"){m.yaw=q*Math.PI*4;if(q>.1&&q<.9&&B.y===0&&Math.random()<.02)B.vy=-2}
   else if(m.tipo==="voltati"){const sm=x=>x*x*(3-2*x);m.yaw=q<.28?Math.PI*sm(q/.28):q<.72?Math.PI+Math.sin((q-.28)*14)*.12:Math.PI*(1+sm((q-.72)/.28))}
   else if(m.tipo==="vola"){B.volo=true;const alt=Math.pow(Math.sin(Math.PI*Math.min(1,q*1.05)),.6);B.y=-alt*(G-70*k);B.x=Math.max(40,Math.min(W-40,m.x0+Math.sin(q*Math.PI*2)*W*.28));B.tx=B.x;m.ang=Math.sin(q*Math.PI*6)*.15*alt;B.vy=0}
-  else if(m.tipo==="corsa"){const p=Math.floor(q*4);if(p!==m.p){m.p=p;B.tx=p%2?W*.15:W*.85}B.x+=(B.tx-B.x)*.08*F;if(Math.random()<.4)B.coriandoli.push({x:B.x,y:G-2,vx:(B.x<B.tx?-1:1)*rnd(.3,1.2),vy:-rnd(.1,.6),c:"rgba(190,180,160,.7)"});if(B.y===0&&Math.random()<.04)B.vy=-3}}
+  else if(m.tipo==="corsa"){const p=Math.floor(q*4);if(p!==m.p){m.p=p;B.tx=p%2?Math.max(W*.15,22*k):Math.min(W*.85,W-22*k)}B.x+=(B.tx-B.x)*.08*F;if(Math.random()<.4)B.coriandoli.push({x:B.x,y:G-2,vx:(B.x<B.tx?-1:1)*rnd(.3,1.2),vy:-rnd(.1,.6),c:"rgba(190,180,160,.7)"});if(B.y===0&&Math.random()<.04)B.vy=-3}}
 /* posa di 3/4: si gira verso quello che sta facendo, come nella realtà */
 function latoPosa(){if(B.umore==="dorme"||B.preso||B.smontato||P.nanna)return 0;const MO=B.mossa;
   if(MO&&MO.tipo!=="corsa")return 0;
@@ -1876,7 +1865,7 @@ function effetti(){
 
 function posFumetto(){if(!fum.classList.contains("su"))return;
   if(B.stretto){const x=Math.min(W*.5,B.x+17*k);fum.style.maxWidth=(W-x-6)+"px";fum.style.visibility="";const h=fum.offsetHeight;fum.style.left=x+"px";fum.style.top=Math.max(sotto+8,Math.min(G-h-26,G-58*k))+"px";fum._x=null;fum._t=null;codaFum(0);return}
-  if(fum.style.maxWidth)fum.style.maxWidth="";if(B.zoom>.35||(B.gioco&&(B.gioco.tipo==="cucu"||B.gioco.tipo==="colori"))){fum.style.left=(W-fum.offsetWidth)/2+"px";codaFum(fum.offsetWidth/2-11);fum.style.top=H*(B.gioco&&B.gioco.tipo==="colori"?.4:.13)+"px";fum._x=null;fum._t=null;return}const w=fum.offsetWidth,h=fum.offsetHeight;const destra=B.x<W*.55;let x=destra?B.x+14*k:B.x-14*k-w;x=Math.max(6,Math.min(W-w-6,x));/* fumetto fermo: non segue i salti, e in orizzontale si sposta piano (BEDO 21/12) */const yb=B.preso||(B.volo&&B.att&&ATT[B.att.tipo].tap)?B.y:0;let y=G+yb-62*k-h-6;if(fum._x!=null&&fum._t===B.testo){const dx=x-fum._x;x=Math.abs(dx)<40?fum._x:fum._x+dx*.06}fum._x=x;fum._t=B.testo;y=Math.max(H>520?62:6,y);for(const id of["riciclo","quiz","calc","forme","compiti","benv"]){const el=document.getElementById(id);if(el&&!el.hidden){const sb=el.firstElementChild.getBoundingClientRect().bottom-palco.getBoundingClientRect().top;if(y<sb+10)y=sb+10}}fum.style.left=x+"px";fum.style.top=y+"px";codaFum(B.x-x-6);fum.style.visibility=""}
+  if(fum.style.maxWidth)fum.style.maxWidth="";if(B.zoom>.35||(B.gioco&&(B.gioco.tipo==="cucu"||B.gioco.tipo==="colori"))){fum.style.left=(W-fum.offsetWidth)/2+"px";codaFum(fum.offsetWidth/2-11);fum.style.top=H*(B.gioco&&B.gioco.tipo==="colori"?.4:.13)+"px";fum._x=null;fum._t=null;return}const w=fum.offsetWidth,h=fum.offsetHeight;const destra=B.x<W*.55;let x=destra?B.x+14*k:B.x-14*k-w;x=Math.max(6,Math.min(W-w-6,x));/* fumetto fermo: non segue i salti, e in orizzontale si sposta piano (BEDO 21/12) */const vol=B.mossa&&B.mossa.tipo==="vola",yb=B.preso||vol||(B.volo&&B.att&&ATT[B.att.tipo].tap)?B.y:B.ombrello&&!B.preso?-27*k:0;let y=G+yb-62*k-h-6;if(vol&&y<62){fum.style.visibility="hidden";return}if(fum._x!=null&&fum._t===B.testo){const dx=x-fum._x;x=Math.abs(dx)<40?fum._x:fum._x+dx*.06}fum._x=x;fum._t=B.testo;y=Math.max(H>520?62:6,y);for(const id of["riciclo","quiz","calc","forme","compiti","benv"]){const el=document.getElementById(id);if(el&&!el.hidden){const sb=el.firstElementChild.getBoundingClientRect().bottom-palco.getBoundingClientRect().top;if(y<sb+10)y=sb+10}}fum.style.left=x+"px";fum.style.top=y+"px";codaFum(B.x-x-6);fum.style.visibility=""}
 
 // Il tempo va come sul PC: un "passo" di BeBotl = 70 millesimi di secondo, qualunque sia lo schermo (60 o 120 Hz).
 let t0=null,tPrec=null,nPasso=0,F=1;
@@ -1903,7 +1892,8 @@ function passo(ts){
   else if(B.umore==="normale"&&now-B.ultimoTocco>120000){dormi()}
   // vita normale
   else if(B.umore==="normale"&&now>B.prossima&&!B.chiuso){B.prossima=now+(6000+Math.random()*10000)*fattore();const r=Math.random(),hh=new Date().getHours();if(hh>=7&&hh<22&&now>prossVolta){prossVolta=now+60000+Math.random()*50000;mossa("voltati")}else if(r<.3){inventa();}else if(r<.5){mossa(pick(["vola","rotola","piroetta","capriola","corsa"]))}else if(r<.62)B.tx=W*(.2+Math.random()*.6);else if(r<.65)B.vy=-4.5;else if(r<.85){fumetto(fraseCoerente());B.parla=12;dici(parole(B.testo))}else B.saluta=25}
-  // movimento
+  // movimento (il punto d'arrivo sta sempre dentro lo schermo)
+  if(!B.mossa&&!B.preso&&!(B.att&&B.att.tipo==="nascondino")){const m0=Math.min(W/2,24*k);B.tx=Math.max(m0,Math.min(W-m0,B.tx))}
   // camminata naturale: parte piano, accelera, frena e si ferma (niente scatti)
   {const v0=B.vx||0;if(B.umore!=="dorme"&&!B.mossa&&!B.preso&&!B.salto){const AN=B.and=andatura(),d=B.tx-B.x,w=.055*Math.sqrt(AN.a);let a=w*w*d-2*w*v0;const am=.1*k/3*AN.a;a=Math.max(-am*1.6,Math.min(am*1.6,a));if(Math.sign(a)===Math.sign(v0)||!v0)a=Math.max(-am,Math.min(am,a));B.vx=v0+a*F;const vm=3.1*k/3*AN.v;if(Math.abs(B.vx)>vm)B.vx=Math.sign(B.vx)*vm;if(Math.abs(d)<.4&&Math.abs(B.vx)<.03){B.vx=0}B.x+=B.vx*F;
     // felice: saltella mentre cammina; stanco: ogni tanto sbuffa quando parte
@@ -1913,7 +1903,7 @@ function passo(ts){
   // testa che segue il corpo con un po' di ritardo (molla), e si inclina quando parla
   {const tg=-(B.acc||0)*.9-(B.vx||0)*.012+(B.parla>0&&B.umore!=="dorme"?Math.sin(B.t*.33)*.05:0)+Math.sin(B.t*.021)*.025;B.hrv=((B.hrv||0)+((tg-(B.hrot||0))*.1-(B.hrv||0)*.16)*F);B.hrot=(B.hrot||0)+B.hrv*F;B.hrot=Math.max(-.22,Math.min(.22,B.hrot))}
   // non resta mai fuori dallo schermo (BEDO 21/12: nascondino interrotto a meta')
-  if(!B.mossa&&!B.preso&&!(B.att&&B.att.tipo==="nascondino")){const m0=Math.min(W/2,21*k);B.tx=Math.max(m0,Math.min(W-m0,B.tx))}
+  if(!B.mossa&&!B.preso&&!(B.att&&B.att.tipo==="nascondino")){const m0=Math.min(W/2,24*k);B.tx=Math.max(m0,Math.min(W-m0,B.tx))}
   passoMossa(now);passoPosa();{const tt=B.tiltT||0;B.tiltT=0;B.tilt=(B.tilt||0)+(tt-(B.tilt||0))*Math.min(1,.22*F);if(Math.abs(B.tilt)<.004)B.tilt=0}
   if(B.salto){B.vy=0;if(B.pose)B.pose.sq=Math.max(B.pose.sq,.55*Math.min(1,(now-B.salto.da)/70));if(now>=B.salto.fino){B.vy=B.salto.v;B.salto=null;B.saltoOk=1}}
   else if(B.y===0&&B.vy<-2.5&&!B.saltoOk&&!B.preso&&!B.volo&&B.umore!=="festa"&&!(B.mossa&&B.mossa.tipo==="capriola")&&B.pose){B.salto={v:B.vy,da:now,fino:now+130};B.vy=0}
