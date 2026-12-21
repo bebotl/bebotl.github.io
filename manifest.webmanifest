@@ -1,7 +1,7 @@
 {
  "name": "BeBotl",
  "short_name": "BeBotl",
- "description": "BeBotl, il robottino di BedoMax",
+ "description": "BeBotl, il robottino da accudire",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
