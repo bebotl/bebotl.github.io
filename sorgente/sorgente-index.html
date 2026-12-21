@@ -218,7 +218,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <h4>Un segno sulla nuca</h4>
   <p>Quando si gira, sulla nuca si vede un piccolo segno a spirale con scritto <b>N°1</b>. Bedo dice che c'era già quando l'ha montato… e nessuno sa chi ce l'abbia messo.</p>
   <p style="text-align:center;font-style:italic;font-size:21px;margin-top:22px">… ma questa è tutta fantasia.</p>
-  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 50 del 21/12/2026</p>
+  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 51 del 21/12/2026</p>
 </article></div>
 <div id="riciclo" hidden role="dialog" aria-label="Raccolta differenziata"><div>
   <div class="qt"><span id="r-punti">Rifiuto 1 di 6</span><button class="x" type="button" id="r-chiudi" aria-label="Chiudi">✕</button></div>
@@ -273,7 +273,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <section class="gruppo"><h3>Aiuto e informazioni</h3>
       <details><summary>Come si gioca</summary><ul><li>Tocca BeBotl per farlo parlare.</li><li>Prendilo con il dito per spostarlo.</li><li>Striscia il dito nel cielo per far soffiare il vento.</li><li>Se non lo tocchi per 2 minuti, si addormenta.</li><li>Fame, energia, allegria e pulizia scendono anche quando l'app è chiusa: ricordati di lui!</li></ul></details>
       <details><summary>La tua storia con BeBotl</summary><p id="eta"></p></details>
-      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 50 del 21/12/2026</b></p></section></div>
+      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 51 del 21/12/2026</b></p></section></div>
   <div class="tasti" id="tasti" hidden></div>
 </div>
 <nav id="schede" aria-label="Sezioni">
@@ -577,7 +577,7 @@ function rispostaTocco(){const now=Date.now();tocchi=tocchi.filter(x=>now-x<6000
   op.push("Tlein? Mi hai chiamato?","Niltze! Nehuatl BeBotl!");if(NOME)op.push("Niltze "+NOME+"!","Ahuiyac! C'è "+NOME+"!",NOME+", giochi con me?");
   umore("felice",2.5);frase(pick(op),true)}
 function mangia(k){const v=CIBI[k];sveglia();if(P.pancia>92){umore("normale");frase("Ayyo! Basta tlacualli! Cualli!",true);return}
-  {const v=vita();v.cibi[k]=(v.cibi[k]||0)+1}B.cibo={k,fine:Date.now()+2800};B.ultimoCibo=Date.now();P.pancia=lim(P.pancia+v.p);P.energia=lim(P.energia+v.e);P.allegria=lim(P.allegria+v.a);umore("felice",3);frase((k.charAt(0).toUpperCase()+k.slice(1))+(preferito()===k?"! La mia preferita! Gnam!".replace("La mia preferita",k==="caffetl"||k==="xocolatl"?"Il mio preferito":"La mia preferita"):"! Gnam gnam!"),true)}
+  {const v=vita();v.cibi[k]=(v.cibi[k]||0)+1}B.cibo={k,fine:Date.now()+2800};B.ultimoCibo=Date.now();P.pancia=lim(P.pancia+v.p);P.energia=lim(P.energia+v.e);P.allegria=lim(P.allegria+v.a);umore("felice",3);frase((k.charAt(0).toUpperCase()+k.slice(1))+(preferito()===k?"! La mia preferita! Gnam!".replace("La mia preferita",k==="caffetl"||k==="xocolatl"?"Il mio preferito":"La mia preferita"):k==="caffetl"?"! Slurp, slurp!":"! Gnam gnam!"),true)}
 /* ---------- lavarlo e fargli le coccole con il dito (BEDO 21/12/2026) ----------
    Si strofina BeBotl con il dito per qualche secondo (al massimo una decina) finche' arriva al 100%.
    Intanto fa versi di piacere, senza fumetto. */
@@ -1258,7 +1258,10 @@ function robot(){
     c.save();c.clip();for(let i=0;i<6;i+=2){c.beginPath();c.moveTo(ox,oy-RR);c.lineTo(ox-RR+i*RR/3,oy+1);c.lineTo(ox-RR+(i+1)*RR/3,oy+1);c.closePath();c.fillStyle="#FFFFFF";c.globalAlpha=.85;c.fill();c.globalAlpha=1}c.restore();ell(ox,oy-RR,1.2,1.2,"#5D4037")}
   if(B.annaffia&&B.annaffia.fase==="versa"&&libero)OGG.annaffiatoio(55,34,.85+Math.sin(t*.5)*.05);
   if(B.cibo&&Date.now()<B.cibo.fine&&libero){const q=Math.abs(Math.sin(t*.7)),kk=B.cibo.k,yy=33-h+q*1.5;
-    if(kk==="caffetl")OGG.tazzina(44,yy,.95);else if(kk==="pizzatl")OGG.pizza(44,yy,.5);else if(kk==="ciambelotl")OGG.ciambella(44,yy);else OGG.cioccolato(44,yy,.3)}
+    /* a ogni morso il cibo diventa piu' piccolo, con le briciole */
+    c.save();if(kk!=="caffetl"){const mo=Math.min(5,Math.floor((2800-(B.cibo.fine-Date.now()))/480));if(mo!==B.cibo.mo){B.cibo.mo=mo;if(mo>0){fruscio(2600,.09,.12);const[bx,by]=R(41,36);for(let i=0;i<5;i++)B.coriandoli.push({x:bx,y:by,vx:rnd(-.8,.8),vy:-rnd(.1,.7),c:pick(["#F6C177","#C98B4B","#8D5A33"])})}}
+      for(let i=0;i<mo;i++){const[mx,my,mr]=[[38,-6,4.2],[41,-1,4.4],[46,-6,4.6],[42,4,4.8],[49,0,5]][i];c.beginPath();c.rect(0,-60,90,180);c.arc(mx,yy+my,mr,0,7);c.clip("evenodd")}}
+    if(kk==="caffetl")OGG.tazzina(44,yy,.95);else if(kk==="pizzatl")OGG.pizza(44,yy,.5);else if(kk==="ciambelotl")OGG.ciambella(44,yy);else OGG.cioccolato(44,yy,.3);c.restore()}
   if(B.oggetto==="orologio"&&libero){const d=new Date(),hh=d.getHours()%12+d.getMinutes()/60,mm=d.getMinutes()+d.getSeconds()/60;c.save();c.translate(10,24+Math.sin(t*.5)*.6);
     linea(-4.5,5.5,-6,8,1,"#5D4037");linea(4.5,5.5,6,8,1,"#5D4037");c.beginPath();c.arc(-4.2,-5.2,2.6,Math.PI,0);c.fillStyle="#C62828";c.fill();c.beginPath();c.arc(4.2,-5.2,2.6,Math.PI,0);c.fill();linea(0,-6.8,0,-8.2,1,"#5D4037");
     ell(0,0,7.2,7.2,"#C62828");ell(0,0,6,6,"#FFFDF5");for(let i=0;i<12;i++){const a=i*Math.PI/6;linea(Math.sin(a)*4.8,-Math.cos(a)*4.8,Math.sin(a)*5.5,-Math.cos(a)*5.5,i%3?.3:.6,"#37474F")}
@@ -1524,9 +1527,9 @@ const ATT={
    if(q>.3){linea(x,G-1,x,G-hh,Math.max(1.5,(1+2*cr)*k),"#795548");
      for(const [dx,dy,r] of [[-6,-.75,6],[6,-.8,6],[0,-1,7.5]]){const rr2=r*k*cr;if(rr2>1){c.fillStyle="#43A047";c.beginPath();c.arc(x+dx*k*cr,G-hh+dy*k*6*cr,rr2,0,7);c.fill()}}}},
   fine(){P.pianeta=lim((P.pianeta??60)+5);umore("festa",3);frase("Un albero nuovo! Fa aria pulita per tutti.",true)}},
- nascondino:{n:"Nascondino",dove:"*",dur:9000,
+ nascondino:{n:"Nascondino",dove:"*",dur:12500,
   avvio(a){a.v={lato:Math.random()<.5};B.tx=a.v.lato?-60:W+60;fumetto("Cochi... no! Nascondino!",2)},
-  ogni(a,q){if(q>.55&&!a.v.f){a.v.f=1;B.x=a.v.lato?W+50:-50;B.tx=a.v.lato?W-28*k:28*k;setTimeout(()=>{if(B.att===a){umore("felice",3);fumetto("Cucù!",2.5);verso("risatina")}},900)}},
+  ogni(a,q){if(q>.24&&q<.5&&!a.v.c&&(B.x<-10*k||B.x>W+10*k)){a.v.c=1;B.tx=a.v.lato?5*k:W-5*k;fumetto("Non ci sono! Non guardare!",2.2);B.parla=6}if(q>.48&&q<.55)B.tx=a.v.lato?-60:W+60;if(q>.55&&!a.v.f){a.v.f=1;B.x=a.v.lato?W+50:-50;B.tx=a.v.lato?W-28*k:28*k;setTimeout(()=>{if(B.att===a){umore("felice",3);fumetto("Cucù!",2.5);verso("risatina")}},900)}},
   fine(){B.tx=W/2}}
 };
 /* ---------- mosse: vola, rotola, piroetta, capriola, corsa ---------- */
@@ -1669,7 +1672,7 @@ vita();setInterval(()=>{if(!document.hidden)vita()},60000);
 const MOSSE={
  trottola:{n:"Trottola impazzita",dur:4300,avvio(m){m.d=Math.random()<.5?-1:1;m.x0=B.x;fumetto("Wiii! Più veloce!",1.5);B.parla=6},fine(m){const f=24*k;B.x=m.d>0?W+f:-f;B.tx=W*.5;B.vx=0;B.affranto=Date.now();B.affrantoF=0;umore("triste",18)}},
  piroetta:{n:"Piroetta",dur:1800,avvio(){fumetto(pick(["Mitotia!","Wiii!"]),1.6);B.parla=6}},
- rotola:{n:"Rotola",dur:2600,avvio(m){m.x0=B.x;m.x1=B.x<W/2?W*.82:W*.18;fumetto("Wiii!",1.4)},fine(){umore("felice",2);frase("Pataplotl! Ahuiyac!",true)}},
+ rotola:{n:"Rotola",dur:2600,avvio(m){m.x0=B.x;m.x1=B.x<W/2?Math.min(W*.82,W-41*k):Math.max(W*.18,41*k);fumetto("Wiii!",1.4)},fine(){umore("felice",2);frase("Pataplotl! Ahuiyac!",true)}},
  capriola:{n:"Capriola",dur:1250,avvio(){B.vy=-8},fine(){fumetto("Ahuiyac!",1.4);B.parla=5}},
  vola:{n:"Vola",dur:8000,avvio(m){m.x0=B.x;frase("Ahuiyac! Wiii!",true)},fine(){B.vy=1;fumetto("Cualli!",1.5)}},
  voltati:{n:"Guarda lontano",dur:6500,avvio(){fumetto(pick(["Hm? Cos'è laggiù?","Ehi… chi c'è là?","Hm? Ho sentito un rumore…"]),1.8);B.parla=6},fine(){fumetto(pick(["Niente… mi sembrava!","Boh! Cualli!","Hihi, niente!"]),1.6);B.parla=5}},
@@ -1689,7 +1692,7 @@ function passoMossa(now){const m=B.mossa;if(!m)return;const q=(now-m.inizio)/m.d
   else if(m.tipo==="piroetta"){m.yaw=q*Math.PI*4;if(q>.1&&q<.9&&B.y===0&&Math.random()<.02)B.vy=-2}
   else if(m.tipo==="voltati"){const sm=x=>x*x*(3-2*x);m.yaw=q<.28?Math.PI*sm(q/.28):q<.72?Math.PI+Math.sin((q-.28)*14)*.12:Math.PI*(1+sm((q-.72)/.28))}
   else if(m.tipo==="vola"){B.volo=true;const alt=Math.pow(Math.sin(Math.PI*Math.min(1,q*1.05)),.6);B.y=-alt*(G-70*k);B.x=Math.max(40,Math.min(W-40,m.x0+Math.sin(q*Math.PI*2)*W*.28));B.tx=B.x;m.ang=Math.sin(q*Math.PI*6)*.15*alt;B.vy=0}
-  else if(m.tipo==="corsa"){const p=Math.floor(q*4);if(p!==m.p){m.p=p;B.tx=p%2?W*.15:W*.85}B.x+=(B.tx-B.x)*.08*F;if(Math.random()<.4)B.coriandoli.push({x:B.x,y:G-2,vx:(B.x<B.tx?-1:1)*rnd(.3,1.2),vy:-rnd(.1,.6),c:"rgba(190,180,160,.7)"});if(B.y===0&&Math.random()<.04)B.vy=-3}}
+  else if(m.tipo==="corsa"){const p=Math.floor(q*4);if(p!==m.p){m.p=p;B.tx=p%2?Math.max(W*.15,22*k):Math.min(W*.85,W-22*k)}B.x+=(B.tx-B.x)*.08*F;if(Math.random()<.4)B.coriandoli.push({x:B.x,y:G-2,vx:(B.x<B.tx?-1:1)*rnd(.3,1.2),vy:-rnd(.1,.6),c:"rgba(190,180,160,.7)"});if(B.y===0&&Math.random()<.04)B.vy=-3}}
 /* posa di 3/4: si gira verso quello che sta facendo, come nella realtà */
 function latoPosa(){if(B.umore==="dorme"||B.preso||B.smontato||P.nanna)return 0;const MO=B.mossa;
   if(MO&&MO.tipo!=="corsa")return 0;
@@ -1868,7 +1871,7 @@ function effetti(){
 
 function posFumetto(){if(!fum.classList.contains("su"))return;
   if(B.stretto){const x=Math.min(W*.5,B.x+17*k);fum.style.maxWidth=(W-x-6)+"px";fum.style.visibility="";const h=fum.offsetHeight;fum.style.left=x+"px";fum.style.top=Math.max(sotto+8,Math.min(G-h-26,G-58*k))+"px";fum._x=null;fum._t=null;codaFum(0);return}
-  if(fum.style.maxWidth)fum.style.maxWidth="";if(B.zoom>.35||(B.gioco&&(B.gioco.tipo==="cucu"||B.gioco.tipo==="colori"))){fum.style.left=(W-fum.offsetWidth)/2+"px";codaFum(fum.offsetWidth/2-11);fum.style.top=H*(B.gioco&&B.gioco.tipo==="colori"?.4:.13)+"px";fum._x=null;fum._t=null;return}const w=fum.offsetWidth,h=fum.offsetHeight;const destra=B.x<W*.55;let x=destra?B.x+14*k:B.x-14*k-w;x=Math.max(6,Math.min(W-w-6,x));/* fumetto fermo: non segue i salti, e in orizzontale si sposta piano (BEDO 21/12) */const yb=B.preso||(B.volo&&B.att&&ATT[B.att.tipo].tap)?B.y:0;let y=G+yb-62*k-h-6;if(fum._x!=null&&fum._t===B.testo){const dx=x-fum._x;x=Math.abs(dx)<40?fum._x:fum._x+dx*.06}fum._x=x;fum._t=B.testo;y=Math.max(H>520?62:6,y);for(const id of["riciclo","quiz","calc","forme","compiti","benv"]){const el=document.getElementById(id);if(el&&!el.hidden){const sb=el.firstElementChild.getBoundingClientRect().bottom-palco.getBoundingClientRect().top;if(y<sb+10)y=sb+10}}fum.style.left=x+"px";fum.style.top=y+"px";codaFum(B.x-x-6);fum.style.visibility=""}
+  if(fum.style.maxWidth)fum.style.maxWidth="";if(B.zoom>.35||(B.gioco&&(B.gioco.tipo==="cucu"||B.gioco.tipo==="colori"))){fum.style.left=(W-fum.offsetWidth)/2+"px";codaFum(fum.offsetWidth/2-11);fum.style.top=H*(B.gioco&&B.gioco.tipo==="colori"?.4:.13)+"px";fum._x=null;fum._t=null;return}const w=fum.offsetWidth,h=fum.offsetHeight;const destra=B.x<W*.55;let x=destra?B.x+14*k:B.x-14*k-w;x=Math.max(6,Math.min(W-w-6,x));/* fumetto fermo: non segue i salti, e in orizzontale si sposta piano (BEDO 21/12) */const vol=B.mossa&&B.mossa.tipo==="vola",yb=B.preso||vol||(B.volo&&B.att&&ATT[B.att.tipo].tap)?B.y:B.ombrello&&!B.preso?-27*k:0;let y=G+yb-62*k-h-6;if(vol&&y<62){fum.style.visibility="hidden";return}if(fum._x!=null&&fum._t===B.testo){const dx=x-fum._x;x=Math.abs(dx)<40?fum._x:fum._x+dx*.06}fum._x=x;fum._t=B.testo;y=Math.max(H>520?62:6,y);for(const id of["riciclo","quiz","calc","forme","compiti","benv"]){const el=document.getElementById(id);if(el&&!el.hidden){const sb=el.firstElementChild.getBoundingClientRect().bottom-palco.getBoundingClientRect().top;if(y<sb+10)y=sb+10}}fum.style.left=x+"px";fum.style.top=y+"px";codaFum(B.x-x-6);fum.style.visibility=""}
 
 // Il tempo va come sul PC: un "passo" di BeBotl = 70 millesimi di secondo, qualunque sia lo schermo (60 o 120 Hz).
 let t0=null,tPrec=null,nPasso=0,F=1;
@@ -1895,7 +1898,8 @@ function passo(ts){
   else if(B.umore==="normale"&&now-B.ultimoTocco>120000){dormi()}
   // vita normale
   else if(B.umore==="normale"&&now>B.prossima&&!B.chiuso){B.prossima=now+(6000+Math.random()*10000)*fattore();const r=Math.random(),hh=new Date().getHours();if(hh>=7&&hh<22&&now>prossVolta){prossVolta=now+60000+Math.random()*50000;mossa("voltati")}else if(r<.3){inventa();}else if(r<.5){mossa(pick(["vola","rotola","piroetta","capriola","corsa"]))}else if(r<.62)B.tx=W*(.2+Math.random()*.6);else if(r<.65)B.vy=-4.5;else if(r<.85){fumetto(fraseCoerente());B.parla=12;dici(parole(B.testo))}else B.saluta=25}
-  // movimento
+  // movimento (il punto d'arrivo sta sempre dentro lo schermo)
+  if(!B.mossa&&!B.preso&&!(B.att&&B.att.tipo==="nascondino")){const m0=Math.min(W/2,24*k);B.tx=Math.max(m0,Math.min(W-m0,B.tx))}
   // camminata naturale: parte piano, accelera, frena e si ferma (niente scatti)
   {const v0=B.vx||0;if(B.umore!=="dorme"&&!B.mossa&&!B.preso&&!B.salto){const AN=B.and=andatura(),d=B.tx-B.x,w=.055*Math.sqrt(AN.a);let a=w*w*d-2*w*v0;const am=.1*k/3*AN.a;a=Math.max(-am*1.6,Math.min(am*1.6,a));if(Math.sign(a)===Math.sign(v0)||!v0)a=Math.max(-am,Math.min(am,a));B.vx=v0+a*F;const vm=3.1*k/3*AN.v;if(Math.abs(B.vx)>vm)B.vx=Math.sign(B.vx)*vm;if(Math.abs(d)<.4&&Math.abs(B.vx)<.03){B.vx=0}B.x+=B.vx*F;
     // felice: saltella mentre cammina; stanco: ogni tanto sbuffa quando parte
@@ -1905,7 +1909,7 @@ function passo(ts){
   // testa che segue il corpo con un po' di ritardo (molla), e si inclina quando parla
   {const tg=-(B.acc||0)*.9-(B.vx||0)*.012+(B.parla>0&&B.umore!=="dorme"?Math.sin(B.t*.33)*.05:0)+Math.sin(B.t*.021)*.025;B.hrv=((B.hrv||0)+((tg-(B.hrot||0))*.1-(B.hrv||0)*.16)*F);B.hrot=(B.hrot||0)+B.hrv*F;B.hrot=Math.max(-.22,Math.min(.22,B.hrot))}
   // non resta mai fuori dallo schermo (BEDO 21/12: nascondino interrotto a meta')
-  if(!B.mossa&&!B.preso&&!(B.att&&B.att.tipo==="nascondino")){const m0=Math.min(W/2,21*k);B.tx=Math.max(m0,Math.min(W-m0,B.tx))}
+  if(!B.mossa&&!B.preso&&!(B.att&&B.att.tipo==="nascondino")){const m0=Math.min(W/2,24*k);B.tx=Math.max(m0,Math.min(W-m0,B.tx))}
   passoMossa(now);passoPosa();{const tt=B.tiltT||0;B.tiltT=0;B.tilt=(B.tilt||0)+(tt-(B.tilt||0))*Math.min(1,.22*F);if(Math.abs(B.tilt)<.004)B.tilt=0}
   if(B.salto){B.vy=0;if(B.pose)B.pose.sq=Math.max(B.pose.sq,.55*Math.min(1,(now-B.salto.da)/70));if(now>=B.salto.fino){B.vy=B.salto.v;B.salto=null;B.saltoOk=1}}
   else if(B.y===0&&B.vy<-2.5&&!B.saltoOk&&!B.preso&&!B.volo&&B.umore!=="festa"&&!(B.mossa&&B.mossa.tipo==="capriola")&&B.pose){B.salto={v:B.vy,da:now,fino:now+130};B.vy=0}
