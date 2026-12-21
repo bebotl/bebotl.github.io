@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.clock.install({time:new Date("2026-12-20T15:00:00")});await p.goto('http://localhost:8811/index.html');await p.clock.runFor(3000);
+await p.addInitScript(()=>{try{localStorage.setItem("bebo-chiesto","1")}catch(e){}});await p.clock.install({time:new Date("2026-12-20T15:00:00")});await p.goto('http://localhost:8811/index.html');await p.clock.runFor(3000);
 await p.evaluate(()=>{__bebo.centro().P.pulizia=20;__bebo.centro().P.allegria=30});
 await p.click('#schede [data-sez="cura"]');await p.clock.runFor(300);await p.click('#c-lava');await p.clock.runFor(1500);
 await p.screenshot({path:'/tmp/cura0.png'});

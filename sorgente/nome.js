@@ -1,0 +1,17 @@
+// prova: chiede il nome, lo usa, ogni nome ha le sue scelte; sciarpa solo col freddo
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route(/googleapis|gstatic/,r=>r.abort());await p.clock.install({time:new Date("2026-12-21T12:00:00")});const U='http://localhost:8811/index.html';await p.goto(U);await p.clock.runFor(2500);const g=(f,a)=>p.evaluate(f,a),t=s=>p.textContent(s);
+await p.screenshot({path:'/tmp/no_0.png'});await p.fill('#b-nome','  sara ');await p.press('#b-nome','Enter');await p.clock.runFor(700);await p.screenshot({path:'/tmp/no_1.png'});console.log(await t('#fum'));
+await g(()=>{const P=__bebo.P();P.bulloni=9;P.premi=['fiocco'];P.addosso={testa:'fiocco',colore:null};__bebo.MONDO.prossMeteo=__bebo.MONDO.prossPosto=Date.now()+1e10});
+const col=new Set();for(let i=0;i<40;i++){await g(()=>document.getElementById('t-ciao').click());await p.clock.runFor(200);const x=await t('#fum');if(x.includes('Sara'))col.add(x);await g(()=>document.getElementById('t-felice').click());await p.clock.runFor(9000);const y=await t('#fum');if(y.includes('Sara'))col.add(y)}console.log('col nome:',[...col].slice(0,8));
+await p.click('#schede [data-sez="parole"]');await p.clock.runFor(300);await g(()=>document.getElementById('chi-gioca').scrollIntoView());await p.screenshot({path:'/tmp/no_2.png'});
+await p.click('text=+ Un altro nome');await p.clock.runFor(300);await p.fill('#b-nome','Luca');await Promise.all([p.waitForNavigation(),p.press('#b-nome','Enter')]);await p.clock.runFor(3000);console.log('Luca:',await t('#fum'),await g(()=>JSON.stringify([__bebo.P().bulloni,__bebo.P().premi,document.getElementById('benv').hidden])));
+await g(()=>{__bebo.P().bulloni=3});await p.click('#schede [data-sez="parole"]');await p.clock.runFor(300);await Promise.all([p.waitForNavigation(),p.click('#chi-gioca >> text="Sara"')]);await p.clock.runFor(3000);console.log('torna Sara:',await t('#fum'),await g(()=>JSON.stringify([__bebo.P().bulloni,__bebo.P().premi,__bebo.P().addosso.testa])));
+await p.reload();await p.clock.runFor(3000);console.log('riaperta:',await t('#fum'),await g(()=>__bebo.P().bulloni),await g(()=>localStorage.getItem('bebo-profili').length>20));
+// sciarpa
+await g(()=>{__bebo.P().posto='giardino';__bebo.meteo('sereno');__bebo.MONDO.neve=0;__bebo.MONDO.prossMeteo=__bebo.MONDO.prossPosto=Date.now()+1e10;__bebo.P().coperto=true});await p.clock.runFor(9000);console.log('col sole ha la sciarpa?',await g(()=>__bebo.P().coperto),await t('#fum'));
+await g(()=>document.getElementById('c-copri').click());await p.clock.runFor(300);console.log(await t('#fum'),await g(()=>__bebo.P().coperto));await g(()=>__bebo.meteo('neve'));await p.clock.runFor(3000);await g(()=>document.getElementById('c-copri').click());await p.clock.runFor(5000);console.log('con la neve:',await g(()=>__bebo.P().coperto));
+// forme: fumetto e finestra
+await g(()=>{__bebo.meteo('sereno');document.getElementById('t-forme').click()});await p.clock.runFor(300);await p.screenshot({path:'/tmp/no_3.png'});await p.click('#f-risposte [data-l="1"]');await p.clock.runFor(3500);await p.screenshot({path:'/tmp/no_4.png'});for(const b2 of await p.$$('#f-risposte button')){await b2.click();await p.clock.runFor(60);if(await p.$('#f-risposte .ok'))break}await p.clock.runFor(600);await p.screenshot({path:'/tmp/no_5.png'});
+console.log(errs);await b.close()})();

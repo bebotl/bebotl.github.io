@@ -1,7 +1,7 @@
 // prova: i 6 giochi di "Gioca con lui", missione, premi, e BeBotl mai fuori dallo schermo
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.route(/googleapis|gstatic/,r=>r.abort());await p.clock.install({time:new Date("2026-12-21T15:00:00")});await p.goto('http://localhost:8811/index.html');await p.clock.runFor(4000);
+await p.addInitScript(()=>{try{localStorage.setItem("bebo-chiesto","1")}catch(e){}});await p.route(/googleapis|gstatic/,r=>r.abort());await p.clock.install({time:new Date("2026-12-21T15:00:00")});await p.goto('http://localhost:8811/index.html');await p.clock.runFor(4000);
 await p.evaluate(()=>{__bebo.MONDO.prossMeteo=__bebo.MONDO.prossPosto=Date.now()+1e10});
 const click=async(x,y)=>{const o=await p.evaluate(()=>{const r=document.getElementById('cv').getBoundingClientRect();return[r.left,r.top]});await p.mouse.click(o[0]+x,o[1]+y)};
 const g=(f,a)=>p.evaluate(f,a);const nomi=[];
