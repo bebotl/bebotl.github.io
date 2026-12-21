@@ -219,7 +219,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <h4>Foto ricordo</h4>
   <p>Quando fa qualcosa di buffo tocca la <b>macchina fotografica</b> in basso a destra: la foto finisce nel suo diario. È solo un disegno della scena: la fotocamera del telefono non si accende mai.</p>
   <h4>Dadotl, il suo amico</h4>
-  <p>Dopo un po' che giocate arriva <b>Dadotl</b>, un dadino di ottone con le gambe. Lo segue, lo spinge, gli ruba i bulloni e poi si addormenta accanto a lui. Toccalo: ti saluta!</p>
+  <p>Un giorno spunta un <b>intruso</b>: un dadino di ottone con le gambe. BeBotl lo scaccia, ma lui torna… e ne combina un'altra. Poi però succede qualcosa di bello, e i due diventano <b>amici inseparabili</b>. Da quel giorno Dadotl porta un fazzoletto rosso, gli sta sempre vicino e dorme accanto a lui. Toccalo: ti saluta!</p>
   <h4>Le feste</h4>
   <p>A Natale, Capodanno, Carnevale, Pasqua e quando arrivano le zucche cambia tutto intorno a lui. Se nelle <b>Impostazioni</b> gli dici il giorno del tuo compleanno, ti prepara una festa.</p>
   <h4>Compagno di compiti</h4>
@@ -235,7 +235,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <h4>Un segno sulla nuca</h4>
   <p>Quando si gira, sulla nuca si vede un piccolo segno a spirale con scritto <b>N°1</b>. Bedo dice che c'era già quando l'ha montato… e nessuno sa chi ce l'abbia messo.</p>
   <p style="text-align:center;font-style:italic;font-size:21px;margin-top:22px">… ma questa è tutta fantasia.</p>
-  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 53 del 21/12/2026</p>
+  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 54 del 21/12/2026</p>
 </article></div>
 <div id="riciclo" hidden role="dialog" aria-label="Raccolta differenziata"><div>
   <div class="qt"><span id="r-punti">Rifiuto 1 di 6</span><button class="x" type="button" id="r-chiudi" aria-label="Chiudi">✕</button></div>
@@ -295,7 +295,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <section class="gruppo"><h3>Aiuto e informazioni</h3>
       <details><summary>Come si gioca</summary><ul><li>Tocca BeBotl per farlo parlare.</li><li>Prendilo con il dito per spostarlo.</li><li>Striscia il dito nel cielo per far soffiare il vento.</li><li>Se non lo tocchi per 2 minuti, si addormenta.</li><li>Fame, energia, allegria e pulizia scendono anche quando l'app è chiusa: ricordati di lui!</li></ul></details>
       <details><summary>La tua storia con BeBotl</summary><p id="eta"></p></details>
-      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 53 del 21/12/2026</b></p></section></div>
+      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 54 del 21/12/2026</b></p></section></div>
   <div class="tasti" id="tasti" hidden></div>
 </div>
 <nav id="schede" aria-label="Sezioni">
@@ -322,7 +322,7 @@ function italiano(t){if(Object.hasOwn(FRASI_INTERE,t))return FRASI_INTERE[t];for
 let NOME="";try{NOME=localStorage.getItem("bebo-nome")||""}catch(e){}
 try{const u=new URLSearchParams(location.search).get("nome");if(u){NOME=u.trim().slice(0,20);localStorage.setItem("bebo-nome",NOME)}}catch(e){}
 /* ogni tanto mette il nome in fondo alla frase: "Che bello, Sara!" */
-let ultimoNome=0;function colNome(t){if(!NOME||t.length>46||t.length<8||t.toLowerCase().includes(NOME.toLowerCase())||/Bedo|Dadotl|spinto|bullone|birbante|gambe|BLA|«|la la|Record|\.\.\.[!?]?$/i.test(t)||!/[a-zà-ù][!?]$/.test(t)||Date.now()-ultimoNome<20000||Math.random()>.55)return t;ultimoNome=Date.now();return t.slice(0,-1)+", "+NOME+t.slice(-1)}
+let ultimoNome=0;function colNome(t){if(!NOME||B.att&&B.att.tipo==="intruso"||t.length>46||t.length<8||t.toLowerCase().includes(NOME.toLowerCase())||/Bedo|Dadotl|spinto|bullone|birbante|gambe|BLA|«|la la|Record|\.\.\.[!?]?$/i.test(t)||!/[a-zà-ù][!?]$/.test(t)||Date.now()-ultimoNome<20000||Math.random()>.55)return t;ultimoNome=Date.now();return t.slice(0,-1)+", "+NOME+t.slice(-1)}
 const tu=(p)=>NOME&&Math.random()<(p??1)?" "+NOME:"";
 let voce=true,sbloccato=false,ultimo=0;try{voce=localStorage.getItem("bebo-voce")!=="no"}catch(e){}
 // voce con Web Audio: dopo il primo tocco l'audio resta sbloccato (anche per la seconda parola e per le frasi da solo)
@@ -1803,19 +1803,38 @@ function arredi(){const a=P.addosso||{},u=Math.min(H/92,W/105),t=B.t;if(P.posto!
   if(a.libreria){const x=W*.36,w=W*.2,h=H*.34,y=G-h;c.fillStyle="#6D4C41";c.fillRect(x,y,w,h);const C=["#E53935","#1E88E5","#43A047","#FDD835","#8E24AA","#FB8C00","#00ACC1"];for(let r=0;r<3;r++){const y0=y+h*(.04+r*.32),h0=h*.27;c.fillStyle="#4E342E";c.fillRect(x+3,y0,w-6,h0);let q=x+5;for(let i=0;q<x+w-9;i++){const b=4+((i*7+r*3)%4),hb=h0*(.62+((i*5+r)%4)*.09);if((i+r)%6===5){ell(q+4,y0+h0-5,4.5,4.5,"#81D4FA");q+=11;continue}c.fillStyle=C[(i*3+r)%7];c.fillRect(q,y0+h0-hb,b,hb);q+=b+1}}}
   if(a.tappeto){const x=W*.5,y=G+(H-G)*.42;ell(x,y,W*.36,(H-G)*.3,"#B71C1C");ell(x,y,W*.33,(H-G)*.26,"#EF5350");ell(x,y,W*.26,(H-G)*.2,"#FFCA28");ell(x,y,W*.22,(H-G)*.165,"#EF5350");c.fillStyle="#FFF3E0";c.beginPath();for(let i=0;i<10;i++){const b=i*Math.PI/5-Math.PI/2,q=i%2?.42:1;c.lineTo(x+Math.cos(b)*q*W*.12,y+Math.sin(b)*q*(H-G)*.12)}c.fill()}
   if(a.pianta){const x=W*.35,y=G;c.fillStyle="#8D4B2B";c.beginPath();c.moveTo(x-6*u,y-9*u);c.lineTo(x+6*u,y-9*u);c.lineTo(x+4.4*u,y);c.lineTo(x-4.4*u,y);c.fill();for(let i=0;i<7;i++){const q=(i-3)*.42+Math.sin(t*.04+i)*.03;c.save();c.translate(x,y-9*u);c.rotate(q);ell(0,-9*u,2.6*u,9*u,i%2?"#2E7D32":"#43A047");linea(0,0,0,-15*u,.8,"#1B5E20");c.restore()}}}
-/* ---------- L'amico Dadotl: un dadino di ottone che gli gira intorno e combina guai ---------- */
-const amicoArrivato=()=>!!vita().dado;let D=null;window.__bebo.dado=()=>D;
-function arrivaDado(){const v=vita();if(v.dado||esperienza()<5&&pacchi().n<2)return;if(B.att||B.gioco||B.mossa||P.nanna||CURA||B.umore!=="normale"||inStudio()||dialoghiAperti()||!pannello.hidden||!benvEl.hidden||!armEl.hidden)return;v.dado=Date.now();salva();D={x:W+30,y:0,vy:0,tx:W*.8,s:"cammina",t:Date.now(),r:0};B.prossima=Date.now()+16000;fumetto("Hm? Chi c'è là?",2);B.parla=6;setTimeout(()=>{umore("felice",4);fumetto("Un dadino con le gambe! Lo chiamo Dadotl!",4);B.parla=10;verso("risatina");ricorda("dado","È arrivato il mio amico Dadotl")},3200)}
-setInterval(()=>{try{arrivaDado()}catch(e){}},4000);
-const dadoVisibile=()=>amicoArrivato()&&!B.gioco&&!CURA&&!(B.zoom>0)&&!B.stretto&&!inStudio();
+/* ---------- Dadotl (BEDO 21/12/2026): prima e' un intruso che BeBotl scaccia, poi un ladruncolo, poi lo aiuta, infine amici inseparabili ----------
+   vita().am = visite fatte (0-4); da 4 in poi vive con lui */
+const amicizia=()=>vita().am||0,amicoArrivato=()=>amicizia()>=4;let D=null,visitaDopo=Date.now()+50000;
+const dentro=x=>Math.max(14*k,Math.min(W-14*k,x));
+function vaiD(x,vel,em){D.s="guidato";D.tx=x;D.vel=vel;if(em)D.em=em}
+const dice=(t,sec,p)=>{fumetto(t,sec);B.parla=p||8},clink=(a=1500)=>{tono(a,a*1.35,.08,.1,"triangle");setTimeout(()=>tono(a*1.2,a*1.6,.08,.08,"triangle"),120)};
+/* ogni visita: [secondo, cosa succede] */
+const VISITE=[
+ [[.2,()=>{D.x=D.lato>0?W+16*k:-16*k;vaiD(B.x+D.lato*31*k,.5,"furbo")}],[2.6,()=>{B.vy=-3;dice("Ehi! E tu chi sei?",2.2);clink()}],[5,()=>{D.vy=-3.4;clink(1700)}],[6,()=>{dice("Questa è casa mia! Via, via!",2.4);B.tx=dentro(B.x+D.lato*17*k);vaiD(D.lato>0?W+22*k:-22*k,1.3,"paura");verso("uh")}],[9.2,()=>{dice("Uff! Un intruso con le gambe…",2.8)}],[12,"fine"]],
+ [[.2,()=>{D.x=D.lato>0?W+16*k:-16*k;vaiD(B.x+D.lato*13*k,.42,"furbo")}],[1.2,()=>dice("La la la… che bella giornata!",2.2)],[4.2,()=>{D.preso=1;tono(500,1100,.12,.08,"triangle");vaiD(D.lato>0?W-13*k:13*k,1.1,"furbo")}],[4.9,()=>{B.vy=-3.5;dice("Ancora tu?! Il mio bullone!",2.4);B.tx=dentro(B.x+D.lato*20*k)}],[7.4,()=>{dice("Ridammelo subito!",2)}],[8.6,()=>{D.preso=0;D.vy=-3;vaiD(D.lato>0?W+22*k:-22*k,1.3,"paura");luccichii(8,D.x,G-8*k)}],[10.6,()=>dice("Che birbante! Non farti più vedere!",2.8)],[13.4,"fine"]],
+ [[.2,()=>{D.x=D.lato>0?W+16*k:-16*k;D.tx=D.x;D.vel=0;D.em="timido";umore("triste",8);dice("Ho perso un bullone… non lo trovo più.",3.2)}],[3.4,()=>vaiD(D.lato>0?W-9*k:9*k,.35,"timido")],[5.4,()=>{D.preso=1;vaiD(B.x+D.lato*29*k,.42,"timido")}],[8.8,()=>{umore("normale");B.vy=-2;dice("Ma… l'hai trovato tu? È per me?",2.8);clink(1300)}],[11.8,()=>{D.preso=0;D.vy=-3;luccichii(12,B.x+D.lato*22*k,G-14*k);umore("felice",4);dice("Grazie, piccoletto!",2.4)}],[14.2,()=>vaiD(D.lato>0?W+22*k:-22*k,.6,"felice")],[16.4,()=>dice("Forse non è cattivo. Si sentiva solo.",3.4)],[20,"fine"]],
+ [[.2,()=>{D.x=D.lato>0?W+16*k:-16*k;vaiD(D.lato>0?W-9*k:9*k,.4,"timido")}],[2.2,()=>{umore("felice",4);B.saluta=25;dice("Sei tornato! Vieni, non avere paura.",3)}],[4.6,()=>vaiD(B.x+D.lato*29*k,.42,"timido")],[8,()=>{dice("Resti a giocare con me?",2.4)}],[10,()=>{D.em="felice";D.vy=-4;clink(1800)}],[10.8,()=>{D.vy=-4;B.vy=-4;clink(1500)}],[11.6,()=>{D.vy=-4}],[12.2,()=>{umore("festa",6);dice("Ti chiamo Dadotl! Amici inseparabili!",4,12);campanella();for(let i=0;i<9;i++)B.coriandoli.push({x:(B.x+D.x)/2,y:G-30*k,vx:rnd(-1.2,1.2),vy:-rnd(.6,1.6),c:"#FF6FA8",cuore:1})}],[17,"fine"]]];
+ATT.intruso={n:"Una visita",dove:"*",dur:24000,ok:()=>false,
+ avvio(a){const n=Math.min(3,amicizia());a.v={n,i:0,lato:B.x<W/2?1:-1};D={x:-99,y:0,vy:0,tx:-99,vel:.5,s:"guidato",t:Date.now(),d:-a.v.lato,lato:a.v.lato,em:"furbo"};MONDO.prossPosto=Math.max(MONDO.prossPosto,Date.now()+40000);statoEl.textContent=["Un intruso!","Un ladruncolo!","Una sorpresa","Un nuovo amico"][n]},
+ mani:(a,q,t)=>{const s=secondi(a),n=a.v.n;return n===0&&s>6&&s<9||n===1&&s>4.9&&s<8.6?[[12+Math.sin(t*1.6)*3,30],[58+Math.sin(t*1.7)*3,30]]:n===3&&s>12?[[14,30],[56,30]]:null},
+ ogni(a){const v=a.v,V=VISITE[v.n];while(v.i<V.length&&secondi(a)>=V[v.i][0]){const f=V[v.i++][1];if(f==="fine"){a.inizio=Date.now()-a.dur*2}else if(D)f()}},
+ fine(a){const v=vita();v.am=Math.max(v.am||0,a.v.n+1);visitaDopo=Date.now()+110000;if(v.am===1)ricorda("dado1","Ho scacciato un intruso con le gambe");if(v.am===3)ricorda("dado3","L'intruso mi ha riportato il bullone");if(v.am>=4){ricorda("dado","Dadotl è diventato il mio amico inseparabile");if(D){D.s="salti";D.n=2;D.t=Date.now();D.em="felice"}}else D=null;salva()}};
+window.__bebo.dado=()=>D;window.__bebo.visita=n=>{vita().am=n;fanne("intruso")};
+setInterval(()=>{try{if(amicizia()>=4||Date.now()<visitaDopo||esperienza()<2&&pacchi().n<1)return;if(B.att||B.gioco||B.mossa||P.nanna||CURA||B.affranto||B.preso||B.chiuso||B.umore!=="normale"||inStudio()||dialoghiAperti()||!pannello.hidden||!benvEl.hidden||Date.now()-B.ultimoTocco>90000)return;fanne("intruso")}catch(e){}},4000);
+const dadoVisibile=()=>(amicoArrivato()||B.att&&B.att.tipo==="intruso")&&!B.gioco&&!CURA&&!(B.zoom>0)&&!B.stretto&&!inStudio();
 function guaio(){const lib=!B.att&&!B.mossa&&!P.nanna&&B.umore==="normale"&&!B.affranto&&!B.preso&&!B.chiuso&&!B.testo&&pannello.hidden,r=Math.random(),lato=Math.random()<.5?-1:1;D.t=Date.now();
   if(B.umore==="dorme"||P.nanna){D.s="dorme";D.tx=Math.max(12*k,Math.min(W-12*k,B.x+(B.x<W/2?1:-1)*24*k));return}
-  if(!lib||r<.35){D.s="cammina";D.tx=Math.max(16,Math.min(W-16,W*(.08+Math.random()*.84)));return}
-  if(r<.55){D.s="spinta";D.lato=D.x<B.x?1:-1;D.tx=B.x-D.lato*11*k;return}
-  if(r<.72){D.s="ruba";D.tx=B.x+lato*8*k;return}
-  if(r<.86){D.s="salti";D.n=5;return}
+  D.em="felice";if(!lib||r<.55){D.s="cammina";D.tx=dentro(B.tx+(B.x<W*.35?1:B.x>W*.65?-1:lato)*(27+Math.random()*12)*k);return}
+  if(r<.68){D.s="spinta";D.lato=D.x<B.x?1:-1;D.tx=B.x-D.lato*11*k;return}
+  if(r<.8){D.s="ruba";D.tx=B.x+lato*8*k;return}
+  if(r<.9){D.s="salti";D.n=5;return}
   D.s="pisolino"}
-function muoviDado(){if(!amicoArrivato()){D=null;return}if(!D)D={x:W*.86,y:0,vy:0,tx:W*.86,s:"cammina",t:Date.now(),r:0};const da=Date.now()-D.t,u=Math.min(H/92,W/105);
+function muoviDado(){if(B.att&&B.att.tipo==="intruso"){if(!D)return;const u=Math.min(H/92,W/105),dx=D.tx-D.x;if(Math.abs(dx)>2){D.x+=Math.sign(dx)*Math.min(Math.abs(dx),D.vel*u*F);D.d=Math.sign(dx);if(D.y===0)D.vy=-1.5}else D.d=B.x>D.x?1:-1;D.vy+=.28*F;D.y+=D.vy*F;if(D.y>0){D.y=0;D.vy=0}return}
+  if(!amicoArrivato()){D=null;return}if(D&&D.s==="guidato"){D.s="cammina";D.tx=dentro(D.x);D.preso=0;D.t=Date.now()}
+  /* inseparabili: se BeBotl si allontana lo segue, se e' triste va da lui */
+  if(D&&D.s==="cammina"&&!B.att&&Math.abs(D.x-B.x)>46*k)D.tx=dentro(B.x+(D.x<B.x?-1:1)*29*k);if(D&&B.umore==="triste"&&!B.affranto&&D.s==="cammina"&&Math.abs(D.x-B.x)<30*k&&Date.now()-(D.cons||0)>15000){D.cons=Date.now();D.s="salti";D.n=3}
+if(!D)D={em:"felice",x:W*.86,y:0,vy:0,tx:W*.86,s:"cammina",t:Date.now(),r:0};const da=Date.now()-D.t,u=Math.min(H/92,W/105);
   if((B.umore==="dorme"||P.nanna)&&D.s!=="dorme")guaio();else if(B.umore!=="dorme"&&!P.nanna&&D.s==="dorme"){D.s="salti";D.n=2;D.t=Date.now()}
   const v=(D.s==="fuga"?.95:D.s==="spinta"?.8:.36)*u,dx=D.tx-D.x;if(D.s!=="pisolino"&&D.s!=="salti"&&Math.abs(dx)>2){D.x+=Math.sign(dx)*Math.min(Math.abs(dx),v*F);D.d=Math.sign(dx);if(D.y===0)D.vy=-1.5}
   D.vy+=.28*F;D.y+=D.vy*F;if(D.y>0){D.y=0;D.vy=0}
@@ -1826,7 +1845,10 @@ function muoviDado(){if(!amicoArrivato()){D=null;return}if(!D)D={x:W*.86,y:0,vy:
   if(B.tiltE&&Date.now()-B.tiltE<500)B.tiltT=B.tiltD*.32}
 function disegnaDado(){if(!dadoVisibile())return;muoviDado();if(!D)return;const u=Math.min(H/92,W/105),dorme=D.s==="dorme"||D.s==="pisolino",x=D.x,y=G+D.y,va=D.y<0||Math.abs(D.tx-D.x)>2;ell(x,G+1,5.4*u,1.2*u,"rgba(8,20,36,.35)");c.save();c.translate(x,y);c.scale(u*(D.d<0?-1:1),u);if(!dorme){const p=Math.sin(B.t*.9)*(va?1.5:0);linea(-2,-3,-2.4+p,0,1.1,"#8D6E63");linea(2,-3,2.4-p,0,1.1,"#8D6E63")}
   c.translate(0,dorme?-5:-8+Math.sin(B.t*.2)*.3);c.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;c.lineTo(Math.cos(a)*6.2,Math.sin(a)*5.8)}c.closePath();c.fillStyle=lg(-5,-5,5,5,[[0,"#FFE082"],[.5,"#F5B93A"],[1,"#C77F12"]]);c.fill();c.lineWidth=.6;c.strokeStyle="#8D5A0B";c.stroke();ell(0,0,3.9,3.9,"#FFF3D0");c.lineWidth=.5;c.strokeStyle="#B9770E";c.beginPath();c.arc(0,0,3.9,0,7);c.stroke();
-  if(dorme){for(const q of[-1.5,1.5]){c.beginPath();c.arc(q,-.2,1,.2,Math.PI-.2);c.lineWidth=.55;c.strokeStyle="#4E342E";c.stroke()}}else{const chi=B.t%60<3;for(const q of[-1.4,1.7]){if(chi)linea(q-.8,-.5,q+.8,-.5,.5,"#4E342E");else{ell(q,-.6,1,1.25,"#3E2723");ell(q+.3,-1,.35,.4,"#FFFFFF")}}c.beginPath();c.arc(.2,1,1.3,.2,Math.PI-.2);c.lineWidth=.55;c.strokeStyle="#4E342E";c.stroke()}
+  if(dorme){for(const q of[-1.5,1.5]){c.beginPath();c.arc(q,-.2,1,.2,Math.PI-.2);c.lineWidth=.55;c.strokeStyle="#4E342E";c.stroke()}}else{const chi=B.t%60<3,em=D.em||"felice",pa=em==="paura";for(const q of[-1.4,1.7]){if(chi&&!pa)linea(q-.8,-.5,q+.8,-.5,.5,"#4E342E");else{const g=pa?1.35:1;if(pa)ell(q,-.7,1.35,1.6,"#FFFFFF");ell(q+(em==="furbo"?.25:0),-.6,pa?.6:1,pa?.7:1.25*g,"#3E2723");if(!pa)ell(q+.3,-1,.35,.4,"#FFFFFF");
+     if(em==="furbo")linea(q-1.2,q<0?-2.4:-1.7,q+1.2,q<0?-1.7:-2.4,.6,"#4E342E");if(em==="timido")linea(q-1,q<0?-1.9:-2.5,q+1,q<0?-2.5:-1.9,.45,"#4E342E")}}
+   c.lineWidth=.55;c.strokeStyle="#4E342E";c.beginPath();if(pa)c.ellipse(.2,1.9,.7,.9,0,0,7);else if(em==="furbo"){c.moveTo(-.8,1.7);c.quadraticCurveTo(.8,2.4,1.7,1.1)}else if(em==="timido"){c.moveTo(-.5,1.9);c.quadraticCurveTo(.2,1.5,.9,1.9)}else c.arc(.2,1,1.3,.2,Math.PI-.2);c.stroke();if(em==="felice"||em==="timido")for(const q of[-2.7,3])ell(q,.8,.65,.4,"rgba(236,64,122,.55)")}
+  if(amicoArrivato()&&!D.solo){c.beginPath();c.moveTo(-4.6,3.4);c.quadraticCurveTo(0,6.6,4.6,3.4);c.lineTo(4,5);c.quadraticCurveTo(0,7.8,-4,5);c.closePath();c.fillStyle="#E53935";c.fill();c.beginPath();c.moveTo(-3,5);c.lineTo(-5.4,8);c.lineTo(-2.4,7.6);c.closePath();c.fillStyle="#C62828";c.fill()}
   if(D.preso){c.translate(0,-8.6);linea(0,-1,0,4,1.6,"#90A4AE");ell(0,-1.6,2.6,1.4,"#CFD8DC")}c.restore();if(dorme&&B.t%30<20){c.fillStyle="rgba(255,255,255,.85)";c.font=`800 ${Math.round(4.4*u)}px Nunito,sans-serif`;c.fillText("z",x+5*u,y-11*u-(B.t%30)*.3)}}
 function toccaDado(px,py){if(!dadoVisibile()||!D)return false;const u=Math.min(H/92,W/105);if(Math.abs(px-D.x)>Math.max(24,8*u)||py<G+D.y-17*u||py>G+8*u)return false;if(Math.abs(D.x-B.x)<9*k)return false;D.s="salti";D.n=2;D.t=Date.now();D.preso=0;tono(1400,1900,.09,.1,"triangle");setTimeout(()=>tono(1700,2300,.09,.08,"triangle"),110);luccichii(6,D.x,G-10*u);if(!B.att&&!B.mossa&&!P.nanna&&B.umore!=="dorme"){fumetto(pick(["Dadotl ti saluta!","Clink clink! Vuol dire ciao!","Gli piaci!"]),1.8);B.parla=5}return true}
 /* ---------- Le foto ricordo: solo il disegno della scena, nessuna fotocamera. Restano sul telefono, massimo 12 per nome ---------- */
@@ -1892,6 +1914,7 @@ function latoPosa(){if(B.umore==="dorme"||B.preso||B.smontato||P.nanna)return 0;
     if(T==="dispettoso")return secondi(B.att)<7?v.d:0;
     if(T==="banana"){const q=v.f?(Date.now()-v.f)/1000:0;return v.f&&q<3?0:v.d*.9}
     if(T==="misura")return 0;
+    if(T==="intruso")return D&&Math.abs(D.x-B.x)<W*.75?Math.sign(D.x-B.x)*.85:0;
     if(T==="gomma")return v.pop?0:v.d*.8;
     if(T==="cucina"||T==="telescopio")return .8;
     if(T==="pupazzo")return v.x>B.x?1:-1;
