@@ -1,4 +1,4 @@
-# BeBotl – sorgente (21/12/2026, versione 44)
+# BeBotl – sorgente (21/12/2026, versione 45)
 
 - `sorgente-index.html` = file principale (master). Le voci stanno nella cartella `voce/NOME.mp3` (nel sito sono i file `voce-NOME.mp3`).
 - `build_pwa.py bebo-NN` crea il sito (index.html + sw.js): legge `/home/claude/web/index.html`, scrive in `/home/claude/pwa/`.
