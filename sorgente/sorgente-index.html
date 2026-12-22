@@ -258,7 +258,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <h4>Un segno sulla nuca</h4>
   <p id="st-nuca">Quando si gira, sulla nuca si vede una spirale con un piccolo pallino. Lui dice che è un segreto del vento… Cosa vorrà dire? Il diario lo svela un pezzo alla volta (il segnalibro 🌀).</p>
   <p style="text-align:center;font-style:italic;font-size:21px;margin-top:22px">… ma questa è tutta fantasia.</p>
-  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 72 del 22/12/2026</p>
+  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 73 del 22/12/2026</p>
 </article></div>
 <div id="riciclo" hidden role="dialog" aria-label="Raccolta differenziata"><div>
   <div class="qt"><span id="r-punti">Rifiuto 1 di 6</span><button class="x" type="button" id="r-chiudi" aria-label="Chiudi">✕</button></div>
@@ -320,7 +320,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       <details><summary>Come si gioca</summary><ul><li>Tocca BeBotl per farlo parlare.</li><li>Prendilo con il dito per spostarlo.</li><li>Striscia il dito nel cielo per far soffiare il vento.</li><li>Se non lo tocchi per 2 minuti, si addormenta.</li><li>Fame, energia, allegria e pulizia scendono anche quando l'app è chiusa: ricordati di lui!</li></ul></details>
       <details><summary>La tua storia con BeBotl</summary><p id="eta"></p></details>
       <details id="mod-diario"><summary>Ricomincia il diario da capo</summary><p class="modonota">Cancella ricordi, altezze e pagine scritte del diario. Le foto restano. Se ti sbagli, puoi recuperarlo qui per 30 giorni.</p><div class="nomebox"><button id="dia-via" type="button">Cancella il diario</button><button id="dia-no" type="button" hidden style="background:#43A047">No</button></div><div class="nomebox" style="margin-top:8px"><button id="dia-rec" type="button" hidden style="background:#1565C0">Recupera il diario cancellato</button></div></details>
-      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 72 del 22/12/2026</b></p></section></div>
+      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 73 del 22/12/2026</b></p></section></div>
   <div class="tasti" id="tasti" hidden></div>
 </div>
 <nav id="schede" aria-label="Sezioni">
@@ -735,8 +735,8 @@ function disegnaGioco(g){const now=Date.now(),q=now-g.pross>0;
 function fineGioco(){const g=B.gioco,n=g.punti,d=g.d;B.gioco=null;P.allegria=lim(P.allegria+Math.min(45,8+n*3));P.energia=lim(P.energia-8);P.pancia=lim(P.pancia-4);
   const ch=g.tipo==="stelle"?"record":"rec_"+g.tipo,rec=n>(P[ch]||0);if(rec)P[ch]=n;umore(n>=5?"festa":"felice",4);frase((n>=5?"Goltl! ":"Ahuiyac! ")+(n===0?"Riproviamo?":g.tipo==="cucu"?"Mi hai trovato "+n+(n===1?" volta!":" volte!"):n+" "+(n===1?d.uno:d.piu)+"!")+(rec&&n>0?" Record!":""),true);statoEl.textContent="La prossima volta un gioco nuovo!";fatto("gioca");disegnaBarre();salva()}
 function bisogni(){if(inStudio())return;if(B.chiuso&&!B.parla&&(B.umore==="normale"||B.umore==="triste")){const fame=P.pancia<25,sc=P.energia<25;
-    const t=fame&&sc?pick(["Tlacualli… e poi cochi. Sono a terra!","Ho fame e sono scarico… aiuto!"]):fame?pick(["Tlacualli… ho fame! Mi dai una pizzatl?","Gnam? Ho la pancia vuota…","Una ciambelotl… per favore?"+tu(.5)]):B.ricarica?pick(["Tonatiuh… mi sto ricaricando!","Pannellino al sole… mmm, che bello.","Ancora un po' di tonatiuh…"]):(momento()==="giorno"&&MONDO.meteo==="sereno"&&!aperto())?pick(["C'è il tonatiuh fuori… portami in giardino!","Fuori c'è il sole! Portami fuori a ricaricarmi?"]):pick(["Sono scarico… e il tonatiuh non c'è. Resto chiuso.","Cochi… niente energia. Un caffetl?","Batteria a terra… mettimi a nanna?"]);
-    umore("triste",4);frase(t,true);return}
+    const t=fame&&sc?pick(["Tlacualli… e poi cochi. Sono a terra!","Ho fame e sono scarico… aiuto!"]):fame?pick(["Ho fame… la pancia brontola. Mi dai da mangiare?","Tlacualli… ho fame! Mi dai una pizzatl?","Uffa… ho tanta fame…","Gnam? Ho la pancia vuota… tocca Cura!","Una ciambelotl… per favore?"+tu(.5)]):B.ricarica?pick(["Tonatiuh… mi sto ricaricando!","Pannellino al sole… mmm, che bello.","Ancora un po' di tonatiuh…"]):(momento()==="giorno"&&MONDO.meteo==="sereno"&&!aperto())?pick(["C'è il tonatiuh fuori… portami in giardino!","Fuori c'è il sole! Portami fuori a ricaricarmi?"]):pick(["Sono scarico… e il tonatiuh non c'è. Resto chiuso.","Cochi… niente energia. Un caffetl?","Batteria a terra… mettimi a nanna?"]);
+    umore("triste",4);frase(t,true);B.inciampo=Date.now();if(suoniOk())tono(520,360,.45,.05,"triangle");return}
   if(B.gioco||P.nanna||B.umore!=="normale")return;
   const m=STATB.map(([k])=>[k,P[k]]).sort((a,b)=>a[1]-b[1])[0];if(m[1]>=30)return;
   const F={pancia:"Tlacualli... tlacualli!",energia:"Cochi... yohualtl...",allegria:"Ayyo... mitotia?",pulizia:"Ayyo! Atl, atl!"};
@@ -750,7 +750,7 @@ setInterval(()=>{const ok=B.chiuso&&solePieno()&&(P.energia<25||B.ricarica);
   if(ok&&!B.ricarica){B.ricarica=true;umore("normale");frase(pick(["Tonatiuh! Apro il mio pannellino…","Tonatiuh! Mi ricarico al sole!"]),true)}
   if(B.ricarica){if(!ok&&P.energia<60){B.ricarica=false;frase(MONDO.meteo==="sereno"?"Ayyo… niente più tonatiuh. Resto chiuso.":"Ayyo, il tempo è brutto! Chiudo il pannellino…",true)}
     else{P.energia=lim(P.energia+.6);P.pianeta=lim((P.pianeta??60)+.05);if(P.energia>=60){B.ricarica=false;umore("felice",3);B.saluta=30;frase("Carico! Tonatiuh, tlazohcamati! Ahuiyac!",true)}}}},1000);
-setInterval(()=>{decadi(1/3600);if(P.energia<=6&&!P.nanna&&!B.gioco)nanna(true);disegnaBarre();if(Date.now()-ultimoBisogno>(B.chiuso?18000:25000)*fattore()*(1+(B.lamenti||0)*.7)){ultimoBisogno=Date.now();if(B.ultimoTocco>(B.toccoLamento||0)){B.lamenti=0;B.toccoLamento=B.ultimoTocco}if((B.lamenti||0)<3){const pr=B.testo;bisogni();if(B.testo!==pr)B.lamenti=(B.lamenti||0)+1}}if(B.gioco){const r=Math.ceil((B.gioco.fine-Date.now())/1000);if(r<=0)fineGioco();else statoEl.textContent=B.gioco.punti+" "+(B.gioco.punti===1?B.gioco.d.uno:B.gioco.d.piu)+(B.gioco.tipo==="colori"?"":" · "+r+" s")}},1000);
+setInterval(()=>{decadi(1/3600);if(P.energia<=6&&!P.nanna&&!B.gioco)nanna(true);disegnaBarre();if(Date.now()-ultimoBisogno>(B.chiuso?18000:25000)*fattore()*(1+(B.lamenti||0)*.7)){ultimoBisogno=Date.now();if(B.ultimoTocco>(B.toccoLamento||0)){B.lamenti=0;B.toccoLamento=B.ultimoTocco}if((B.lamenti||0)<(B.chiuso?5:3)){const pr=B.testo;bisogni();if(B.testo!==pr)B.lamenti=(B.lamenti||0)+1}}if(B.gioco){const r=Math.ceil((B.gioco.fine-Date.now())/1000);if(r<=0)fineGioco();else statoEl.textContent=B.gioco.punti+" "+(B.gioco.punti===1?B.gioco.d.uno:B.gioco.d.piu)+(B.gioco.tipo==="colori"?"":" · "+r+" s")}},1000);
 setInterval(()=>{const now=Date.now();
   if(!B.smontato&&!B.chiuso&&P.energia<25&&ventoOra()<.3&&!P.nanna&&!B.gioco&&!B.att&&!B.preso&&B.umore==="normale"&&now>(B.prossSmonta||0)){B.smontato=true;B.prossSmonta=now+45000;B.fineSmonta=now+6500;fumetto(pick(["Cochi... ayyo...","Ayyo... pataplotl...","Uff... cochi..."]),2.5);noteStanco()}
   if(B.smontato&&now>B.fineSmonta&&P.energia>=10&&!B.preso)rimonta()},1000);
@@ -1813,7 +1813,7 @@ function pasqua(a){const b=a%19,d=Math.floor(a/100),e=a%100,f=Math.floor(d/4),g=
 function festaOggi(){if(B.festaProva!==undefined)return B.festaProva;const d=new Date(),m=d.getMonth()+1,g=d.getDate(),p=oggiN()-pasqua(d.getFullYear());if(m===12&&g===31||m===1&&g===1)return"capodanno";if(m===12&&g>=8||m===1&&g<=6)return"natale";if(p>=-52&&p<=-47)return"carnevale";if(p>=-1&&p<=1)return"pasqua";if(m===10&&g>=25)return"zucche";return""}
 const compleanno=()=>{if(B.compleProva!==undefined)return B.compleProva;const d=new Date(),x=P.comple;return!!x&&x.m===d.getMonth()+1&&(x.g===d.getDate()||x.g===29&&x.m===2&&d.getDate()===28&&new Date(d.getFullYear(),1,29).getMonth()!==1)};
 function auguri(){const d=new Date(),g=d.getDate(),f=festaOggi();if(compleanno())return"Tanti auguri"+(NOME?", "+NOME:"")+"! Oggi è la tua festa!";return{capodanno:g===31?"Stanotte finisce l'anno! Guardiamo i fuochi?":"Buon anno!",natale:g>=24&&g<=26?"Buon Natale!":g===6?"È arrivata la Befana!":"Manca poco al Natale… hai visto le luci?",carnevale:"È Carnevale! Ogni scherzo vale!",pasqua:"Buona Pasqua! Hai visto le uova nel prato?",zucche:"Buuu! Ti ho spaventato?"}[f]||""}
-setTimeout(function festeggia(){const t=auguri();if(!t)return;if(B.att||B.mossa||B.gioco||P.nanna||B.testo||CURA||dialoghiAperti()||!benvEl.hidden||!pannello.hidden||B.umore==="dorme"){setTimeout(festeggia,8000);return}umore(compleanno()?"festa":"felice",4);fumetto(t,4);B.parla=10;if(compleanno())campanella()},15000);
+setTimeout(function festeggia(){const t=auguri();if(!t)return;if(B.chiuso||B.att||B.mossa||B.gioco||P.nanna||B.testo||CURA||dialoghiAperti()||!benvEl.hidden||!pannello.hidden||B.umore==="dorme"){setTimeout(festeggia,8000);return}umore(compleanno()?"festa":"felice",4);fumetto(t,4);B.parla=10;if(compleanno())campanella()},15000);
 function festeDavanti(){const f=festaOggi(),u=Math.min(H/92,W/105);if(B.gioco||CURA||B.zoom>0)return;
   if(f==="carnevale")for(let i=0;i<34;i++){const y=((i*61+B.t*(1.1+i%4*.35))%(H+20))-10,x=(i*47+Math.sin(B.t*.05+i)*14)%W;c.save();c.translate(x,y);c.rotate(B.t*.12+i);c.fillStyle=LUCI[i%5];c.fillRect(-2.6,-1.6,5.2,3.2);c.restore()}
   if(f==="capodanno"&&momento()==="notte"&&P.posto!=="casa")for(let i=0;i<3;i++){const q=(B.t*.011+i*.37)%1,n=Math.floor(B.t*.011+i*.37),x=W*(.15+((n*37+i*29)%70)/100),y=H*(.14+((n*23+i*17)%22)/100);if(q<.25){linea(x,G-(G-y)*q*4,x,G-(G-y)*q*4+9,2,"#FFE082")}else{const e=(q-.25)/.75;c.globalAlpha=1-e;for(let j=0;j<18;j++){const a=j*Math.PI/9,r=Math.sqrt(e)*20*u;ell(x+Math.cos(a)*r,y+Math.sin(a)*r+e*e*12*u,1.1*u*(1-e*.6),1.1*u*(1-e*.6),LUCI[(n+i+j%2)%5])}c.globalAlpha=1}}
@@ -2535,7 +2535,7 @@ function passo(ts){
   F=Math.min(3,(ts-tPrec)/16.67);tPrec=ts;
   B.t=(ts-t0)/70;const now=Date.now();stringi();
   while(nPasso<Math.floor(B.t)){nPasso++;tick(nPasso)}
-  B.chiuso=((P.energia<25&&ventoOra()<.3)||P.pancia<25||B.ricarica)&&!P.nanna&&!B.gioco&&!B.att&&!B.preso&&!B.mossa&&!(B.cibo&&now<B.cibo.fine)&&B.umore!=="dorme"&&!B.svegliando;if(B.chiuso)B.tx=B.x;
+  B.chiuso=((P.energia<25&&ventoOra()<.3)||P.pancia<25||B.ricarica)&&!P.nanna&&!B.gioco&&!B.att&&!B.preso&&!B.mossa&&!(B.cibo&&now<B.cibo.fine)&&B.umore!=="dorme"&&!B.svegliando;if(B.chiuso){B.tx=B.x;const st=P.pancia<25?"Nel guscio: ha fame":B.ricarica?"Nel guscio: si ricarica":"Nel guscio: è scarico";if(statoEl.textContent!==st)statoEl.textContent=st}else if(B.eraChiuso&&!B.gioco&&!B.mossa)statoEl.textContent=NOMI[B.umore]||"";B.eraChiuso=B.chiuso;
   if(B.fine&&now>B.fine){B.fine=0;B.oggetto=null;umore("normale")}
   if(B.testo&&now>B.testoFine){B.testo=null;fum.classList.remove("su")}
   // si addormenta da solo
