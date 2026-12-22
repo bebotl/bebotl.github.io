@@ -38,6 +38,7 @@ nav button{min-width:56px;min-height:48px;border-radius:12px;border:2px solid #6
 nav button:disabled{opacity:.35;cursor:default}
 nav button:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
 #num{min-width:110px;text-align:center;font-style:italic}
+#casa{text-align:center;padding:0 12px 14px}#installa{min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--oro);background:#6B3819;color:#f3e6c4;font:400 18px "IM Fell English",Georgia,serif;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.pg{transition:none}}
 </style>
 </head>
@@ -45,6 +46,7 @@ nav button:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
 <header><h1>La spirale del vento</h1><p>Il segreto sulla nuca di BeBotl</p></header>
 <div id="scena"><div id="libro"></div></div>
 <nav><button id="prima" type="button" aria-label="Pagina prima">‹</button><span id="num"></span><button id="dopo" type="button" aria-label="Pagina dopo">›</button></nav>
+<div id="casa" hidden><button id="installa" type="button">Metti il libro nella schermata Home</button></div>
 <script>
 {
 const N=26,img=i=>`p${String(i).padStart(2,"0")}.jpg`;
@@ -73,6 +75,10 @@ let x0=null;addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:
 addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)vai(dx<0?1:-1);x0=null},{passive:true});
 addEventListener("resize",()=>{if(pos>0&&doppio()&&pos%2)pos--;mostra(0)});
 mostra(0);
+let richiesta=null;const casa=document.getElementById("casa");
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();richiesta=e;casa.hidden=false});
+document.getElementById("installa").onclick=async()=>{if(!richiesta)return;richiesta.prompt();try{await richiesta.userChoice}catch(x){}richiesta=null;casa.hidden=true};
+addEventListener("appinstalled",()=>{casa.hidden=true});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script>
