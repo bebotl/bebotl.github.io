@@ -265,7 +265,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <h4>Un segno sulla nuca</h4>
   <p>Quando si gira, sulla nuca si vede un piccolo segno a spirale con scritto <b>N°1</b>. Bedo dice che c'era già quando l'ha montato… e nessuno sa chi ce l'abbia messo.</p>
   <p style="text-align:center;font-style:italic;font-size:21px;margin-top:22px">… ma questa è tutta fantasia.</p>
-  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 61 del 22/12/2026</p>
+  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 62 del 22/12/2026</p>
 </article></div>
 <div id="riciclo" hidden role="dialog" aria-label="Raccolta differenziata"><div>
   <div class="qt"><span id="r-punti">Rifiuto 1 di 6</span><button class="x" type="button" id="r-chiudi" aria-label="Chiudi">✕</button></div>
@@ -326,7 +326,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <section class="gruppo"><h3>Aiuto e informazioni</h3>
       <details><summary>Come si gioca</summary><ul><li>Tocca BeBotl per farlo parlare.</li><li>Prendilo con il dito per spostarlo.</li><li>Striscia il dito nel cielo per far soffiare il vento.</li><li>Se non lo tocchi per 2 minuti, si addormenta.</li><li>Fame, energia, allegria e pulizia scendono anche quando l'app è chiusa: ricordati di lui!</li></ul></details>
       <details><summary>La tua storia con BeBotl</summary><p id="eta"></p></details>
-      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 61 del 22/12/2026</b></p></section></div>
+      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 62 del 22/12/2026</b></p></section></div>
   <div class="tasti" id="tasti" hidden></div>
 </div>
 <nav id="schede" aria-label="Sezioni">
@@ -353,7 +353,7 @@ function italiano(t){if(Object.hasOwn(FRASI_INTERE,t))return FRASI_INTERE[t];for
 let NOME="";try{NOME=localStorage.getItem("bebo-nome")||""}catch(e){}
 try{const u=new URLSearchParams(location.search).get("nome");if(u){NOME=u.trim().slice(0,20);localStorage.setItem("bebo-nome",NOME)}}catch(e){}
 /* ogni tanto mette il nome in fondo alla frase: "Che bello, Sara!" */
-let ultimoNome=0;function colNome(t){if(!NOME||B.att&&B.att.tipo==="intruso"||t.length>46||t.length<8||t.toLowerCase().includes(NOME.toLowerCase())||/Bedo|Dadotl|spinto|bullone|birbante|gambe|BLA|«|la la|Record|\.\.\.[!?]?$/i.test(t)||!/[a-zà-ù][!?]$/.test(t)||Date.now()-ultimoNome<20000||Math.random()>.55)return t;ultimoNome=Date.now();return t.slice(0,-1)+", "+NOME+t.slice(-1)}
+let ultimoNome=0;function colNome(t){if(!NOME||B.att&&(B.att.tipo==="intruso"||B.att.tipo==="dadotl")||t.length>46||t.length<8||t.toLowerCase().includes(NOME.toLowerCase())||/Bedo|Dadotl|spinto|bullone|birbante|gambe|BLA|«|la la|Record|\.\.\.[!?]?$/i.test(t)||!/[a-zà-ù][!?]$/.test(t)||Date.now()-ultimoNome<20000||Math.random()>.55)return t;ultimoNome=Date.now();return t.slice(0,-1)+", "+NOME+t.slice(-1)}
 const tu=(p)=>NOME&&Math.random()<(p??1)?" "+NOME:"";
 let voce=true,sbloccato=false,ultimo=0;try{voce=localStorage.getItem("bebo-voce")!=="no"}catch(e){}
 // voce con Web Audio: dopo il primo tocco l'audio resta sbloccato (anche per la seconda parola e per le frasi da solo)
@@ -1571,6 +1571,18 @@ const ATT={
      if(Math.abs(B.x-v.x)<10*k){v.preso=1;B.tx=v.bin+(v.bin>B.x?-24:24)*k;fumetto("Lo porto nel bidone!",2);B.parla=5}}
    else if(!v.messo&&Math.abs(B.x-B.tx)<4*k){v.messo=1;P.pianeta=lim((P.pianeta??60)+3);umore("felice",3);frase(bk==="carta"?"Carta nel blu! Il pianeta ringrazia!":"Plastica e metalli nel giallo! Ahuiyac!",true)}}},
 /* BEDO 21/12/2026: "Abbracciamoci": apre le braccia, viene davanti allo schermo finche' resta solo il viso, manda un bacio e torna indietro */
+ dadotl:{n:"Dadotl lo sbaciucchia",dove:"*",ok:()=>amicoArrivato()&&!!D&&D.s!=="dorme"&&D.s!=="pisolino"&&dadoVisibile(),dur:13000,
+  avvio(a){const lato=D.x<B.x?-1:1;a.v={lato,cuori:[],ub:0,lp:lato*.5,x0:D.x};B.tx=B.x;D.s="coccola";D.em="felice";umore("normale");fumetto("Dadotl? Che cosa fai?",2.2);B.parla=6},
+  mani:(a,q,t)=>q<.27?[null,null]:q<.55?[[20+Math.sin(t*.9)*2.5,33],[50-Math.sin(t*.9)*2.5,33]]:q<.63?[[25,53],[45,53]]:q<.88?[[31,45+Math.sin(t*.3)],[39,45-Math.sin(t*.3)]]:[null,null],
+  ogni(a,q){const v=a.v;
+   if(q>.27&&!v.f1){v.f1=1;umore("normale");fumetto(pick(["Ehi! No no, Dadotl! Niente baci!","Ayyo! Mi sbaciucchi tutto!"]),2.4);B.parla=8}
+   if(q>.43&&!v.f2){v.f2=1;fumetto(pick(["Basta, basta! Sono un robot serio!","Uffa, che appiccicoso!"]),2.2);B.parla=7}
+   if(q>.55&&!v.f3){v.f3=1;umore("triste",2);fumetto("Uh… ci sei rimasto male?",2);B.parla=6}
+   if(q>.63&&!v.f4){v.f4=1;umore("felice",7);fumetto("Va bene, dai… vieni qui!",2.2);B.parla=7}
+   if(q>.76&&!v.f5){v.f5=1;fumetto("Mua! Anch'io ti voglio bene, Dadotl!",2.6);B.parla=9;schiocco()}},
+  mondo(a){const now=Date.now();a.v.cuori=a.v.cuori.filter(h=>now-h.t<1600);for(const h of a.v.cuori){const q=(now-h.t)/1600;c.save();c.globalAlpha=q>.6?(1-q)/.4:1;cuore(h.x+Math.sin(q*6+h.f)*4*k,h.y-q*22*k,h.s*(.7+q*.6),h.c);c.restore()}
+   const v=a.v;if(v.mua&&now-v.mua<700){c.save();c.font=`800 ${Math.round(4.2*k)}px Nunito,sans-serif`;c.textAlign="center";c.fillStyle="#E91E63";c.strokeStyle="#FFFFFF";c.lineWidth=k*.8;const x=D.x+v.lato*-2*k,y=G+D.y-22*k-(now-v.mua)/700*6*k;c.strokeText("smack!",x,y);c.fillText("smack!",x,y);c.restore()}},
+  fine(a){if(D){D.s="salti";D.n=2;D.t=Date.now();D.sopra=false;D.em="felice"}P.allegria=lim(P.allegria+8);disegnaBarre();salva();umore("felice",3);fumetto(pick(["Che appiccicoso, Dadotl! Però ti voglio bene.","Ahuiyac! Ma i baci… solo ogni tanto!"]),2.8);B.parla=8}},
  abbraccio:{n:"Abbraccio",dove:"*",ok:()=>false,dur:9600,
   avvio(a){a.v={cuori:[],zoom:0};B.tx=W/2;umore("felice",10);frase("Abbracciamoci! Nehuatl e tehuatl!",true)},
   mani:(a,q,t)=>[[8,30+Math.sin(t*.5)*2],[62,30-Math.sin(t*.5)*2]],
@@ -1895,7 +1907,17 @@ function guaio(){const lib=!B.att&&!B.mossa&&!P.nanna&&B.umore==="normale"&&!B.a
   if(r<.8){D.s="ruba";D.tx=B.x+lato*8*k;return}
   if(r<.9){D.s="salti";D.n=5;return}
   D.s="pisolino"}
-function muoviDado(){if(B.att&&B.att.tipo==="intruso"){if(!D)return;const u=Math.min(H/92,W/105),dx=D.tx-D.x;if(Math.abs(dx)>2){D.x+=Math.sign(dx)*Math.min(Math.abs(dx),D.vel*u*F);D.d=Math.sign(dx);if(D.y===0)D.vy=-1.5}else D.d=B.x>D.x?1:-1;D.vy+=.28*F;D.y+=D.vy*F;if(D.y>0){D.y=0;D.vy=0}return}
+/* BEDO 22/12/2026: Dadotl corre, salta in braccio a BeBotl e lo riempie di baci; lui all'inizio non vuole, poi lo abbraccia */
+function dadotlPasso(a){const v=a.v,q=qAtt(),now=Date.now(),u=Math.min(H/92,W/105),bx=B.x+v.lato*2.5*k,yA=-13.5*k,e=x=>x*x*(3-2*x);B.tx=B.x;D.d=-v.lato;
+  const bacio=(n,ogni)=>{if(now-v.ub<ogni)return;v.ub=now;v.mua=now;schiocco();for(let i=0;i<n;i++)v.cuori.push({x:B.x+rnd(-9,9)*k,y:G-50*k+rnd(-4,4)*k,t:now+i*120,s:k*rnd(1.1,1.7),f:rnd(0,6),c:pick(["#FF4FA3","#F44336","#FF80AB","#E91E63"])})};
+  if(q<.18){v.lp=v.lato*.5;const tx=B.x+v.lato*24*k;D.x+=(tx-D.x)*Math.min(1,.06*F);D.y=-Math.abs(Math.sin(now/140))*2.2*u;D.sopra=false;v.xs=D.x;return}
+  if(q<.27){const f=(q-.18)/.09;D.x=v.xs+(bx-v.xs)*e(f);D.y=yA*f-Math.sin(f*Math.PI)*14*k;D.sopra=f>.55;return}
+  D.sopra=true;D.x=bx+Math.sin(now/180)*.8*k;D.y=yA+Math.sin(now/260)*.6*k;
+  if(q<.55){v.lp=-v.lato*.6;D.em="felice";D.x+=Math.sin(now/90)*.9*k;bacio(1,650);return}
+  if(q<.63){v.lp=v.lato*.3;D.em="timido";return}
+  if(q<.88){v.lp=0;D.em="felice";bacio(2,420);return}
+  v.lp=0;const f=(q-.88)/.12,tx=B.x+v.lato*24*k;D.x=bx+(tx-bx)*e(f);D.y=yA*(1-f)-Math.sin(f*Math.PI)*9*k;D.sopra=f<.45;if(f>=1)D.y=0}
+function muoviDado(){if(B.att&&B.att.tipo==="dadotl"&&D){dadotlPasso(B.att);return}if(D)D.sopra=false;if(B.att&&B.att.tipo==="intruso"){if(!D)return;const u=Math.min(H/92,W/105),dx=D.tx-D.x;if(Math.abs(dx)>2){D.x+=Math.sign(dx)*Math.min(Math.abs(dx),D.vel*u*F);D.d=Math.sign(dx);if(D.y===0)D.vy=-1.5}else D.d=B.x>D.x?1:-1;D.vy+=.28*F;D.y+=D.vy*F;if(D.y>0){D.y=0;D.vy=0}return}
   if(!amicoArrivato()){D=null;return}if(D&&D.s==="guidato"){D.s="cammina";D.tx=dentro(D.x);D.preso=0;D.t=Date.now()}
   /* inseparabili: se BeBotl si allontana lo segue, se e' triste va da lui */
   if(D&&D.s==="cammina"&&!B.att&&Math.abs(D.x-B.x)>46*k)D.tx=dentro(B.x+(D.x<B.x?-1:1)*29*k);if(D&&B.umore==="triste"&&!B.affranto&&D.s==="cammina"&&Math.abs(D.x-B.x)<30*k&&Date.now()-(D.cons||0)>15000){D.cons=Date.now();D.s="salti";D.n=3}
@@ -2032,6 +2054,7 @@ function latoPosa(){if(B.umore==="dorme"||B.preso||B.smontato||P.nanna)return 0;
     if(T==="dispettoso")return secondi(B.att)<7?v.d:0;
     if(T==="banana"){const q=v.f?(Date.now()-v.f)/1000:0;return v.f&&q<3?0:v.d*.9}
     if(T==="misura")return 0;
+    if(T==="dadotl")return v.lp||0;
     if(T==="intruso")return D&&Math.abs(D.x-B.x)<W*.75?Math.sign(D.x-B.x)*.85:0;
     if(T==="gomma")return v.pop?0:v.d*.8;
     if(T==="cucina"||T==="telescopio")return .8;
@@ -2056,7 +2079,7 @@ function fermaScena(){B.mossa=null;B.volo=false;if(B.att){if(B.umore==="dorme"&&
 let ultimeScene=[],prossVolta=Date.now()+20000+Math.random()*20000;
 function inventa(forza){if(B.gioco||P.nanna||B.annaffia)return;
   const g=aperto(),me=MONDO.meteo,notte=momento()==="notte";
-  const coerente=k2=>{if(P.posto==="mare"&&!["palla","aquilone","bolle","giocoliere","nascondino","caffe","dipinge","starnuto","ginnastica","chitarra","cartaccia","pulisci","libro","singhiozzo","banana","gomma","calamita","misura"].includes(k2))return false;if(freddo())return["pupazzo","starnuto"].includes(k2);if(g&&(me==="pioggia"||me==="neve"))return["pozzanghere","pupazzo","starnuto"].includes(k2);if(g&&notte)return["telescopio","chitarra","pupazzo","starnuto","nascondino","bolle","caffe","singhiozzo","banana","gomma"].includes(k2);return true};
+  const coerente=k2=>{if(P.posto==="mare"&&!["palla","aquilone","bolle","giocoliere","nascondino","caffe","dipinge","starnuto","ginnastica","chitarra","cartaccia","pulisci","libro","singhiozzo","banana","gomma","calamita","misura","dadotl"].includes(k2))return false;if(freddo())return["pupazzo","starnuto"].includes(k2);if(g&&(me==="pioggia"||me==="neve"))return["pozzanghere","pupazzo","starnuto"].includes(k2);if(g&&notte)return["telescopio","chitarra","pupazzo","starnuto","nascondino","bolle","caffe","singhiozzo","banana","gomma","dadotl"].includes(k2);return true};
   const scelte=Object.keys(ATT).filter(k2=>{const A=ATT[k2];return(A.dove==="*"||A.dove===P.posto||(P.posto==="mare"&&(k2==="palla"||k2==="aquilone")))&&(!A.ok||A.ok())&&coerente(k2)&&!ultimeScene.includes(k2)});if(!scelte.length)return;
   const tipo=!forza&&scelte.includes("libro")&&Date.now()-(B.letto||0)>480000&&Math.random()<.4?"libro":scegliScena(scelte);ultimeScene=[tipo,...ultimeScene].slice(0,4);sveglia();umore("normale");
   const A=ATT[tipo],a={tipo,inizio:Date.now(),dur:A.dur*rnd(.85,1.2)};B.att=a;statoEl.textContent="Scena: "+A.n;A.avvio(a);P.scene=(P.scene||0)+1;disegnaBarre()}
@@ -2276,7 +2299,7 @@ function passo(ts){
   const ZM=B.zoom=B.att&&B.att.tipo==="abbraccio"?ATT.abbraccio.zoom(B.att):0;
   if(ZM>0){c.save();const sf=1+.35*ZM;c.translate(W/2,G);c.scale(sf,sf);c.translate(-W/2,-G)}sfondo();disegnaVento();if(ZM>0)c.restore();
   if(B.att&&ATT[B.att.tipo].dietro)ATT[B.att.tipo].dietro(B.att);
-  if(ZM>0){const cy=G+B.y-(47-2*ZM)*k,sc=1+(Math.min(Math.max(W/(31*k),H/(38*k)),H*1.5/(36*k))-1)*ZM,ba=B.att.v.tb?Math.sin(Math.min(1,(Date.now()-B.att.v.tb)/700)*Math.PI):0;c.save();c.translate(B.x+(W/2-B.x)*ZM,cy+(H*.5-cy)*ZM);c.rotate(-.07*ba);c.scale(sc*(1+.07*ba),sc*(1+.07*ba));c.translate(-B.x,-cy);robot();c.restore()}else if(!(B.gioco&&B.gioco.tipo==="cucu"&&B.gioco.fase==="scegli")){disegnaDado();robotPorta()}effetti();disegnaPacco();festeDavanti();disegnaCura();posFumetto();
+  if(ZM>0){const cy=G+B.y-(47-2*ZM)*k,sc=1+(Math.min(Math.max(W/(31*k),H/(38*k)),H*1.5/(36*k))-1)*ZM,ba=B.att.v.tb?Math.sin(Math.min(1,(Date.now()-B.att.v.tb)/700)*Math.PI):0;c.save();c.translate(B.x+(W/2-B.x)*ZM,cy+(H*.5-cy)*ZM);c.rotate(-.07*ba);c.scale(sc*(1+.07*ba),sc*(1+.07*ba));c.translate(-B.x,-cy);robot();c.restore()}else if(!(B.gioco&&B.gioco.tipo==="cucu"&&B.gioco.fase==="scegli")){if(D&&D.sopra&&B.att&&B.att.tipo==="dadotl"){robotPorta();disegnaDado()}else{disegnaDado();robotPorta()}}effetti();disegnaPacco();festeDavanti();disegnaCura();posFumetto();
   requestAnimationFrame(passo);
 }
 requestAnimationFrame(passo);
