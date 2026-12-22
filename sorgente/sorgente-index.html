@@ -256,7 +256,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <h4>Un segno sulla nuca</h4>
   <p>Quando si gira, sulla nuca si vede un piccolo segno a spirale con scritto <b>N°1</b>. Bedo dice che c'era già quando l'ha montato… e nessuno sa chi ce l'abbia messo.</p>
   <p style="text-align:center;font-style:italic;font-size:21px;margin-top:22px">… ma questa è tutta fantasia.</p>
-  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 64 del 22/12/2026</p>
+  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 65 del 22/12/2026</p>
 </article></div>
 <div id="riciclo" hidden role="dialog" aria-label="Raccolta differenziata"><div>
   <div class="qt"><span id="r-punti">Rifiuto 1 di 6</span><button class="x" type="button" id="r-chiudi" aria-label="Chiudi">✕</button></div>
@@ -317,7 +317,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <section class="gruppo"><h3>Aiuto e informazioni</h3>
       <details><summary>Come si gioca</summary><ul><li>Tocca BeBotl per farlo parlare.</li><li>Prendilo con il dito per spostarlo.</li><li>Striscia il dito nel cielo per far soffiare il vento.</li><li>Se non lo tocchi per 2 minuti, si addormenta.</li><li>Fame, energia, allegria e pulizia scendono anche quando l'app è chiusa: ricordati di lui!</li></ul></details>
       <details><summary>La tua storia con BeBotl</summary><p id="eta"></p></details>
-      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 64 del 22/12/2026</b></p></section></div>
+      <details id="mod-diario"><summary>Ricomincia il diario da capo</summary><p class="modonota">Cancella ricordi, altezze e pagine scritte del diario. Le foto restano. Se ti sbagli, puoi recuperarlo qui per 30 giorni.</p><div class="nomebox"><button id="dia-via" type="button">Cancella il diario</button><button id="dia-no" type="button" hidden style="background:#43A047">No</button></div><div class="nomebox" style="margin-top:8px"><button id="dia-rec" type="button" hidden style="background:#1565C0">Recupera il diario cancellato</button></div></details>
+      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 65 del 22/12/2026</b></p></section></div>
   <div class="tasti" id="tasti" hidden></div>
 </div>
 <nav id="schede" aria-label="Sezioni">
@@ -1987,7 +1988,7 @@ function pagineDiario(){const v=vita(),l=livello(),e=esperienza(),su=ETA[l+1],x=
   aGruppi(TESORI.map((z,i)=>[z,i]),12).forEach((c2,k2)=>pg(k2?"":"tesori",capo("I miei tesori",t.length+" su "+TESORI.length)+`<div class="li-tes">${c2.map(([z,i])=>t.includes(i)?`<button type="button" data-tes="${i}" aria-label="${z[1]}" style="transform:rotate(${(i*5%7-3)*2}deg)">${z[0]}</button>`:`<span aria-label="Ancora da trovare">?</span>`).join("")}</div><p class="li-s">${t.length?"Tocca un tesoro: ti racconta una cosa!":"Ne arriva uno al giorno, nel pacchetto"}</p>`));
   pg("scrivo",capo("Scrivo io",NOME?"le pagine di "+esc2(NOME):"le tue pagine")+`<textarea id="li-testo" maxlength="180" rows="5" placeholder="Caro diario, oggi…" aria-label="Scrivi nel diario"></textarea><button type="button" class="li-tasto" data-az="scrivi">Metti nel diario</button><p class="li-s">Resta su questo telefono, non lo mandiamo a nessuno.</p>`);
   n.slice().reverse().forEach((z,i)=>pg("",`<p class="li-data">${giorno(z.g,{weekday:"long",day:"numeric",month:"long"})}</p><p class="li-mano">${esc2(z.t)}</p><button type="button" class="li-tasto piccolo" data-az="strappa" data-n="${n.length-1-i}">Togli questa pagina</button>`));
-  pg("",`<div class="li-fine"><p class="li-cap">Le altre pagine le scriveremo insieme.</p><div class="li-spira" aria-hidden="true">${SPIRA}</div><button type="button" class="li-tasto piccolo" data-az="ricomincia">Ricomincia il diario da capo</button></div>`);return p}
+  pg("",`<div class="li-fine"><p class="li-cap">Le altre pagine le scriveremo insieme.</p><div class="li-spira" aria-hidden="true">${SPIRA}</div><p class="li-cap" style="font-size:.8em;opacity:.7">Per ricominciarlo da capo: Impostazioni</p></div>`);return p}
 const SPIRA=(()=>{let d="";for(let a=0;a<16;a+=.3){const r=2.3*a;d+=(a?"L":"M")+(50+Math.cos(a)*r).toFixed(1)+" "+(50+Math.sin(a)*r).toFixed(1)}return`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43"/><path d="${d}"/></svg>`})();
 function mostraPagina(){const z=liTutte[liN],cop=z.h==="copertina";libEl.classList.toggle("chiuso",cop);liPag.innerHTML=cop?`<button type="button" class="li-cop" data-az="avanti" aria-label="Apri il diario"><i></i><i></i><i></i><i></i><span>Il diario di</span><b>BeBotl</b>${NOME?`<span>e ${esc2(NOME)}</span>`:""}${SPIRA}<em>Tocca per aprire</em></button>`:`<div class="li-dentro">${z.h}</div><small class="li-num">${liN}</small>`;liPag.scrollTop=0;liSi=0;
   document.getElementById("li-prec").disabled=liN===0;document.getElementById("li-succ").disabled=liN===liTutte.length-1;const cv2=document.getElementById("li-dado");if(cv2)ritrattoDado(cv2)}
@@ -1997,6 +1998,13 @@ function ritrattoDado(q){const o=q.getContext("2d"),am=amicizia(),I="#5A2E14";o.
 function gira(verso,dove){const n=dove!==undefined?dove:liN+verso;if(n<0||n>=liTutte.length||n===liN)return;const v=n>liN?1:-1,copia=liPag.cloneNode(true);copia.removeAttribute("id");copia.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));copia.className="li-foglio "+(v>0?"via":"");copia.setAttribute("aria-hidden","true");const chiuso=libEl.classList.contains("chiuso");liN=n;mostraPagina();
   if(v>0){if(chiuso)copia.classList.add("cuoio");liPag.parentNode.appendChild(copia);setTimeout(()=>copia.remove(),520)}else{liPag.classList.remove("torna");void liPag.offsetWidth;liPag.classList.add("torna")}if(suoniOk()){fruscio(2300,.2,.13);setTimeout(()=>fruscio(1500,.14,.09),130)}}
 function apriLibro(seg){if(B.gioco||CURA||inStudio())return;sblocca();B.ultimoTocco=Date.now();chiudiPannello();if(!armEl.hidden)chiudiArmadio();liTutte=pagineDiario();liN=seg?Math.max(0,liTutte.findIndex(z=>z.seg===seg)):0;mostraPagina();libEl.hidden=false;vita().letto=Date.now();salva();segnaLibro();if(suoniOk())fruscio(700,.3,.12,"lowpass")}
+/* BEDO 22/12/2026: "ricomincia il diario" spostato nelle Impostazioni, con conferma lenta e recupero per 30 giorni */
+{const via=document.getElementById("dia-via"),no=document.getElementById("dia-no"),rec=document.getElementById("dia-rec"),det=document.getElementById("mod-diario");let st=0,tt=0;
+ const agg=()=>{const v=P.diarioVecchio;rec.hidden=!(v&&Date.now()-v.g<30*864e5)},torna=()=>{st=0;clearTimeout(tt);via.textContent="Cancella il diario";via.disabled=false;via.style.opacity="";no.hidden=true};
+ det.addEventListener("toggle",()=>{torna();agg()});no.addEventListener("click",torna);
+ via.addEventListener("click",()=>{if(via.disabled)return;if(!st){st=1;via.textContent="Sì, cancella tutto";via.disabled=true;via.style.opacity=".45";no.hidden=false;setTimeout(()=>{if(st){via.disabled=false;via.style.opacity=""}},2000);tt=setTimeout(torna,12000);return}
+  P.diarioVecchio={g:Date.now(),vita:P.vita,note:P.note||[]};delete P.vita;P.note=[];vita();salva();torna();agg();toast("Diario ricominciato. Se ti sei sbagliato, puoi recuperarlo qui.")});
+ rec.addEventListener("click",()=>{const v=P.diarioVecchio;if(!v)return;P.vita=v.vita;P.note=v.note||[];delete P.diarioVecchio;vita();salva();agg();toast("Diario recuperato!")})}
 function chiudiLibro(){libEl.hidden=true;B.ultimoTocco=Date.now();if(suoniOk())fruscio(500,.22,.16,"lowpass")}
 function rifaiLibro(){if(libEl.hidden)return;liTutte=pagineDiario();liN=Math.min(liN,liTutte.length-1);mostraPagina()}
 function segnaLibro(){const v=vita(),u=Math.max(0,...v.ric.map(r=>r.g));document.getElementById("b-libro").classList.toggle("nuovo",u>(v.letto||0))}setInterval(segnaLibro,3000);
