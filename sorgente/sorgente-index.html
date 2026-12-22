@@ -256,7 +256,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <h4>Un segno sulla nuca</h4>
   <p>Quando si gira, sulla nuca si vede un piccolo segno a spirale con scritto <b>N°1</b>. Bedo dice che c'era già quando l'ha montato… e nessuno sa chi ce l'abbia messo.</p>
   <p style="text-align:center;font-style:italic;font-size:21px;margin-top:22px">… ma questa è tutta fantasia.</p>
-  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 63 del 22/12/2026</p>
+  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 64 del 22/12/2026</p>
 </article></div>
 <div id="riciclo" hidden role="dialog" aria-label="Raccolta differenziata"><div>
   <div class="qt"><span id="r-punti">Rifiuto 1 di 6</span><button class="x" type="button" id="r-chiudi" aria-label="Chiudi">✕</button></div>
@@ -317,7 +317,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <section class="gruppo"><h3>Aiuto e informazioni</h3>
       <details><summary>Come si gioca</summary><ul><li>Tocca BeBotl per farlo parlare.</li><li>Prendilo con il dito per spostarlo.</li><li>Striscia il dito nel cielo per far soffiare il vento.</li><li>Se non lo tocchi per 2 minuti, si addormenta.</li><li>Fame, energia, allegria e pulizia scendono anche quando l'app è chiusa: ricordati di lui!</li></ul></details>
       <details><summary>La tua storia con BeBotl</summary><p id="eta"></p></details>
-      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 63 del 22/12/2026</b></p></section></div>
+      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 64 del 22/12/2026</b></p></section></div>
   <div class="tasti" id="tasti" hidden></div>
 </div>
 <nav id="schede" aria-label="Sezioni">
@@ -445,7 +445,10 @@ const AZ=[
  {id:"dorme",n:"Fallo dormire",c:"#3F6FD8",f(){dormi()}},
  {id:"inventa",n:"Inventa una scena",c:"#00BFA5",f(){fermaScena();inventa(1)}},
  {id:"buffo",n:"Fai il buffone",c:"#8E24AA",f(){buffone();impara("buffo",1,"buffo")}},
- {id:"casa",n:"In casa",c:"#8D6E63",f(){vaiIn("casa")}},
+ {id:"casa",n:"In casa",c:"#8D6E63",f(){vaiCasaStanza("soggiorno")}},
+ {id:"cucina",n:"In cucina",c:"#FF8A65",f(){vaiCasaStanza("cucina")}},
+ {id:"bagno",n:"In bagno",c:"#26C6DA",f(){vaiCasaStanza("bagno")}},
+ {id:"cameretta",n:"In cameretta",c:"#9575CD",f(){vaiCasaStanza("cameretta")}},
  {id:"giardino",n:"In giardino",c:"#43A047",f(){vaiIn("giardino")}},
  {id:"mare",n:"Al mare",c:"#29B6F6",f(){vaiIn("mare")}},
  {id:"pioggia",n:"Fai piovere",c:"#5C8DB8",f(){meteo("pioggia")}},
@@ -495,7 +498,7 @@ function dormi(){umore("dorme");fumetto(solePieno()?"Faccio un pisolino al sole.
 for(const ev of ["pointerdown","touchend","click"])document.addEventListener(ev,()=>sblocca(),{capture:true,passive:true});
 setTimeout(()=>{B.ultimoTocco=Date.now();if(P.nanna||B.umore==="dorme"){umore("dorme");return}umore("felice",3);B.saluta=30;if(ASSENZA>3*36e5){const m=STATB.map(([k2])=>[k2,P[k2]]).sort((a,b)=>a[1]-b[1])[0];fumetto("Niltze"+tu()+"! Che bello rivederti, mi mancavi!"+(m[1]<35?{pancia:" Ho tanta fame…",energia:" Sono stanco…",allegria:" Mi sono annoiato…",pulizia:" Sono tutto sporco…",fiori:" I fiori hanno sete!"}[m[0]]:""),4.5)}else fumetto("Niltze"+tu()+"! "+salutoGiusto()+" Quen tinemi?",3.5);B.parla=12},700);
 cv.addEventListener("click",e=>{if(B.noClick){B.noClick=false;return}if(CURA)return;sblocca();B.ultimoTocco=Date.now();if(inStudio()){shhh();return}
-  {const r=cv.getBoundingClientRect();if(armEl.hidden&&(toccaPacco(e.clientX-r.left,e.clientY-r.top)||toccaDado(e.clientX-r.left,e.clientY-r.top)))return}
+  {const r=cv.getBoundingClientRect();if(armEl.hidden&&(toccaPacco(e.clientX-r.left,e.clientY-r.top)||toccaDado(e.clientX-r.left,e.clientY-r.top)||toccaCasa(e.clientX-r.left,e.clientY-r.top)))return}
   if(B.att&&ATT[B.att.tipo].tap&&!B.gioco&&ATT[B.att.tipo].tap(B.att)){sblocca();P.allegria=lim(P.allegria+3);return}
   if(B.att&&B.att.tipo==="pulisci"){const r=cv.getBoundingClientRect();if(ATT.pulisci.tocca(B.att,e.clientX-r.left,e.clientY-r.top))return}
   if(B.smontato&&!B.gioco){rimonta();P.allegria=lim(P.allegria+2);return}
@@ -777,7 +780,7 @@ disegnaBarre();etichettaNanna();etichettaCopri();
 
 /* ---------- barra delle sezioni in fondo e pannelli ---------- */
 /* BEDO 21/12/2026: ogni tasto al suo posto. Cura = i suoi bisogni; Gioca = giochi da fare insieme; Mondo = posto e tempo; Mosse = quello che gli fai fare; Parole = parlare con lui */
-const SEZ={cura:["c-mangia","c-lava","c-nanna","c-coccole","c-abbraccio","c-copri","c-annaffia"],gioca:["c-gioca","t-compiti","t-calcoli","t-forme","t-quiz","t-riciclo","t-pulisci","t-inventa"],mondo:["t-casa","t-giardino","t-mare","t-sole","t-pioggia","t-neve","t-vento"],mosse:["t-buffo","t-ciao","t-dorme","t-leggi","t-festa","t-felice","t-triste","t-vola","t-corsa","t-piroetta","t-capriola","t-rotola"],parole:["t-domanda","t-parla"]};
+const SEZ={cura:["c-mangia","c-lava","c-nanna","c-coccole","c-abbraccio","c-copri","c-annaffia"],gioca:["c-gioca","t-compiti","t-calcoli","t-forme","t-quiz","t-riciclo","t-pulisci","t-inventa"],mondo:["t-casa","t-cucina","t-bagno","t-cameretta","t-giardino","t-mare","t-sole","t-pioggia","t-neve","t-vento"],mosse:["t-buffo","t-ciao","t-dorme","t-leggi","t-festa","t-felice","t-triste","t-vola","t-corsa","t-piroetta","t-capriola","t-rotola"],parole:["t-domanda","t-parla"]};
 const TIT={impostazioni:"Impostazioni",missione:"Missione del giorno",cura:"Prenditi cura di BeBotl",gioca:"Gioca e impara",mondo:"Il suo mondo",mosse:"Cosa gli fai fare?",parole:"Parla con BeBotl"};
 for(const[sz,ids]of Object.entries(SEZ)){const box=sz==="cura"?document.getElementById("cure"):document.getElementById("s-"+sz);ids.forEach(id=>{const el=document.getElementById(id);if(el)box.appendChild(el)})}
 /* BEDO 21/12/2026: ogni barra ha accanto il tasto che la fa salire, cosi' si capisce cosa fare */
@@ -847,7 +850,7 @@ function oggettiVinti(){const a=P.addosso||{},t=B.t;
   if(P.posto==="mare"&&a.mare){const x=W*.3,y=G+(H-G)*.42,u=k*.8;c.save();c.translate(x,y);c.scale(u,u);c.fillStyle="#D9A441";for(const[dx,w,h]of[[-9,6,11],[3,6,11],[-4,8,16]]){c.fillRect(dx,-h,w,h);for(let i=0;i<3;i++)c.fillRect(dx+i*w/3+.2,-h-1.6,w/3-.9,1.8)}c.fillStyle="#8D6225";c.beginPath();c.arc(0,-3,2,Math.PI,0);c.lineTo(2,0);c.lineTo(-2,0);c.fill();linea(0,-17,0,-24,.6,"#6D4C41");c.fillStyle="#E53935";c.beginPath();c.moveTo(0,-24);c.lineTo(6+Math.sin(t*.4),-22.3);c.lineTo(0,-20.4);c.fill();c.restore()}
   if(P.posto==="giardino"&&a.giardino){const x=W*.3,y=G+(H-G)*.4,u=k*.72;c.save();c.translate(x,y);c.scale(u,u);ell(0,0,8,1.8,"rgba(0,0,0,.25)");rr(-5.5,-12,11,12,3);c.fillStyle="#1E88E5";c.fill();c.fillStyle="#5D4037";c.fillRect(-5.5,-5.4,11,1.6);ell(0,-15.5,4.6,4.4,"#FFCCAA");c.beginPath();c.moveTo(-5,-15);c.quadraticCurveTo(0,-3,5,-15);c.closePath();c.fillStyle="#FAFAFA";c.fill();ell(0,-15,1.4,1.1,"#F4A582");ell(-1.9,-16.8,.6,.7,"#212121");ell(1.9,-16.8,.6,.7,"#212121");c.beginPath();c.moveTo(-5.4,-18);c.lineTo(1,-30);c.lineTo(5.4,-18);c.closePath();c.fillStyle="#E53935";c.fill();c.restore()}
   if(P.posto==="giardino"&&a.albero){const x=W*.5,y=G-H*.27,u=k*.7;linea(x,G,x,y,k*.9,"#795548");c.save();c.translate(x,y);c.scale(u,u);c.fillStyle="#FFB74D";c.fillRect(-8,-13,16,13);c.beginPath();c.moveTo(-11,-12);c.lineTo(0,-22);c.lineTo(11,-12);c.closePath();c.fillStyle="#D84315";c.fill();ell(0,-7,3,3,"#4E342E");const su=Math.max(0,Math.sin(t*.05))*2;ell(-13,-25-su,3.6,2.8,"#29B6F6");ell(-10.2,-27.4-su,2.2,2.1,"#29B6F6");ell(-9.6,-27.8-su,.5,.5,"#111");c.beginPath();c.moveTo(-8.3,-27.6-su);c.lineTo(-5.8,-26.9-su);c.lineTo(-8.3,-26.3-su);c.fillStyle="#FFA000";c.fill();c.restore()}
-  if(P.posto==="casa"&&a.casa){const x=W*.74,y=G,u=k*.95;c.save();c.translate(x,y);c.scale(u,u);c.fillStyle="#6D4C41";c.fillRect(-13,-13,26,2);c.fillRect(-11.5,-11,2,11);c.fillRect(9.5,-11,2,11);rr(-11,-28,22,15,1.2);c.fillStyle="#81D4FA";c.fill();c.fillStyle="#E1BE7A";c.fillRect(-11,-15.4,22,2.4);for(const[x0,h]of[[-7,7],[-5.4,5],[7,8]]){linea(x0,-15,x0+Math.sin(t*.12+x0)*1,-15-h,.8,"#2E7D32")}
+  if(P.posto==="casa"&&a.casa&&stanzaOra()==="soggiorno"&&!STZ){const x=W*.74,y=G,u=k*.95;c.save();c.translate(x,y);c.scale(u,u);c.fillStyle="#6D4C41";c.fillRect(-13,-13,26,2);c.fillRect(-11.5,-11,2,11);c.fillRect(9.5,-11,2,11);rr(-11,-28,22,15,1.2);c.fillStyle="#81D4FA";c.fill();c.fillStyle="#E1BE7A";c.fillRect(-11,-15.4,22,2.4);for(const[x0,h]of[[-7,7],[-5.4,5],[7,8]]){linea(x0,-15,x0+Math.sin(t*.12+x0)*1,-15-h,.8,"#2E7D32")}
     [[.05,-20,"#FF7043"],[-.037,-24,"#FFCA28"]].forEach(([v,yy,col],i)=>{const q=Math.sin(t*v+i*2),dir=Math.cos(t*v+i*2)*v>0?1:-1,fx=q*7;ell(fx,yy,2,1.3,col);c.beginPath();c.moveTo(fx-dir*1.6,yy);c.lineTo(fx-dir*3.4,yy-1.3);c.lineTo(fx-dir*3.4,yy+1.3);c.fillStyle=col;c.fill();ell(fx+dir*1,yy-.3,.3,.3,"#111")});for(let i=0;i<3;i++){const p=(t*.02+i/3)%1;ell(4+Math.sin(p*9+i),-15-p*12,.5,.5,"rgba(255,255,255,.85)")}
     c.strokeStyle="#455A64";c.lineWidth=.7;rr(-11,-28,22,15,1.2);c.stroke();c.restore()}}
 disegnaMissione();salva();setInterval(()=>{if(P.miss&&P.miss.g!==oggiN())disegnaMissione()},30000);
@@ -1819,7 +1822,7 @@ const LUCI=["#E53935","#FFEB3B","#43A047","#29B6F6","#EC407A"];
 function luce1(x,y,r,i){const on=Math.sin(B.t*.14+i*1.9)>-.2;if(on){c.globalAlpha=.35;ell(x,y,r*2.3,r*2.3,LUCI[i%5]);c.globalAlpha=1}ell(x,y,r,r*1.25,on?LUCI[i%5]:"#5D6B78")}
 function addobbi(){const f=festaOggi();if(f!=="natale"&&f!=="capodanno")return;const u=Math.min(H/92,W/105);
   if(P.posto==="giardino"){const y0=G-H*.125;c.strokeStyle="#2E5339";c.lineWidth=1.4;for(let i=0,x=portaDi("giardino").x1+6;x<W;i++,x+=54){c.beginPath();c.moveTo(x,y0);c.quadraticCurveTo(x+27,y0+15,x+54,y0);c.stroke();for(const q of[.2,.5,.8])luce1(x+54*q,y0+4+15*2*q*(1-q),.75*u,i*3+Math.round(q*10))}}
-  else if(P.posto==="casa"){const a0=P.addosso||{},x=!a0.casa?W*.8:!a0.libreria&&!a0.pianta?W*.5:W*.13,al=H*.36;ell(x,G+1,13*u,2*u,"rgba(0,0,0,.2)");c.fillStyle="#6D4C41";c.fillRect(x-2*u,G-5*u,4*u,5*u);for(let i=0;i<3;i++){const y1=G-4*u-al*.27*i,w=(14-3.4*i)*u;c.beginPath();c.moveTo(x-w,y1);c.quadraticCurveTo(x,y1+2.4*u,x+w,y1);c.lineTo(x,y1-al*.42);c.closePath();c.fillStyle=["#1B5E20","#2E7D32","#388E3C"][i];c.fill()}
+  else if(P.posto==="casa"&&stanzaOra()==="soggiorno"&&!STZ){const a0=P.addosso||{},x=!a0.casa?W*.8:!a0.libreria&&!a0.pianta?W*.5:W*.13,al=H*.36;ell(x,G+1,13*u,2*u,"rgba(0,0,0,.2)");c.fillStyle="#6D4C41";c.fillRect(x-2*u,G-5*u,4*u,5*u);for(let i=0;i<3;i++){const y1=G-4*u-al*.27*i,w=(14-3.4*i)*u;c.beginPath();c.moveTo(x-w,y1);c.quadraticCurveTo(x,y1+2.4*u,x+w,y1);c.lineTo(x,y1-al*.42);c.closePath();c.fillStyle=["#1B5E20","#2E7D32","#388E3C"][i];c.fill()}
     const cima=G-4*u-al*.96;for(let i=0;i<13;i++){const q=(i+.6)/13.5,w=(12.5*(1-q)+.8)*u;luce1(x+Math.sin(i*2.4)*w*.85,G-5*u-al*.86*q,.85*u,i)}c.fillStyle="#FFD54F";c.beginPath();for(let j=0;j<10;j++){const a=j*Math.PI/5-Math.PI/2,q=j%2?1.4*u:3.2*u;c.lineTo(x+Math.cos(a)*q,cima+Math.sin(a)*q)}c.fill();
     for(const[dx,w,h,a,b2]of[[-9,6,5,"#E53935","#FFF"],[7,7,4,"#1E88E5","#FFD54F"]]){c.fillStyle=a;c.fillRect(x+(dx-w/2)*u,G-h*u,w*u,h*u);c.fillStyle=b2;c.fillRect(x+(dx-.6)*u,G-h*u,1.2*u,h*u)}}}
 function cappelloFesta(t){if(P.noFesta||!["natale","capodanno"].includes(festaOggi()))return;c.save();c.beginPath();c.moveTo(20,11);c.quadraticCurveTo(24,-6,42,-7);c.quadraticCurveTo(53,-5,56,5+Math.sin(t*.1));c.quadraticCurveTo(48,1,46.5,3.5);c.lineTo(50,11);c.closePath();c.fillStyle="#D32F2F";c.fill();rr(17.5,8.2,35,5.4,2.7);c.fillStyle="#FFFFFF";c.fill();ell(56,6.4+Math.sin(t*.1),2.8,2.8,"#FFFFFF");linea(33,-3,32.4,-10,1.3,"#6E8093");volantino(32.4,-11,3.4+1.5*ventoOra(),B.vol,false);c.restore()}
@@ -1865,7 +1868,7 @@ function occhialiMiei(){const id=addosso("occhi"),A=[28.7,41.3],Y=24.2;if(!id)re
   else if(id==="cuore"){for(const x of A){c.beginPath();c.moveTo(x,31.4);c.bezierCurveTo(x-10,25,x-6.6,16.6,x,20.8);c.bezierCurveTo(x+6.6,16.6,x+10,25,x,31.4);c.closePath();c.fillStyle="rgba(244,143,177,.3)";c.fill();c.lineWidth=1.3;c.strokeStyle="#E91E63";c.stroke()}}
   else if(id==="pilota"){rr(18.4,17.6,33.2,3,1.4);c.fillStyle="#5D4037";c.fill();for(const x of A){c.beginPath();c.ellipse(x,Y,6.9,6.5,0,0,7);c.fillStyle="rgba(129,212,250,.24)";c.fill();c.lineWidth=2;c.strokeStyle="#8D6E63";c.stroke();c.lineWidth=.6;c.strokeStyle="#D7CCC8";c.stroke()}}}
 /* ---------- La casa si arreda ---------- */
-function arredi(){const a=P.addosso||{},u=Math.min(H/92,W/105),t=B.t;if(P.posto!=="casa")return;c.fillStyle="rgba(120,80,50,.55)";c.fillRect(0,G-2*u,W,2*u);
+function arredi(){const a=P.addosso||{},u=Math.min(H/92,W/105),t=B.t;if(P.posto!=="casa"||stanzaOra()!=="soggiorno"||STZ)return;c.fillStyle="rgba(120,80,50,.55)";c.fillRect(0,G-2*u,W,2*u);
   if(a.luci){c.strokeStyle="#6D4C41";c.lineWidth=1.2;for(let i=0;i<5;i++){const x0=W*i/5,x1=W*(i+1)/5;c.beginPath();c.moveTo(x0,H*.085);c.quadraticCurveTo((x0+x1)/2,H*.12,x1,H*.085);c.stroke();luce1((x0+x1)/2,H*.107,.9*u,i);luce1(x1,H*.09,.9*u,i+2)}}
   if(a.parete){const x=W*.36,y=H*.13,w=W*.2,h=w*1.25;c.fillStyle="#141B3C";c.fillRect(x,y,w,h);for(let i=0;i<16;i++)ell(x+(i*37%97)/97*w,y+(i*53%89)/89*h,.8,.8,"#FFFFFF");ell(x+w*.5,y+h*.42,w*.2,w*.2,"#FFB74D");c.save();c.translate(x+w*.5,y+h*.42);c.rotate(-.35);c.beginPath();c.ellipse(0,0,w*.36,w*.09,0,0,7);c.lineWidth=2.5;c.strokeStyle="#FFE0B2";c.stroke();c.restore();c.fillStyle="#EF5350";c.beginPath();c.moveTo(x+w*.2,y+h*.92);c.lineTo(x+w*.27,y+h*.72);c.lineTo(x+w*.34,y+h*.92);c.fill();c.strokeStyle="#ECEFF1";c.lineWidth=3;c.strokeRect(x,y,w,h)}
   if(a.libreria){const x=W*.36,w=W*.2,h=H*.34,y=G-h;c.fillStyle="#6D4C41";c.fillRect(x,y,w,h);const C=["#E53935","#1E88E5","#43A047","#FDD835","#8E24AA","#FB8C00","#00ACC1"];for(let r=0;r<3;r++){const y0=y+h*(.04+r*.32),h0=h*.27;c.fillStyle="#4E342E";c.fillRect(x+3,y0,w-6,h0);let q=x+5;for(let i=0;q<x+w-9;i++){const b=4+((i*7+r*3)%4),hb=h0*(.62+((i*5+r)%4)*.09);if((i+r)%6===5){ell(q+4,y0+h0-5,4.5,4.5,"#81D4FA");q+=11;continue}c.fillStyle=C[(i*3+r)%7];c.fillRect(q,y0+h0-hb,b,hb);q+=b+1}}}
@@ -1908,7 +1911,7 @@ function dadotlPasso(a){const v=a.v,q=qAtt(),now=Date.now(),u=Math.min(H/92,W/10
   if(q<.63){v.lp=v.lato*.3;D.em="timido";return}
   if(q<.88){v.lp=0;D.em="felice";bacio(2,420);return}
   v.lp=0;const f=(q-.88)/.12,tx=B.x+v.lato*24*k;D.x=bx+(tx-bx)*e(f);D.y=yA*(1-f)-Math.sin(f*Math.PI)*9*k;D.sopra=f<.45;if(f>=1)D.y=0}
-function muoviDado(){if(B.att&&B.att.tipo==="dadotl"&&D){dadotlPasso(B.att);return}if(D)D.sopra=false;if(B.att&&B.att.tipo==="intruso"){if(!D)return;const u=Math.min(H/92,W/105),dx=D.tx-D.x;if(Math.abs(dx)>2){D.x+=Math.sign(dx)*Math.min(Math.abs(dx),D.vel*u*F);D.d=Math.sign(dx);if(D.y===0)D.vy=-1.5}else D.d=B.x>D.x?1:-1;D.vy+=.28*F;D.y+=D.vy*F;if(D.y>0){D.y=0;D.vy=0}return}
+function muoviDado(){if(B.att&&B.att.tipo==="dadotl"&&D){dadotlPasso(B.att);return}if(B.att&&ATT[B.att.tipo]&&ATT[B.att.tipo].dado&&D){ATT[B.att.tipo].dado(B.att);return}if(D)D.sopra=false;if(B.att&&B.att.tipo==="intruso"){if(!D)return;const u=Math.min(H/92,W/105),dx=D.tx-D.x;if(Math.abs(dx)>2){D.x+=Math.sign(dx)*Math.min(Math.abs(dx),D.vel*u*F);D.d=Math.sign(dx);if(D.y===0)D.vy=-1.5}else D.d=B.x>D.x?1:-1;D.vy+=.28*F;D.y+=D.vy*F;if(D.y>0){D.y=0;D.vy=0}return}
   if(!amicoArrivato()){D=null;return}if(D&&D.s==="guidato"){D.s="cammina";D.tx=dentro(D.x);D.preso=0;D.t=Date.now()}
   /* inseparabili: se BeBotl si allontana lo segue, se e' triste va da lui */
   if(D&&D.s==="cammina"&&!B.att&&Math.abs(D.x-B.x)>46*k)D.tx=dentro(B.x+(D.x<B.x?-1:1)*29*k);if(D&&B.umore==="triste"&&!B.affranto&&D.s==="cammina"&&Math.abs(D.x-B.x)<30*k&&Date.now()-(D.cons||0)>15000){D.cons=Date.now();D.s="salti";D.n=3}
@@ -2045,7 +2048,7 @@ function latoPosa(){if(B.umore==="dorme"||B.preso||B.smontato||P.nanna)return 0;
     if(T==="dispettoso")return secondi(B.att)<7?v.d:0;
     if(T==="banana"){const q=v.f?(Date.now()-v.f)/1000:0;return v.f&&q<3?0:v.d*.9}
     if(T==="misura")return 0;
-    if(T==="dadotl")return v.lp||0;
+    if(T==="dadotl"||T==="letto"||T==="denti"||T==="cartella"||T==="dispettoCasa")return v.lp||0;
     if(T==="intruso")return D&&Math.abs(D.x-B.x)<W*.75?Math.sign(D.x-B.x)*.85:0;
     if(T==="gomma")return v.pop?0:v.d*.8;
     if(T==="cucina"||T==="telescopio")return .8;
@@ -2068,13 +2071,83 @@ function andatura(){const e=emo();
 function passoPosa(){const lp=latoPosa(),att=!!(B.att||B.annaffia)&&!B.mossa;B.lean=(B.lean||0)+((att?lp*.16:0)-(B.lean||0))*Math.min(1,.05*F);const tg=lp*1.02; /* BEDO 21/12: si gira davvero verso quello che fa (circa 60 gradi) */B.yp=(B.yp||0)+(tg-(B.yp||0))*Math.min(1,.07*F)}
 function fermaScena(){B.mossa=null;B.volo=false;if(B.att){if(B.umore==="dorme"&&B.att.tipo==="libro")umore("normale");B.att=null;B.cibo=null}}
 let ultimeScene=[],prossVolta=Date.now()+20000+Math.random()*20000;
+/* ---------- La mattina di BeBotl con Dadotl (BEDO 22/12/2026): rifà il letto, si lava denti e viso, prepara la
+   cartella e poi propone i compiti. Dadotl a volte aiuta e a volte fa i dispetti. Durante il giorno Dadotl combina
+   qualche guaio in casa (rubinetto aperto, frigo aperto, panno sul calorifero, luce accesa) e il bambino rimedia. */
+function avviaScena(tipo){const A=ATT[tipo];if(!A)return;fermaScena();sveglia();umore("normale");const a={tipo,inizio:Date.now(),dur:A.dur};B.att=a;statoEl.textContent="Scena: "+A.n;A.avvio(a)}
+function conDado(){return amicoArrivato()&&D&&dadoVisibile()&&D.s!=="dorme"&&D.s!=="pisolino"}
+function dadoVa(tx,salti){const u=Math.min(H/92,W/105),dx=tx-D.x;if(Math.abs(dx)>2){D.x+=Math.sign(dx)*Math.min(Math.abs(dx),.62*u*F);D.d=Math.sign(dx);if(D.y>=0&&D.vy>=0)D.vy=-1.4}else if(salti&&D.y>=0&&D.vy>=0)D.vy=-3.2;D.vy+=.28*F;D.y+=D.vy*F;if(D.y>0){D.y=0;D.vy=0}}
+function proponiCosa(t,f){if(PROP)return;PROP=[t,f];umore("felice");fumetto(t,12);B.parla=8;propEl.classList.add("su");PROP.fino=Date.now()+15000;B.prossima=Math.max(B.prossima,PROP.fino+1500)}
+const sinkBagno=()=>({x:W*.57,y:G-H*.24}),lettoX=()=>W*.19,zainoX=()=>Math.min(W*.88,W*.62+170)+Math.min(W*.09,60)/2;
+Object.assign(ATT,{
+ letto:{n:"Rifà il letto",dove:"casa",ok:()=>false,dur:13000,
+  avvio(a){a.v={lp:-1,dispetto:conDado()&&Math.random()<.5,f:{}};B.tx=Math.min(W*.62,W*.36+24*k);fumetto("Buongiorno! Per prima cosa… rifaccio il letto!",3);B.parla=8},
+  mani:(a,q,t)=>q>.15&&q<.9?[[22,47+Math.sin(t*.5)*3],[48,47-Math.sin(t*.5)*3]]:[null,null],
+  dado(a){const q=qAtt(),v=a.v,u=Math.min(H/92,W/105),bt=H*.13;if(!v.dispetto){if(q<.5)dadoVa(W*.33);else{D.x=W*.33+Math.sin(Date.now()/160)*2*u;D.y=-Math.abs(Math.sin(Date.now()/150))*3*u;D.em="felice"}return}
+   if(q<.55)dadoVa(W*.42);else if(q<.78){D.x=lettoX()+Math.sin(Date.now()/240)*W*.08;D.y=-bt-Math.abs(Math.sin(Date.now()/130))*8*u;D.em="furbo";D.d=Math.cos(Date.now()/240)>0?1:-1}else dadoVa(W*.42)},
+  ogni(a,q){const v=a.v,f=v.f;B.tx=Math.min(W*.62,W*.36+24*k);
+   if(q>.15&&!f.a){f.a=1;fumetto(v.dispetto?"Sprimaccio il cuscino, stendo la coperta…":conDado()?"Dadotl mi aiuta a tirare la coperta!":"Sprimaccio il cuscino, stendo la coperta…",3);B.parla=8}
+   if(q>.5&&!f.b){f.b=1;P.letto=oggiN();salva();luccichii(6,lettoX(),G-H*.14)}
+   if(v.dispetto&&q>.58&&!f.c){f.c=1;P.letto=null;umore("triste",2);fumetto("Dadotl! Ci salti sopra? L'avevo appena rifatto!",3);B.parla=9}
+   if(v.dispetto&&q>.8&&!f.d){f.d=1;P.letto=oggiN();salva();umore("felice",3);fumetto("Rifacciamolo insieme: in due si fa prima!",3);B.parla=8;luccichii(6,lettoX(),G-H*.14)}},
+  fine(a){P.letto=oggiN();P.allegria=lim(P.allegria+3);salva();disegnaBarre();umore("felice",2);fumetto("Letto fatto!",1.8)}},
+ denti:{n:"Si lava denti e viso",dove:"casa",ok:()=>false,dur:16000,
+  avvio(a){const s=sinkBagno();a.v={lp:-1,dispetto:conDado()&&Math.random()<.5,f:{},acqua:0,schiuma:[]};B.tx=Math.min(W-26*k,s.x+24*k);fumetto("Adesso lavo i denti e il viso!",2.6);B.parla=7},
+  mani:(a,q,t)=>q>.18&&q<.6?[[26,50],[42+Math.sin(t*1.4)*2.5,31]]:q>=.62&&q<.82?[[27,31+Math.sin(t*.6)],[43,31-Math.sin(t*.6)]]:[null,null],
+  dado(a){const q=qAtt(),v=a.v,s=sinkBagno();if(v.dispetto){if(q<.34)dadoVa(s.x-16*k);else if(q<.42){D.em="furbo";dadoVa(s.x-12*k,true)}else if(q<.5)dadoVa(s.x-24*k);else{D.em="timido";dadoVa(s.x-12*k)}}else{D.em="felice";dadoVa(q<.5?s.x-18*k:s.x-14*k,q>.85)}},
+  ogni(a,q){const v=a.v,f=v.f,s=sinkBagno();B.tx=Math.min(W-26*k,s.x+24*k);
+   if(q>.12&&!f.a){f.a=1;v.acqua=1;fumetto("Un po' d'acqua sullo spazzolino… e chiudo il rubinetto!",3);B.parla=8}
+   if(q>.2&&!f.b){f.b=1;v.acqua=0;if(!v.dispetto&&conDado()){fumetto("Grazie Dadotl per il dentifricio!",2.4);B.parla=6}}
+   if(v.dispetto&&q>.38&&!f.c){f.c=1;v.acqua=1;umore("triste",2);fumetto("Dadotl! Hai riaperto l'acqua? Così si spreca!",3);B.parla=9}
+   if(v.dispetto&&q>.5&&!f.d){f.d=1;v.acqua=0;umore("normale");fumetto("Ecco, chiuso. Mentre mi lavo i denti l'acqua resta chiusa!",3.2);B.parla=8}
+   if(q>.62&&!f.e){f.e=1;v.acqua=1;fumetto("E adesso il viso: acqua fresca!",2.4);B.parla=6}
+   if(q>.8&&!f.g){f.g=1;v.acqua=0;umore("felice",3);fumetto(conDado()?"Denti puliti e viso fresco! Dadotl, mi passi l'asciugamano?":"Denti puliti e viso fresco!",3);B.parla=8}
+   if(q>.18&&q<.6&&Math.random()<.6)v.schiuma.push({x:rnd(-3,3),y:rnd(-2,2),t:Date.now()})},
+  mondo(a){const v=a.v,s=sinkBagno(),u=Math.min(H/92,W/105),q=qAtt(),now=Date.now();if(P.posto!=="casa"||stanzaOra()!=="bagno"||STZ)return;
+   if(v.acqua){c.strokeStyle="rgba(100,181,246,.85)";c.lineWidth=Math.max(2,1.1*u);c.beginPath();c.moveTo(s.x,s.y-8*u);c.lineTo(s.x+Math.sin(now/60)*.4*u,s.y-.5*u);c.stroke()}
+   const fx=B.x-7*k,fy=G+B.y-31*k;if(q>.18&&q<.6){c.save();c.translate(fx+Math.sin(B.t*1.4)*1.6*k,fy);c.rotate(-.2);rr(-1*k,-.5*k,9*k,1.2*k,.5*k);c.fillStyle="#29B6F6";c.fill();rr(-2.6*k,-1.1*k,2.2*k,1.6*k,.4*k);c.fillStyle="#FFFFFF";c.fill();c.restore();
+    v.schiuma=v.schiuma.filter(b=>now-b.t<900);for(const b of v.schiuma){const z=(now-b.t)/900;ell(fx+b.x*k,fy+b.y*k-z*3*k,(1-z)*1.2*k+.3*k,(1-z)*1.2*k+.3*k,"rgba(255,255,255,.95)")}}
+   if(q>.62&&q<.8)for(let i=0;i<4;i++){const z=(B.t*.04+i*.25)%1;ell(fx+(i-1.5)*3*k,fy+z*14*k,.7*k,1*k,"rgba(129,212,250,.9)")}
+   if(q>.82){rr(B.x-14*k,G+B.y-36*k,10*k,9*k,1.5*k);c.fillStyle="#FFB74D";c.fill();c.fillStyle="#FFE0B2";c.fillRect(B.x-14*k,G+B.y-33*k,10*k,1*k)}},
+  fine(a){P.pulizia=lim(P.pulizia+12);P.allegria=lim(P.allegria+2);salva();disegnaBarre()}},
+ cartella:{n:"Prepara la cartella",dove:"casa",ok:()=>false,dur:13000,
+  avvio(a){a.v={lp:1,dispetto:conDado()&&Math.random()<.5,f:{},voli:[]};B.tx=Math.min(W-30*k,zainoX()-30*k);fumetto("Prepariamo la cartella per la scuola!",2.6);B.parla=7},
+  mani:(a,q,t)=>q>.12&&q<.85?[[22,46],[50,38+Math.sin(t*.7)*4]]:[null,null],
+  dado(a){const q=qAtt(),v=a.v,z=zainoX();if(v.dispetto&&q>.4&&q<.55){D.em="furbo";dadoVa(z-4*k,true)}else if(v.dispetto&&q>=.55&&q<.7){D.em="timido";dadoVa(z-26*k)}else{D.em="felice";dadoVa(z-22*k,q>.85)}},
+  ogni(a,q){const v=a.v,f=v.f,z=zainoX(),y0=G-H*.18;B.tx=Math.min(W-30*k,z-30*k);
+   const vola=(e,da,a2)=>v.voli.push({e,x0:da,x1:a2,t:Date.now()});
+   if(q>.14&&!f.a){f.a=1;vola("📘",W*.66,z);fumetto("Il libro di lettura…",2);B.parla=5}
+   if(q>.24&&!f.b){f.b=1;vola("📒",W*.68,z);fumetto("…il quaderno dei compiti…",2);B.parla=5}
+   if(q>.34&&!f.c){f.c=1;vola("✏️",W*.7,z);fumetto(conDado()&&!v.dispetto?"…e l'astuccio! Grazie Dadotl!":"…e l'astuccio!",2.2);B.parla=5}
+   if(v.dispetto&&q>.47&&!f.d){f.d=1;vola("⚽",z-8*k,z);umore("triste",2);fumetto("Dadotl! Il pallone a scuola? No no!",2.6);B.parla=7}
+   if(v.dispetto&&q>.6&&!f.e){f.e=1;vola("⚽",z,z-30*k);umore("felice",2);fumetto("Il pallone resta a casa: lo usiamo dopo i compiti!",3);B.parla=7}
+   if(q>.78&&!f.g){f.g=1;P.cartella=oggiN();salva();luccichii(6,z,G-12*k);fumetto("Cartella pronta!",2);B.parla=5}},
+  mondo(a){const now=Date.now(),y0=G-H*.2;if(P.posto!=="casa"||stanzaOra()!=="cameretta"||STZ)return;a.v.voli=a.v.voli.filter(o=>now-o.t<900);c.font=`${Math.round(7*k)}px sans-serif`;c.textAlign="center";c.textBaseline="middle";for(const o of a.v.voli){const z=(now-o.t)/900;c.fillText(o.e,o.x0+(o.x1-o.x0)*z,y0-Math.sin(z*Math.PI)*16*k+z*8*k)}c.textAlign="start";c.textBaseline="alphabetic"},
+  fine(a){P.cartella=oggiN();P.allegria=lim(P.allegria+2);salva();disegnaBarre()}},
+ dispettoCasa:{n:"Dadotl fa un dispetto",dove:"casa",ok:()=>conDado()&&!STZ&&!PORTA&&stanzaOra()!=="soggiorno"||conDado()&&!STZ&&!PORTA&&freddoFuori()&&!MONDO.panno,dur:9000,
+  avvio(a){const st=stanzaOra(),tipo=st==="bagno"?"rubinetto":st==="cucina"?pick(["rubinetto","frigo"]):st==="cameretta"?"luce":"panno";a.v={tipo,st,f:{},lp:0,x:tipo==="frigo"?W*.72:tipo==="luce"?W*.8:tipo==="panno"?W*.75:st==="bagno"?W*.57:W*.14};B.tx=B.x;umore("normale")},
+  dado(a){const q=qAtt(),v=a.v;if(q<.45){D.em="furbo";dadoVa(v.x,false)}else if(q<.6){D.em="furbo";dadoVa(v.x,true)}else{D.em="felice";dadoVa(v.x<W/2?W*.85:W*.15)}},
+  ogni(a,q){const v=a.v,f=v.f;v.lp=Math.sign(D?D.x-B.x:0)*.8;
+   if(q>.5&&!f.a){f.a=1;tono(500,900,.1,.08,"triangle");if(v.tipo==="rubinetto")MONDO.goccia=v.st;if(v.tipo==="frigo")MONDO.frigo=Date.now()+60000;if(v.tipo==="panno")MONDO.panno=v.st;if(v.tipo==="luce")P.luceCam=true}
+   if(q>.62&&!f.b){f.b=1;umore("triste",2);fumetto({rubinetto:"Dadotl ha aperto il rubinetto! Toccalo per chiuderlo, così l'acqua non si spreca.",frigo:"Dadotl ha lasciato il frigo aperto! Toccalo per chiuderlo: il freddo scappa!",panno:"Dadotl ha messo un panno sul calorifero! Toccalo per toglierlo.",luce:"Dadotl gioca con la lampada! Di giorno la luce si spegne: toccala."}[v.tipo],5);B.parla=10}},
+  fine(a){}}
+});
+let ROUT=null;
+setInterval(()=>{const now=Date.now();if(B.gioco||P.nanna||CURA||PORTA||(typeof dialoghiAperti==="function"&&dialoghiAperti())||inStudio())return;
+  if(!ROUT){if(P.routine!==oggiN()&&oraTra(7,11)&&now-B.ultimoTocco<120000&&!B.att&&!STZ&&B.umore==="normale"&&!PROP){ROUT={i:0,t:now};P.routine=oggiN();salva();if(P.posto!=="casa"){vaiCasaStanza("cameretta");return}}else return}
+  if(now-ROUT.t>240000){ROUT=null;return}B.prossima=Math.max(B.prossima,now+6000);
+  if(B.att||STZ||PROP)return;const passi=[["cameretta","letto"],["bagno","denti"],["cameretta","cartella"],["compiti"]],p=passi[ROUT.i];if(!p){ROUT=null;return}
+  if(P.posto!=="casa")return;if(p[0]==="compiti"){ROUT=null;setTimeout(()=>proponiCosa(conDado()?"E adesso, con Dadotl, facciamo i compiti?":"E adesso facciamo i compiti?",()=>apriCompiti()),1500);return}
+  if(stanzaOra()!==p[0]){vaiStanza(p[0]);return}
+  if(p[1]==="letto"&&P.letto===oggiN()||p[1]==="cartella"&&P.cartella===oggiN()){ROUT.i++;return}
+  avviaScena(p[1]);ROUT.i++},1500);
 function inventa(forza){if(B.gioco||P.nanna||B.annaffia)return;
   const g=aperto(),me=MONDO.meteo,notte=momento()==="notte";
   const coerente=k2=>{if(P.posto==="mare"&&!["palla","aquilone","bolle","giocoliere","nascondino","caffe","dipinge","starnuto","ginnastica","chitarra","cartaccia","pulisci","libro","singhiozzo","banana","gomma","calamita","misura","dadotl"].includes(k2))return false;if(freddo())return["pupazzo","starnuto"].includes(k2);if(g&&(me==="pioggia"||me==="neve"))return["pozzanghere","pupazzo","starnuto"].includes(k2);if(g&&notte)return["telescopio","chitarra","pupazzo","starnuto","nascondino","bolle","caffe","singhiozzo","banana","gomma","dadotl"].includes(k2);return true};
   const scelte=Object.keys(ATT).filter(k2=>{const A=ATT[k2];return(A.dove==="*"||A.dove===P.posto||(P.posto==="mare"&&(k2==="palla"||k2==="aquilone")))&&(!A.ok||A.ok())&&coerente(k2)&&!ultimeScene.includes(k2)});if(!scelte.length)return;
   const tipo=!forza&&scelte.includes("libro")&&Date.now()-(B.letto||0)>480000&&Math.random()<.4?"libro":scegliScena(scelte);ultimeScene=[tipo,...ultimeScene].slice(0,4);sveglia();umore("normale");
   const A=ATT[tipo],a={tipo,inizio:Date.now(),dur:A.dur*rnd(.85,1.2)};B.att=a;statoEl.textContent="Scena: "+A.n;A.avvio(a);P.scene=(P.scene||0)+1;disegnaBarre()}
-setInterval(()=>{const a=B.att;if(!a)return;const A=ATT[a.tipo],q=qAtt();if(A.ogni)A.ogni(a,q);if(q>=1&&B.att===a){B.att=null;if(A.fine)A.fine(a);if(B.umore==="dorme"&&a.tipo==="libro")setTimeout(()=>{if(!P.nanna)umore("normale")},2500);if(Math.random()<.25)setTimeout(()=>{if(!B.att&&B.umore==="normale")inventa()},2500)}},200);
+setInterval(()=>{const a=B.att;if(!a)return;const A=ATT[a.tipo],q=qAtt();if(A.ogni)A.ogni(a,q);if(q>=1&&B.att===a){B.att=null;if(A.fine)A.fine(a);if(B.umore==="dorme"&&a.tipo==="libro")setTimeout(()=>{if(!P.nanna)umore("normale")},2500);if(Math.random()<.25)setTimeout(()=>{if(!B.att&&!ROUT&&B.umore==="normale")inventa()},2500)}},200);
 
 /* ---------- intorno: giardino, casa, giorno e notte, meteo ---------- */
 const MONDO={meteo:"sereno",fineMeteo:0,prossMeteo:Date.now()+60000+Math.random()*60000,prossPosto:Date.now()+240000,gocce:[],fiocchi:[],neve:0,nuvole:[],fade:0};
@@ -2100,21 +2173,22 @@ function postiPossibili(){return momento()==="giorno"&&estate()&&MONDO.meteo==="
    nel buio della porta), la porta si chiude e dall'altra parte esce da una porta che si apre. Niente salto improvviso. */
 let PORTA=null;
 function portaDi(posto){if(posto==="casa")return{x:W*.47,yb:G,w:24*k,h:44*k,s:.58};const x=Math.max(W*.15,25*k);return{x,yb:G-H*.05,w:19*k,h:36*k,s:.46,x1:x+16*k}}
-function cambiaPosto(posto,fade){if(P.posto===posto)return;MONDO.fade=fade??1;const fai=()=>{P.posto=posto;P.posto=posto;if(posto==="mare"){MONDO.neve=0;if(MONDO.meteo==="neve")meteo("nuvoloso",1)}if(posto==="mare"&&P.coperto){P.coperto=false;etichettaCopri();setTimeout(()=>frase("Totonqui! Al mare via sciarpa e berretto!",true),900)}B.ombrello=MONDO.meteo==="pioggia"&&posto!=="casa";if(!PORTA){B.x=posto==="casa"?W*.35:W*.5;B.tx=B.x}salva();
+function cambiaPosto(posto,fade){if(P.posto===posto)return;MONDO.fade=fade??1;const fai=()=>{P.posto=posto;if(posto==="casa"&&!(PORTA&&PORTA.poi&&false))P.stanza="soggiorno";P.posto=posto;if(posto==="mare"){MONDO.neve=0;if(MONDO.meteo==="neve")meteo("nuvoloso",1)}if(posto==="mare"&&P.coperto){P.coperto=false;etichettaCopri();setTimeout(()=>frase("Totonqui! Al mare via sciarpa e berretto!",true),900)}B.ombrello=MONDO.meteo==="pioggia"&&posto!=="casa";if(!PORTA){B.x=posto==="casa"?W*.35:W*.5;B.tx=B.x}salva();
   if(!P.nanna&&!B.gioco){sveglia();frase(posto==="casa"?"Calli! Ahuiyac!":posto==="mare"?(new Date().getMonth()>=5&&new Date().getMonth()<=8?"Atl! Che bello il mare!":"Cecec... il mare d'inverno!"):"Xochitl! Tonatiuh!",true)}};if(fade===0)fai();else setTimeout(fai,350)}
 function vaiIn(posto){if(P.posto===posto||(PORTA&&PORTA.a===posto))return;const dentro=posto==="casa"||P.posto==="casa";
+  if(P.posto==="casa"&&posto!=="casa"&&stanzaOra()!=="soggiorno"&&!B.gioco&&!P.nanna&&!CURA&&W){if(STZ||vaiStanza("soggiorno")){PORTA={a:posto,fase:"attesa",t:Date.now()+800};return}}
   if(!dentro||B.gioco||P.nanna||B.preso||CURA||!W){PORTA=null;cambiaPosto(posto);return}
   fermaScena();sveglia();B.annaffia=null;B.prossima=Date.now()+30000;
   if(P.posto==="mare"){cambiaPosto("giardino");PORTA={a:posto,fase:"attesa",t:Date.now()+700};return}
   PORTA={a:posto,fase:"va",t:Date.now()}}
 function portaPasso(){const P0=PORTA;if(!P0)return;const now=Date.now(),q=t=>Math.min(1,(now-P0.t)/t);B.prossima=Math.max(B.prossima,now+4000);
-  if(P0.fase==="attesa"){if(now>P0.t){P0.fase="va";P0.t=now}return}
+  if(P0.fase==="attesa"){if(now>P0.t&&!STZ){P0.fase="va";P0.t=now}return}
   if(P0.fase==="va"){const d=portaDi(P.posto),xa=d.x+d.w*.5+15*k;B.tx=xa;if((Math.abs(B.x-xa)<2.5*k&&Math.abs(B.vx||0)<.6)||now-P0.t>7000){B.x=xa;B.tx=xa;B.vx=0;P0.xa=xa;P0.fase="apre";P0.t=now;tono(420,300,.12,.06,"triangle")}return}
   if(P0.fase==="apre"){P0.ap=q(550);if(P0.ap>=1){P0.fase="dentro";P0.t=now}return}
   if(P0.fase==="dentro"){const d=portaDi(P.posto),e=q(1300),z=e*e*(3-2*e);P0.vis={s:1-(1-d.s)*z,dy:(G-d.yb)*z,a:e<.7?1:Math.max(0,1-(e-.7)/.25)};B.x=B.tx=P0.xa+(d.x-P0.xa)*Math.min(1,z*1.25);B.vx=0;if(e>=1){P0.fase="chiude";P0.t=now;P0.vis={s:d.s,dy:0,a:0}}return}
   if(P0.fase==="chiude"){P0.ap=1-q(450);if(P0.ap<=0){tono(260,180,.1,.08,"square");const verso=P0.a==="mare"?"giardino":P0.a;cambiaPosto(verso,.55);setTimeout(()=>{const d=portaDi(verso);B.x=d.x;B.tx=d.x;B.vx=0;P0.fase="arriva";P0.t=Date.now();P0.ap=1;P0.vis={s:d.s,dy:G-d.yb,a:0}},360);P0.fase="cambio"}return}
   if(P0.fase==="arriva"){const d=portaDi(P.posto),e=q(1300),z=e*e*(3-2*e);P0.vis={s:d.s+(1-d.s)*z,dy:(G-d.yb)*(1-z),a:Math.min(1,e/.3)};B.x=B.tx=d.x+(d.w*.5+15*k)*Math.max(0,z*1.25-.25);B.vx=0;if(e>=1){P0.vis=null;P0.fase="richiude";P0.t=now;B.tx=P.posto==="casa"?W*.33:W*.55}return}
-  if(P0.fase==="richiude"){P0.ap=1-q(500);if(P0.ap<=0){const fine=P0.a;PORTA=null;B.prossima=now+5000;if(fine==="mare"){cambiaPosto("mare");return}if(!B.testo)frase(fine==="casa"?"Calli! Ahuiyac!":"Xochitl! Tonatiuh!",true)}return}}
+  if(P0.fase==="richiude"){P0.ap=1-q(500);if(P0.ap<=0){const fine=P0.a;PORTA=null;if(P0.poi&&fine==="casa")setTimeout(()=>vaiStanza(P0.poi),700);B.prossima=now+5000;if(fine==="mare"){cambiaPosto("mare");return}if(!B.testo)frase(fine==="casa"?"Calli! Ahuiyac!":"Xochitl! Tonatiuh!",true)}return}}
 function apertaPorta(posto){return PORTA&&P.posto===posto&&PORTA.fase!=="va"&&PORTA.fase!=="attesa"?(PORTA.ap||0):0}
 function disegnaPorta(d,ap,notte,casa){const x0=d.x-d.w/2,y0=d.yb-d.h;c.fillStyle=casa?"#6D4C41":"#5D4037";c.fillRect(x0-3,y0-3,d.w+6,d.h+3);c.fillStyle=notte?"#05080C":"#1B120C";c.fillRect(x0,y0,d.w,d.h);
   if(ap>0&&!casa){const lg2=c.createLinearGradient(0,y0,0,d.yb);lg2.addColorStop(0,"rgba(255,214,140,.0)");lg2.addColorStop(1,"rgba(255,214,140,.22)");c.fillStyle=lg2;c.fillRect(x0,y0,d.w,d.h)}
@@ -2132,8 +2206,161 @@ function fiore(x,base,alt,col,giu){const s=k*.9;c.strokeStyle="#2E7D32";c.lineWi
 function particelle(x0,y0,w,h){
   if(MONDO.meteo==="pioggia"){c.strokeStyle="rgba(200,225,255,.75)";c.lineWidth=1.4;c.beginPath();for(const g of MONDO.gocce){const x=x0+g.x*w,y=y0+g.y*h;c.moveTo(x,y);c.lineTo(x-2,y+11)}c.stroke()}
   if(MONDO.meteo==="neve"){c.fillStyle="rgba(255,255,255,.95)";for(const f of MONDO.fiocchi){c.beginPath();c.arc(x0+f.x*w+Math.sin(f.y*12+f.r*9)*6,y0+f.y*h,f.r,0,7);c.fill()}}}
+/* ---------- Le stanze di casa (BEDO 22/12/2026): cameretta, bagno, soggiorno, cucina, con i caloriferi.
+   Si passa da una stanza all'altra camminando: la stanza scorre di lato. In ogni stanza BeBotl spiega come
+   risparmiare acqua ed energia, e si possono toccare le cose (rubinetto, pentola, frigo, calorifero, letto, luce). */
+const STANZE=["cameretta","bagno","soggiorno","cucina"],NOMI_ST={cameretta:"In cameretta",bagno:"In bagno",soggiorno:"In soggiorno",cucina:"In cucina"};
+let STZ=null;
+const stanzaOra=()=>P.stanza&&STANZE.includes(P.stanza)?P.stanza:"soggiorno";
+const CONSIGLI={
+ cucina:["Coperchio sulla pentola: l'acqua bolle prima e si usa meno gas!","Il frigo si apre e si chiude in fretta: così il freddo resta dentro.","La lavastoviglie si accende solo quando è piena: si risparmiano acqua ed energia!","I cibi caldi si lasciano raffreddare prima di metterli in frigo.","Quando l'acqua bolle si abbassa la fiamma: continua a bollire lo stesso!"],
+ bagno:["Mentre ti lavi i denti chiudi il rubinetto: risparmi tanta acqua!","Meglio una doccia veloce che il bagno nella vasca: si usa molta meno acqua.","Cinque minuti di doccia bastano per essere puliti!","La lavatrice si accende solo quando è piena, e a 30 gradi lava benissimo.","Se un rubinetto gocciola, dillo a un grande: ogni goccia conta!"],
+ cameretta:["Quando esci dalla stanza spegni la luce!","Di giorno apri le tende: la luce del sole è gratis!","Il caricabatterie si stacca quando il telefono è carico.","Prima di dormire spegni i giochi elettronici, non lasciarli in attesa."],
+ calorifero:["Non coprire i caloriferi con tende o panni: il caldo resterebbe nascosto!","In casa 19 o 20 gradi bastano: se hai freddo, meglio un maglione!","Per cambiare l'aria apri la finestra cinque minuti, poi chiudi: il calorifero ringrazia.","Con le valvole sui caloriferi ogni stanza ha il suo calduccio giusto.","La sera abbassa le tapparelle: il caldo resta in casa."]};
+function consiglio(ch){const L=CONSIGLI[ch];if(!L)return;P.cons=P.cons||{};const i=(P.cons[ch]||0)%L.length;P.cons[ch]=i+1;salva();sveglia();umore("felice",2);fumetto(L[i],5);B.parla=12;B.prossima=Math.max(B.prossima,Date.now()+9000)}
+function detto(t,sec){sveglia();fumetto(t,sec||3.5);B.parla=10;B.prossima=Math.max(B.prossima,Date.now()+8000)}
+function vaiStanza(s){if(P.posto!=="casa"||!STANZE.includes(s)||stanzaOra()===s||STZ||PORTA||B.gioco||CURA)return false;if(P.nanna)nanna(false);fermaScena();sveglia();
+  const dir=STANZE.indexOf(s)>STANZE.indexOf(stanzaOra())?1:-1;STZ={da:stanzaOra(),a:s,dir,fase:"va",t:Date.now(),p:0};B.prossima=Date.now()+30000;return true}
+function vaiCasaStanza(s){if(P.posto==="casa"){if(!vaiStanza(s)&&stanzaOra()!==s&&!STZ)setTimeout(()=>vaiStanza(s),1500);return}vaiIn("casa");if(PORTA)PORTA.poi=s}
+function stanzaPasso(){const S=STZ,now=Date.now();if(P.posto!=="casa"){STZ=null;return}
+  if(S){B.prossima=Math.max(B.prossima,now+4000);const bordo=26*k;
+    if(S.fase==="va"){const xa=S.dir>0?W-bordo:bordo;B.tx=xa;if((Math.abs(B.x-xa)<3*k&&Math.abs(B.vx||0)<.8)||now-S.t>6000){S.fase="pan";S.t=now;S.x0=B.x}}
+    else if(S.fase==="pan"){const e=Math.min(1,(now-S.t)/950),z=e*e*(3-2*e);S.p=z;const xb=S.dir>0?bordo:W-bordo;B.x=B.tx=S.x0+(xb-S.x0)*z;B.vx=0;if(e>=1){P.stanza=S.a;salva();S.fase="entra";S.t=now;B.tx=W*({cucina:.62,bagno:.3,cameretta:.55,soggiorno:.5}[S.a]||.5)}}
+    else if(S.fase==="entra"){if(Math.abs(B.x-B.tx)<4*k||now-S.t>3500){STZ=null;B.prossima=now+7000;const st=stanzaOra();if(st==="soggiorno"){if(freddoFuori()&&Math.random()<.6)setTimeout(()=>consiglio("calorifero"),500)}else setTimeout(()=>{if(!B.att&&!B.gioco)consiglio(st)},500)}}
+    return}
+  if(PORTA||B.att||B.gioco||P.nanna)return;const st=stanzaOra();
+  if((st==="cucina"||st==="bagno")&&!MONDO.goccia&&Math.random()<.0002*F){MONDO.goccia=st;setTimeout(()=>{if(MONDO.goccia===st&&stanzaOra()===st&&P.posto==="casa"&&!B.att&&!B.testo)detto("Plic, plic… il rubinetto gocciola! Toccalo per chiuderlo.",3.6)},1600)}
+  if(freddoFuori()&&!MONDO.panno&&Math.random()<.0001*F){MONDO.panno=st;setTimeout(()=>{if(MONDO.panno===st&&stanzaOra()===st&&P.posto==="casa"&&!B.att&&!B.testo)detto("Ops! Un panno sul calorifero… toccalo per toglierlo.",3.6)},1600)}}
+/* zone toccabili della stanza, rifatte a ogni disegno */
+let ZONE=[];
+function zona(x0,y0,x1,y1,f){if(!STZ)ZONE.push({x0:Math.min(x0,x1),y0:Math.min(y0,y1),x1:Math.max(x0,x1),y1:Math.max(y0,y1),f})}
+function toccaCasa(x,y){if(P.posto!=="casa"||STZ||PORTA||B.gioco||P.nanna)return false;if(Math.hypot(x-B.x,y-(G+B.y-32*k))<26*k)return false;
+  const z=ZONE.find(z=>x>=z.x0&&x<=z.x1&&y>=z.y0&&y<=z.y1);if(!z)return false;sblocca();B.ultimoTocco=Date.now();B.guarda={x,y,fino:Date.now()+2500};z.f((z.x0+z.x1)/2,(z.y0+z.y1)/2);return true}
+const premio=(x,y,pt)=>{P.pianeta=lim((P.pianeta??60)+pt);disegnaBarre();salva();luccichii(8,x,y);tono(700,1200,.12,.08,"triangle")};
+function toccaRubinetto(st,x,y){if(MONDO.goccia===st){MONDO.goccia=null;premio(x,y,4);umore("felice",3);detto("Bravo! Rubinetto chiuso: ogni goccia conta!",3)}else consiglio(st==="cucina"?"cucina":"bagno")}
+function toccaCalorifero(st,x,y){if(MONDO.panno===st){MONDO.panno=null;premio(x,y,3);umore("felice",3);detto("Grazie! Senza il panno, il caldo arriva in tutta la stanza.",3.4)}else consiglio("calorifero")}
+/* il calorifero: x = sinistra, yb = base. scala = scaldasalviette del bagno */
+function calorifero(x,yb,w,h,st,scala){const u=Math.min(H/92,W/105),caldo=freddoFuori(),top=yb-h;
+  c.fillStyle="#9EA7AD";c.fillRect(x-2*u,yb-1.2*u,1.4*u,G-yb+1.2*u);c.fillRect(x+w+.6*u,yb-1.2*u,1.4*u,G-yb+1.2*u);
+  if(scala){c.fillStyle="#EEF1F3";c.fillRect(x,top,1.6*u,h);c.fillRect(x+w-1.6*u,top,1.6*u,h);for(let i=0;i<7;i++){const y=top+h*(.06+i*.135);rr(x,y,w,1.3*u,.6*u);c.fillStyle="#F7F9FA";c.fill();c.strokeStyle="#C9D1D6";c.lineWidth=.6;c.stroke()}}
+  else{const n=Math.max(5,Math.round(w/(4.2*u))),ew=w/n;for(let i=0;i<n;i++){rr(x+i*ew+ew*.08,top,ew*.84,h,ew*.42);c.fillStyle=lg(x+i*ew,0,x+(i+1)*ew,0,[[0,"#E3E7EA"],[.45,"#FFFFFF"],[1,"#D5DBDF"]]);c.fill();c.strokeStyle="#BCC5CB";c.lineWidth=.7;c.stroke()}
+    c.fillStyle="rgba(180,190,197,.55)";c.fillRect(x,top+h*.12,w,1.1*u);c.fillRect(x,yb-h*.16,w,1.1*u)}
+  // valvola termostatica
+  c.fillStyle="#B0BEC5";c.fillRect(x-3.6*u,yb-h*.3,3.6*u,1.4*u);rr(x-5.4*u,yb-h*.3-3.2*u,3.4*u,5*u,1.2*u);c.fillStyle="#FAFAFA";c.fill();c.strokeStyle="#B0BEC5";c.lineWidth=.8;c.stroke();for(let i=0;i<3;i++){c.fillStyle="#90A4AE";c.fillRect(x-4.8*u,yb-h*.3-2.4*u+i*1.3*u,2.2*u,.35*u)}
+  if(caldo){c.strokeStyle="rgba(255,138,80,.32)";c.lineWidth=Math.max(1.2,.9*u);for(let j=0;j<3;j++){const ox=x+w*(.2+j*.3),q=(B.t*.018+j*.33)%1;c.globalAlpha=1-q;c.beginPath();for(let s=0;s<=8;s++){const yy=top-2*u-q*10*u-s*1.6*u,xx=ox+Math.sin(s*.9+B.t*.07+j)*1.4*u;s?c.lineTo(xx,yy):c.moveTo(xx,yy)}c.stroke()}c.globalAlpha=1}
+  if(MONDO.panno===st){c.beginPath();c.moveTo(x+w*.18,top-1.5*u);c.lineTo(x+w*.62,top-1.5*u);c.lineTo(x+w*.66,top+h*.62);c.quadraticCurveTo(x+w*.42,top+h*.7,x+w*.16,top+h*.6);c.closePath();c.fillStyle="#EF5350";c.fill();c.fillStyle="#FFCDD2";for(let i=0;i<3;i++)c.fillRect(x+w*.18,top+h*(.12+i*.16),w*.46,.9*u)}
+  zona(x-6*u,top-4*u,x+w+2*u,yb+2*u,(zx,zy)=>toccaCalorifero(st,zx,zy))}
+function finestra(fx,fy,fw,fh,m,c1,c2,tende){const g=c.createLinearGradient(0,fy,0,fy+fh);g.addColorStop(0,c1);g.addColorStop(1,c2);c.fillStyle=g;c.fillRect(fx,fy,fw,fh);
+  if(m==="notte")ell(fx+fw*.7,fy+fh*.3,Math.min(10,fw*.08),Math.min(10,fw*.08),"#FFF6C9");else if(MONDO.meteo==="sereno")ell(fx+fw*.7,fy+fh*.3,Math.min(12,fw*.1),Math.min(12,fw*.1),"#FFE066");
+  c.save();c.beginPath();c.rect(fx,fy,fw,fh);c.clip();particelle(fx,fy,fw,fh);c.restore();
+  c.strokeStyle="#FFFFFF";c.lineWidth=5;c.strokeRect(fx,fy,fw,fh);c.lineWidth=3;c.beginPath();c.moveTo(fx+fw/2,fy);c.lineTo(fx+fw/2,fy+fh);c.stroke();
+  if(tende){c.fillStyle=tende;c.fillRect(fx-9,fy-6,9,fh+14);c.fillRect(fx+fw,fy-6,9,fh+14)}}
+function pavimento(c1,c2){const s=Math.max(16,W*.06);for(let y=G-2,r=0;y<H;y+=s*.55,r++)for(let x=-(r%2)*s/2;x<W;x+=s){c.fillStyle=((x/s|0)+r)%2?c1:c2;c.fillRect(x,y,s,s*.55)}c.fillStyle="rgba(0,0,0,.12)";c.fillRect(0,G-2,W,3)}
+function rubinetto(x,y,dx,st){const u=Math.min(H/92,W/105);c.strokeStyle="#B0BEC5";c.lineWidth=Math.max(2,1.3*u);c.lineCap="round";c.beginPath();c.moveTo(x+dx,y+5*u);c.lineTo(x+dx,y-2*u);c.quadraticCurveTo(x+dx,y-5*u,x+dx*.4,y-5*u);c.quadraticCurveTo(x,y-5*u,x,y-2.5*u);c.stroke();ell(x+dx,y+5*u,1.6*u,.8*u,"#90A4AE");ell(x+dx*1.25,y-1*u,1.1*u,1.1*u,"#E57373");
+  if(MONDO.goccia===st){const q=(B.t*.05)%1;ell(x,y-1.5*u+q*7*u,.7*u,1*u,"rgba(100,181,246,.95)");if(q>.85)ell(x,y+5.6*u,1.8*u*(q-.6),.4*u,"rgba(100,181,246,.6)")}
+  zona(x-5*u,y-7*u,x+dx+4*u,y+7*u,(zx,zy)=>toccaRubinetto(st,zx,zy))}
+
+function stanzaCucina(m,c1,c2){const u=Math.min(H/92,W/105),notte=m==="notte";
+  c.fillStyle=notte?"#9C9182":"#F4EAD8";c.fillRect(0,0,W,G);
+  finestra(W*.47,H*.08,Math.min(W*.2,170),H*.2,m,c1,c2,"#FFB74D");
+  const yt=G-H*.22,xc1=W*.64;
+  // piastrelle dietro il piano
+  c.fillStyle=notte?"#C9C1B3":"#FFFFFF";c.fillRect(0,H*.31,xc1,yt-H*.31);c.strokeStyle="rgba(0,0,0,.08)";c.lineWidth=1;const ts=Math.max(10,W*.035);for(let x=0;x<=xc1;x+=ts){c.beginPath();c.moveTo(x,H*.31);c.lineTo(x,yt);c.stroke()}for(let y=H*.31;y<=yt;y+=ts){c.beginPath();c.moveTo(0,y);c.lineTo(xc1,y);c.stroke()}
+  // pensili
+  const p0=W*.03,p1=W*.43;c.fillStyle=notte?"#7E9BB4":"#A9CBE8";c.fillRect(p0,H*.08,p1-p0,H*.2);c.strokeStyle="rgba(40,60,90,.35)";c.lineWidth=1.5;for(let i=1;i<3;i++){const x=p0+(p1-p0)*i/3;c.beginPath();c.moveTo(x,H*.08);c.lineTo(x,H*.28);c.stroke()}for(let i=0;i<3;i++)c.fillRect(p0+(p1-p0)*(i+.5)/3-4*u,H*.25,8*u,1*u);
+  // mobili bassi e piano di lavoro
+  c.fillStyle=notte?"#6E8FAE":"#8FB8DE";c.fillRect(W*.02,yt,xc1-W*.02,G-yt);c.strokeStyle="rgba(40,60,90,.35)";for(let i=1;i<4;i++){const x=W*.02+(xc1-W*.02)*i/4;c.beginPath();c.moveTo(x,yt);c.lineTo(x,G);c.stroke()}
+  c.fillStyle="#5E6B78";c.fillRect(W*.015,yt-1.6*u,xc1-W*.01,2.6*u);
+  // lavandino e rubinetto
+  const sx=W*.11;ell(sx,yt-.6*u,W*.06,1.1*u,"#B0BEC5");ell(sx,yt-.4*u,W*.05,.7*u,"#78909C");rubinetto(sx,yt-6*u,W*.04,"cucina");
+  // fornelli, pentola e forno
+  const gx=W*.31;ell(gx-W*.07,yt-1*u,W*.032,.9*u,"#37474F");ell(gx+W*.01,yt-1*u,W*.032,.9*u,"#37474F");for(let i=-2;i<=2;i++)ell(gx+W*.01+i*1.4*u,yt-1.6*u-Math.abs(Math.sin(B.t*.4+i))*u,.6*u,1.1*u,"#42A5F5");
+  const pw=W*.1,ph=H*.075,px=gx+W*.01-pw/2,py=yt-1.6*u-ph;rr(px,py,pw,ph,3*u);c.fillStyle="#C62828";c.fill();c.fillStyle="#8E1C1C";c.fillRect(px-2.4*u,py+ph*.25,2.6*u,1.4*u);c.fillRect(px+pw-.2*u,py+ph*.25,2.6*u,1.4*u);
+  if(MONDO.coperchio){ell(px+pw/2,py,pw*.52,1.6*u,"#B71C1C");ell(px+pw/2,py-1.6*u,1.4*u,1*u,"#263238");c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=1.2;const q=(B.t*.02)%1;c.globalAlpha=(1-q)*.6;c.beginPath();c.moveTo(px+pw*.85,py-q*8*u);c.quadraticCurveTo(px+pw*.95,py-4*u-q*8*u,px+pw*.85,py-8*u-q*8*u);c.stroke();c.globalAlpha=1}
+  else{ell(px+pw/2,py,pw*.5,1.4*u,"#5D9CEC");c.strokeStyle="rgba(255,255,255,.75)";c.lineWidth=Math.max(1.5,u);for(let j=0;j<4;j++){const q=(B.t*.025+j*.25)%1,ox=px+pw*(.2+j*.2);c.globalAlpha=1-q;c.beginPath();c.moveTo(ox,py-q*14*u);c.bezierCurveTo(ox-3*u,py-4*u-q*14*u,ox+3*u,py-8*u-q*14*u,ox,py-12*u-q*14*u);c.stroke()}c.globalAlpha=1}
+  zona(px-4*u,py-12*u,px+pw+4*u,yt,()=>{if(!MONDO.coperchio){MONDO.coperchio=true;premio(px+pw/2,py,2);detto("Coperchio sulla pentola: l'acqua bolle prima e si usa meno gas!",4.5)}else{MONDO.coperchio=false;consiglio("cucina")}});
+  rr(gx-W*.075,yt+H*.035,W*.15,H*.1,2*u);c.fillStyle="#37474F";c.fill();rr(gx-W*.06,yt+H*.05,W*.12,H*.06,2*u);c.fillStyle=notte?"#1B2229":"#263238";c.fill();c.fillStyle="#B0BEC5";c.fillRect(gx-W*.05,yt+H*.04,W*.1,.9*u);
+  // frigo
+  const fx=W*.67,fw=Math.min(W*.15,95),ft=G-H*.56,ap=MONDO.frigo&&Date.now()<MONDO.frigo;rr(fx,ft,fw,G-ft,3*u);c.fillStyle=notte?"#C9CED1":"#F5F7F8";c.fill();c.strokeStyle="#CFD8DC";c.lineWidth=1.5;c.stroke();
+  if(ap){rr(fx+2*u,ft+2*u,fw-4*u,(G-ft)*.4-2*u,2*u);c.fillStyle="#E3F2FD";c.fill();ell(fx+fw*.3,ft+(G-ft)*.2,fw*.12,fw*.09,"#FFB300");ell(fx+fw*.65,ft+(G-ft)*.22,fw*.1,fw*.1,"#E53935");c.fillStyle="#F5F7F8";c.fillRect(fx+fw-1*u,ft,fw*.55,(G-ft)*.4);c.strokeStyle="#CFD8DC";c.strokeRect(fx+fw-1*u,ft,fw*.55,(G-ft)*.4)}
+  c.strokeStyle="#CFD8DC";c.beginPath();c.moveTo(fx,ft+(G-ft)*.4);c.lineTo(fx+fw,ft+(G-ft)*.4);c.stroke();c.fillStyle="#90A4AE";if(!ap)c.fillRect(fx+fw*.1,ft+(G-ft)*.22,1.4*u,(G-ft)*.14);c.fillRect(fx+fw*.1,ft+(G-ft)*.46,1.4*u,(G-ft)*.18);
+  [["#FF7043",.55,.1],["#66BB6A",.72,.16],["#FFCA28",.4,.3]].forEach(([col,a,b])=>{if(!ap){rr(fx+fw*a,ft+(G-ft)*b,3*u,3*u,1*u);c.fillStyle=col;c.fill()}});
+  zona(fx,ft,fx+fw,G,()=>{MONDO.frigo=Date.now()+1800;setTimeout(()=>detto("Il frigo si apre e si chiude in fretta: così il freddo resta dentro!",4),700)});
+  if(W*.86+W*.1<W)calorifero(W*.86,G-H*.04,Math.min(W*.11,80),H*.15,"cucina");
+  pavimento(notte?"#9A8E7B":"#E8DCC8",notte?"#857963":"#D4C3A8");
+  if(notte){const lgc=c.createRadialGradient(W*.25,H*.05,4,W*.25,H*.05,H*.6);lgc.addColorStop(0,"rgba(255,224,130,.35)");lgc.addColorStop(1,"rgba(255,224,130,0)");c.fillStyle=lgc;c.fillRect(0,0,W,H)}}
+
+function stanzaBagno(m,c1,c2){const u=Math.min(H/92,W/105),notte=m==="notte";
+  c.fillStyle=notte?"#8FA9AE":"#DCEFF3";c.fillRect(0,0,W,G);c.strokeStyle="rgba(0,80,100,.10)";c.lineWidth=1;const ts=Math.max(12,W*.045);for(let x=0;x<=W;x+=ts){c.beginPath();c.moveTo(x,H*.36);c.lineTo(x,G);c.stroke()}for(let y=H*.36;y<=G;y+=ts){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+  c.fillStyle=notte?"#7A9499":"#B2DFE8";c.fillRect(0,H*.34,W,2.2*u);
+  finestra(W*.22,H*.06,Math.min(W*.13,100),H*.13,m,c1,c2,null);
+  // vasca con doccia e tenda
+  const v0=W*.02,v1=W*.4,vt=G-H*.16;c.fillStyle="#B0BEC5";c.fillRect(v0+W*.05,H*.12,1.4*u,vt-H*.12);ell(v0+W*.05+3*u,H*.12,4*u,1.6*u,"#90A4AE");c.fillStyle="#B0BEC5";c.fillRect(v0,H*.16,v1-v0,1*u);
+  c.beginPath();c.moveTo(v0,H*.165);for(let i=0;i<=6;i++)c.lineTo(v0+(v1-v0)*.36*i/6,H*.165+((i%2)?2*u:0));c.lineTo(v0+(v1-v0)*.32,vt);c.lineTo(v0,vt);c.closePath();c.fillStyle="rgba(244,143,177,.85)";c.fill();
+  rr(v0,vt,v1-v0,G-vt-2*u,5*u);c.fillStyle="#FFFFFF";c.fill();c.strokeStyle="#B0BEC5";c.lineWidth=1.5;c.stroke();c.fillStyle="rgba(0,0,0,.05)";c.fillRect(v0+4*u,vt+H*.06,v1-v0-8*u,1*u);ell(v0+6*u,G-1*u,2*u,1.2*u,"#B0BEC5");ell(v1-6*u,G-1*u,2*u,1.2*u,"#B0BEC5");
+  for(let i=0;i<3;i++)ell(v0+(v1-v0)*(.5+i*.12),vt-1*u-Math.abs(Math.sin(B.t*.05+i))*2*u,1.6*u,1.6*u,"rgba(255,255,255,.9)");
+  zona(v0,H*.1,v1,G,()=>detto(pick(["Meglio una doccia veloce che il bagno nella vasca: si usa molta meno acqua!","Cinque minuti di doccia bastano per essere puliti!"]),4.5));
+  // lavandino, specchio e rubinetto
+  const sx=W*.57,yt=G-H*.24;rr(sx-W*.075,H*.14,W*.15,H*.16,4*u);c.fillStyle=lg(0,H*.14,0,H*.3,[[0,"#E1F5FE"],[1,"#B3E5FC"]]);c.fill();c.strokeStyle="#90A4AE";c.lineWidth=2;c.stroke();c.strokeStyle="rgba(255,255,255,.8)";c.lineWidth=2;c.beginPath();c.moveTo(sx-W*.05,H*.17);c.lineTo(sx-W*.02,H*.2);c.stroke();
+  c.fillStyle="#FFFFFF";c.fillRect(sx-W*.018,yt,W*.036,G-yt);ell(sx,yt,W*.07,2.6*u,"#FFFFFF");ell(sx,yt-.4*u,W*.055,1.4*u,"#B0BEC5");rubinetto(sx,yt-6*u,W*.03,"bagno");
+  // spazzolino nel bicchiere
+  rr(sx+W*.05,yt-6*u,3*u,5*u,1*u);c.fillStyle="#81D4FA";c.fill();linea(sx+W*.05+1.5*u,yt-6*u,sx+W*.05+2.2*u,yt-11*u,1.2*u,"#E53935");
+  // lavatrice
+  const lw=Math.min(W*.15,H*.2,110),lx=W*.72,lt=G-lw*1.08;rr(lx,lt,lw,lw*1.08,3*u);c.fillStyle="#FAFAFA";c.fill();c.strokeStyle="#CFD8DC";c.lineWidth=1.5;c.stroke();c.fillStyle="#ECEFF1";c.fillRect(lx,lt,lw,lw*.18);ell(lx+lw*.75,lt+lw*.09,lw*.05,lw*.05,"#90A4AE");
+  ell(lx+lw/2,lt+lw*.62,lw*.32,lw*.32,"#B0BEC5");ell(lx+lw/2,lt+lw*.62,lw*.25,lw*.25,"#1E3A5F");c.save();c.translate(lx+lw/2,lt+lw*.62);c.rotate(B.t*.03);ell(lw*.08,0,lw*.06,lw*.04,"#FF8A65");ell(-lw*.07,lw*.05,lw*.05,lw*.04,"#81C784");c.restore();ell(lx+lw*.42,lt+lw*.53,lw*.07,lw*.04,"rgba(255,255,255,.35)");
+  zona(lx,lt,lx+lw,G,()=>detto("La lavatrice si accende solo quando è piena, e a 30 gradi lava benissimo!",4.5));
+  // scaldasalviette con l'asciugamano
+  const rx=W*.9,rw=Math.min(W*.07,48);if(rx+rw<W)calorifero(rx,G-H*.08,rw,H*.3,"bagno",true);
+  pavimento(notte?"#6E8A90":"#CFE3E8",notte?"#5E787D":"#B7D3DA");ell(W*.55,G+(H-G)*.45,W*.12,(H-G)*.18,notte?"#7B5E8C":"#CE93D8")}
+
+function stanzaCameretta(m,c1,c2){const u=Math.min(H/92,W/105),notte=m==="notte";
+  c.fillStyle=notte?"#8C86A0":"#E9E3F6";c.fillRect(0,0,W,G);c.fillStyle=notte?"rgba(255,255,255,.12)":"rgba(149,117,205,.18)";for(let i=0;i<26;i++){const x=(i*97)%W,y=(i*53)%(G*.75)+10;c.beginPath();for(let j=0;j<10;j++){const a=j*Math.PI/5-Math.PI/2,r=j%2?1.2*u:2.6*u;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}c.fill()}
+  const fx=W*.4,fw=Math.min(W*.17,140);finestra(fx,H*.08,fw,H*.24,m,c1,c2,"#7986CB");
+  calorifero(fx+fw*.08,G-H*.05,fw*.84,H*.13,"cameretta");
+  // letto (la balla di fieno con la coperta: e' il suo letto)
+  const b0=W*.02,b1=W*.36,bt=G-H*.13,fatto=P.letto===oggiN();c.fillStyle="#8D6E63";c.fillRect(b0,bt-H*.12,2.4*u,H*.25);c.fillRect(b1-2.4*u,bt-H*.05,2.4*u,H*.18);
+  rr(b0+1*u,bt,b1-b0-2*u,G-bt-3*u,3*u);c.fillStyle="#E8C170";c.fill();c.strokeStyle="rgba(150,105,30,.5)";c.lineWidth=1;for(let i=0;i<12;i++){const x=b0+4*u+((i*37)%100)/100*(b1-b0-10*u),y=bt+3*u+((i*53)%100)/100*(G-bt-9*u);c.beginPath();c.moveTo(x,y);c.lineTo(x+5*u,y+.5*u);c.stroke()}
+  ell(b0+(b1-b0)*.16,bt-1.4*u,W*.045,2.6*u,"#FFFFFF");
+  if(fatto){rr(b0+(b1-b0)*.28,bt-1.6*u,(b1-b0)*.7,G-bt-4*u,2*u);c.fillStyle="#C0504D";c.fill();c.fillStyle="#E7D3A8";c.fillRect(b0+(b1-b0)*.28,bt+1*u,(b1-b0)*.7,1.6*u)}
+  else{c.beginPath();c.moveTo(b0+(b1-b0)*.25,bt+1*u);c.quadraticCurveTo(b0+(b1-b0)*.45,bt-5*u,b0+(b1-b0)*.6,bt-1*u);c.quadraticCurveTo(b0+(b1-b0)*.8,bt-6*u,b1+2*u,bt+2*u);c.lineTo(b1+3*u,G-1*u);c.quadraticCurveTo(b0+(b1-b0)*.7,G-4*u,b0+(b1-b0)*.55,G-2*u);c.closePath();c.fillStyle="#C0504D";c.fill();c.fillStyle="#E7D3A8";c.fillRect(b0+(b1-b0)*.5,bt+2*u,(b1-b0)*.2,1.4*u)}
+  zona(b0,bt-H*.12,b1+3*u,G,(zx,zy)=>{if(P.letto!==oggiN()){P.letto=oggiN();premio(zx,zy,1);P.allegria=lim(P.allegria+3);umore("felice",3);detto("Letto rifatto! La giornata parte bene.",3)}else consiglio("cameretta")});
+  // scrivania, lampada e cartella
+  const d0=W*.62,d1=Math.min(W*.88,d0+170),dt=G-H*.18;c.fillStyle="#A1673F";c.fillRect(d0,dt,d1-d0,2.4*u);c.fillRect(d0+2*u,dt,2*u,G-dt);c.fillRect(d1-4*u,dt,2*u,G-dt);
+  for(let i=0;i<3;i++){rr(d0+6*u+i*4*u,dt-8*u,3.4*u,8*u,.6*u);c.fillStyle=["#1E88E5","#43A047","#FB8C00"][i];c.fill()}
+  const lx=d1-12*u,acc=notte?P.luceCam!==false:P.luceCam===true;c.strokeStyle="#455A64";c.lineWidth=Math.max(1.5,.8*u);c.beginPath();c.moveTo(lx,dt);c.lineTo(lx-4*u,dt-10*u);c.lineTo(lx+2*u,dt-16*u);c.stroke();c.beginPath();c.moveTo(lx-1*u,dt-19*u);c.lineTo(lx+7*u,dt-15*u);c.lineTo(lx+4*u,dt-12*u);c.lineTo(lx-3*u,dt-16*u);c.closePath();c.fillStyle="#FFCA28";c.fill();
+  if(acc){const lgl=c.createRadialGradient(lx+3*u,dt-12*u,2,lx+3*u,dt-12*u,H*.3);lgl.addColorStop(0,"rgba(255,224,130,.5)");lgl.addColorStop(1,"rgba(255,224,130,0)");c.fillStyle=lgl;c.fillRect(0,0,W,H)}
+  zona(lx-6*u,dt-20*u,lx+9*u,dt,()=>{if(notte){P.luceCam=P.luceCam===false;salva();detto(P.luceCam===false?"Luce spenta: quando non serve, si spegne!":"Luce accesa per studiare!",3)}else if(P.luceCam===true){P.luceCam=false;premio(lx,dt-12*u,2);salva();detto("Luce spenta! Di giorno basta la luce del sole.",3.2)}else detto("Di giorno basta la luce del sole: la lampada resta spenta!",3.5)});
+  const cpr=P.cartella===oggiN(),zx0=d1+2*u,zw=Math.min(W*.09,60),zt=G-zw*1.05;if(zx0+zw<W){rr(zx0,zt,zw,zw*1.05,4*u);c.fillStyle="#5C6BC0";c.fill();rr(zx0+zw*.15,zt+zw*.45,zw*.7,zw*.4,3*u);c.fillStyle="#3949AB";c.fill();c.strokeStyle="#283593";c.lineWidth=1.5;c.beginPath();c.arc(zx0+zw/2,zt,zw*.25,Math.PI,0);c.stroke();
+    if(!cpr){c.fillStyle="#FFFFFF";c.fillRect(zx0+zw*.2,zt-3*u,zw*.25,5*u);c.fillStyle="#FFCA28";c.fillRect(zx0+zw*.5,zt-2*u,zw*.22,4*u)}
+    zona(zx0,zt-4*u,zx0+zw,G,()=>{if(!cpr){P.cartella=oggiN();salva();P.allegria=lim(P.allegria+2);umore("felice",2);detto("Cartella pronta: quaderni, libri e astuccio!",3)}else detto("La cartella è già pronta per domani!",3)})}
+  pavimento(notte?"#7E6A57":"#C9A27E",notte?"#735F4D":"#BD966F");ell(W*.5,G+(H-G)*.45,W*.14,(H-G)*.2,notte?"#4C6B8A":"#90CAF9")}
+
+function disegnaCasa(m,c1,c2,soggiorno){ZONE=[];const F_={cucina:stanzaCucina,bagno:stanzaBagno,cameretta:stanzaCameretta,soggiorno};
+  if(STZ&&STZ.fase==="pan"){const e=STZ.p;c.save();c.translate(-STZ.dir*e*W,0);F_[STZ.da](m,c1,c2);c.restore();c.save();c.translate(STZ.dir*(1-e)*W,0);F_[STZ.a](m,c1,c2);c.restore();return}
+  F_[stanzaOra()](m,c1,c2)}
+function stanzaSoggiorno(m,c1,c2){
+    c.fillStyle=m==="notte"?"#8E7F6E":"#EADCC6";c.fillRect(0,0,W,G);
+    c.fillStyle=m==="notte"?"rgba(0,0,0,.05)":"rgba(160,120,80,.07)";for(let x=0;x<W;x+=34)c.fillRect(x,0,14,G);
+    const fx=W*.62,fy=H*.1,fw=Math.min(W*.3,200),fh=H*.32;const g=c.createLinearGradient(0,fy,0,fy+fh);g.addColorStop(0,c1);g.addColorStop(1,c2);c.fillStyle=g;c.fillRect(fx,fy,fw,fh);
+    if(m==="notte"){ell(fx+fw*.7,fy+fh*.3,10,10,"#FFF6C9")}else if(MONDO.meteo==="sereno")ell(fx+fw*.7,fy+fh*.3,12,12,"#FFE066");
+    c.save();c.beginPath();c.rect(fx,fy,fw,fh);c.clip();particelle(fx,fy,fw,fh);c.restore();
+    c.strokeStyle="#8D6E63";c.lineWidth=7;c.strokeRect(fx,fy,fw,fh);c.lineWidth=4;c.beginPath();c.moveTo(fx+fw/2,fy);c.lineTo(fx+fw/2,fy+fh);c.moveTo(fx,fy+fh/2);c.lineTo(fx+fw,fy+fh/2);c.stroke();
+    c.fillStyle="#C62828";c.fillRect(fx-10,fy-6,10,fh+16);c.fillRect(fx+fw,fy-6,10,fh+16);
+    calorifero(fx+fw*.12,G-H*.05,fw*.76,H*.13,"soggiorno");
+    // quadro con le montagne
+    const qx=W*.08,qy=H*.12,qw=Math.min(W*.22,120),qh=qw*.7;c.fillStyle="#BFE3F5";c.fillRect(qx,qy,qw,qh);c.fillStyle="#6D8B74";c.beginPath();c.moveTo(qx,qy+qh);c.lineTo(qx+qw*.35,qy+qh*.35);c.lineTo(qx+qw*.6,qy+qh*.7);c.lineTo(qx+qw*.8,qy+qh*.45);c.lineTo(qx+qw,qy+qh);c.fill();c.strokeStyle="#6D4C41";c.lineWidth=5;c.strokeRect(qx,qy,qw,qh);
+    disegnaPorta(portaDi("casa"),apertaPorta("casa"),m==="notte",true);
+    // pavimento in legno
+    c.fillStyle="#B9835A";c.fillRect(0,G-2,W,H-G+2);c.strokeStyle="rgba(90,55,30,.35)";c.lineWidth=1;for(let y=G+8;y<H;y+=12){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+    // divano e lampada
+    const dx=W*.02,dw=Math.min(W*.3,190),dh=34*k/4;c.fillStyle="#3F6FA8";c.fillRect(dx,G-dh*2.2,dw,dh*1.4);c.fillStyle="#4F84C4";c.fillRect(dx,G-dh*1.1,dw,dh*1.1);c.fillRect(dx-6,G-dh*1.6,14,dh*1.6);c.fillRect(dx+dw-8,G-dh*1.6,14,dh*1.6);
+    const lx=W*.95;c.strokeStyle="#455A64";c.lineWidth=3;c.beginPath();c.moveTo(lx,G);c.lineTo(lx,G-H*.42);c.stroke();c.fillStyle="#FFE082";c.beginPath();c.moveTo(lx-16,G-H*.42);c.lineTo(lx+16,G-H*.42);c.lineTo(lx+10,G-H*.5);c.lineTo(lx-10,G-H*.5);c.fill();
+    if(m==="notte"){const lg=c.createRadialGradient(lx,G-H*.4,4,lx,G-H*.4,H*.45);lg.addColorStop(0,"rgba(255,224,130,.45)");lg.addColorStop(1,"rgba(255,224,130,0)");c.fillStyle=lg;c.fillRect(0,0,W,H)}
+    // pianta
+    const px=fx+fw+26;if(px<W-30){c.fillStyle="#A1593A";c.fillRect(px-10,G-22,20,22);for(let i=0;i<5;i++)ell(px+(i-2)*5,G-30-Math.abs(i-2)*-3,4,9,"#43A047")}
+}
 function sfondo(){
-  portaPasso();
+  portaPasso();stanzaPasso();
   const m=momento(),[c1,c2]=cieloCol();
   // particelle (in proporzione, cosi' vanno bene anche dentro la finestra)
   if(MONDO.meteo==="pioggia"){while(MONDO.gocce.length<90)MONDO.gocce.push({x:Math.random(),y:Math.random()});for(const g of MONDO.gocce){g.y+=.025*F;g.x-=.002*F;if(g.y>1){g.y=0;g.x=Math.random()}}}else MONDO.gocce=[];
@@ -2164,24 +2391,7 @@ function sfondo(){
     particelle(0,0,W,G+6);
   }else
   if(P.posto==="casa"){
-    c.fillStyle=m==="notte"?"#8E7F6E":"#EADCC6";c.fillRect(0,0,W,G);
-    c.fillStyle=m==="notte"?"rgba(0,0,0,.05)":"rgba(160,120,80,.07)";for(let x=0;x<W;x+=34)c.fillRect(x,0,14,G);
-    const fx=W*.62,fy=H*.1,fw=Math.min(W*.3,200),fh=H*.32;const g=c.createLinearGradient(0,fy,0,fy+fh);g.addColorStop(0,c1);g.addColorStop(1,c2);c.fillStyle=g;c.fillRect(fx,fy,fw,fh);
-    if(m==="notte"){ell(fx+fw*.7,fy+fh*.3,10,10,"#FFF6C9")}else if(MONDO.meteo==="sereno")ell(fx+fw*.7,fy+fh*.3,12,12,"#FFE066");
-    c.save();c.beginPath();c.rect(fx,fy,fw,fh);c.clip();particelle(fx,fy,fw,fh);c.restore();
-    c.strokeStyle="#8D6E63";c.lineWidth=7;c.strokeRect(fx,fy,fw,fh);c.lineWidth=4;c.beginPath();c.moveTo(fx+fw/2,fy);c.lineTo(fx+fw/2,fy+fh);c.moveTo(fx,fy+fh/2);c.lineTo(fx+fw,fy+fh/2);c.stroke();
-    c.fillStyle="#C62828";c.fillRect(fx-10,fy-6,10,fh+16);c.fillRect(fx+fw,fy-6,10,fh+16);
-    // quadro con le montagne
-    const qx=W*.08,qy=H*.12,qw=Math.min(W*.22,120),qh=qw*.7;c.fillStyle="#BFE3F5";c.fillRect(qx,qy,qw,qh);c.fillStyle="#6D8B74";c.beginPath();c.moveTo(qx,qy+qh);c.lineTo(qx+qw*.35,qy+qh*.35);c.lineTo(qx+qw*.6,qy+qh*.7);c.lineTo(qx+qw*.8,qy+qh*.45);c.lineTo(qx+qw,qy+qh);c.fill();c.strokeStyle="#6D4C41";c.lineWidth=5;c.strokeRect(qx,qy,qw,qh);
-    disegnaPorta(portaDi("casa"),apertaPorta("casa"),m==="notte",true);
-    // pavimento in legno
-    c.fillStyle="#B9835A";c.fillRect(0,G-2,W,H-G+2);c.strokeStyle="rgba(90,55,30,.35)";c.lineWidth=1;for(let y=G+8;y<H;y+=12){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
-    // divano e lampada
-    const dx=W*.02,dw=Math.min(W*.3,190),dh=34*k/4;c.fillStyle="#3F6FA8";c.fillRect(dx,G-dh*2.2,dw,dh*1.4);c.fillStyle="#4F84C4";c.fillRect(dx,G-dh*1.1,dw,dh*1.1);c.fillRect(dx-6,G-dh*1.6,14,dh*1.6);c.fillRect(dx+dw-8,G-dh*1.6,14,dh*1.6);
-    const lx=W*.95;c.strokeStyle="#455A64";c.lineWidth=3;c.beginPath();c.moveTo(lx,G);c.lineTo(lx,G-H*.42);c.stroke();c.fillStyle="#FFE082";c.beginPath();c.moveTo(lx-16,G-H*.42);c.lineTo(lx+16,G-H*.42);c.lineTo(lx+10,G-H*.5);c.lineTo(lx-10,G-H*.5);c.fill();
-    if(m==="notte"){const lg=c.createRadialGradient(lx,G-H*.4,4,lx,G-H*.4,H*.45);lg.addColorStop(0,"rgba(255,224,130,.45)");lg.addColorStop(1,"rgba(255,224,130,0)");c.fillStyle=lg;c.fillRect(0,0,W,H)}
-    // pianta
-    const px=fx+fw+26;if(px<W-30){c.fillStyle="#A1593A";c.fillRect(px-10,G-22,20,22);for(let i=0;i<5;i++)ell(px+(i-2)*5,G-30-Math.abs(i-2)*-3,4,9,"#43A047")}
+    disegnaCasa(m,c1,c2,stanzaSoggiorno);
   }else{
     const g=c.createLinearGradient(0,0,0,G);g.addColorStop(0,c1);g.addColorStop(1,c2);c.fillStyle=g;c.fillRect(0,0,W,G);
     if(m==="notte"){c.fillStyle="#fff";for(let i=0;i<40;i++){const x=(i*97%W),y=(i*53%(G*.6));c.globalAlpha=.4+.6*Math.abs(Math.sin(B.t*.05+i));c.fillRect(x,y,2,2)}c.globalAlpha=1;ell(W*.82,H*.14,16,16,"#FFF6C9");ell(W*.82+7,H*.14-4,14,14,c1)}
@@ -2268,7 +2478,7 @@ function passo(ts){
   if(B.gioco||P.nanna||B.annaffia||B.att||B.mossa){if(P.nanna&&B.umore!=="dorme")umore("dorme")}
   else if(B.umore==="normale"&&now-B.ultimoTocco>120000){dormi()}
   // vita normale
-  else if(B.umore==="normale"&&now>B.prossima&&!B.chiuso){B.prossima=now+(6000+Math.random()*10000)*fattore();const r=Math.random(),hh=new Date().getHours();if(hh>=7&&hh<22&&now>prossVolta){prossVolta=now+60000+Math.random()*50000;mossa("voltati")}else if(r<.3){inventa();}else if(r<.5){mossa(pick(["vola","rotola","piroetta","capriola","corsa"]))}else if(r<.62)B.tx=W*(.2+Math.random()*.6);else if(r<.65)B.vy=-4.5;else if(r<.85){fumetto(fraseCoerente());B.parla=12;dici(parole(B.testo))}else B.saluta=25}
+  else if(B.umore==="normale"&&now>B.prossima&&!B.chiuso){B.prossima=now+(6000+Math.random()*10000)*fattore();const r=Math.random(),hh=new Date().getHours();if(hh>=7&&hh<22&&now>prossVolta){prossVolta=now+60000+Math.random()*50000;mossa("voltati")}else if(r<.3){inventa();}else if(r<.5){mossa(pick(["vola","rotola","piroetta","capriola","corsa"]))}else if(r<.62){if(P.posto==="casa"&&Math.random()<.25)vaiStanza(pick(STANZE.filter(x=>x!==stanzaOra())));else B.tx=W*(.2+Math.random()*.6)}else if(r<.65)B.vy=-4.5;else if(r<.85){fumetto(fraseCoerente());B.parla=12;dici(parole(B.testo))}else B.saluta=25}
   // movimento (il punto d'arrivo sta sempre dentro lo schermo)
   if(!B.mossa&&!B.preso&&!(B.att&&B.att.tipo==="nascondino")){const m0=Math.min(W/2,24*k);B.tx=Math.max(m0,Math.min(W-m0,B.tx))}
   // camminata naturale: parte piano, accelera, frena e si ferma (niente scatti)
