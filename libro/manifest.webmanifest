@@ -1,0 +1,27 @@
+{
+ "id": "/libro/",
+ "name": "La spirale del vento",
+ "short_name": "Spirale del vento",
+ "description": "Il libro della storia di BeBotl da sfogliare",
+ "start_url": "/libro/",
+ "scope": "/libro/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#2a160a",
+ "theme_color": "#2a160a",
+ "lang": "it",
+ "icons": [
+  {
+   "src": "icona-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icona-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
