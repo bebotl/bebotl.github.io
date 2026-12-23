@@ -261,7 +261,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <h4>Un segno sulla nuca</h4>
   <p id="st-nuca">Quando si gira, sulla nuca si vede una spirale con un piccolo pallino. Lui dice che è un segreto del vento… Cosa vorrà dire? Il diario lo svela un pezzo alla volta (il segnalibro 🌀).</p>
   <p style="text-align:center;font-style:italic;font-size:21px;margin-top:22px">… ma questa è tutta fantasia.</p>
-  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 78 del 23/12/2026</p>
+  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 79 del 23/12/2026</p>
 </article></div>
 <div id="riciclo" hidden role="dialog" aria-label="Raccolta differenziata"><div>
   <div class="qt"><span id="r-punti">Rifiuto 1 di 6</span><button class="x" type="button" id="r-chiudi" aria-label="Chiudi">✕</button></div>
@@ -323,7 +323,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       <details><summary>Come si gioca</summary><ul><li>Tocca BeBotl per farlo parlare.</li><li>Prendilo con il dito per spostarlo.</li><li>Striscia il dito nel cielo per far soffiare il vento.</li><li>Se non lo tocchi per 2 minuti, si addormenta.</li><li>Fame, energia, allegria e pulizia scendono anche quando l'app è chiusa: ricordati di lui!</li></ul></details>
       <details><summary>La tua storia con BeBotl</summary><p id="eta"></p></details>
       <details id="mod-diario"><summary>Ricomincia il diario da capo</summary><p class="modonota">Cancella ricordi, altezze e pagine scritte del diario. Le foto restano. Se ti sbagli, puoi recuperarlo qui per 30 giorni.</p><div class="nomebox"><button id="dia-via" type="button">Cancella il diario</button><button id="dia-no" type="button" hidden style="background:#43A047">No</button></div><div class="nomebox" style="margin-top:8px"><button id="dia-rec" type="button" hidden style="background:#1565C0">Recupera il diario cancellato</button></div></details>
-      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 78 del 23/12/2026</b></p></section></div>
+      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 79 del 23/12/2026</b></p></section></div>
   <div class="tasti" id="tasti" hidden></div>
 </div>
 <nav id="schede" aria-label="Sezioni">
@@ -704,7 +704,7 @@ function coccole(){iniziaCura("coccole")}
 /* BEDO 23/12/2026: a nanna di giorno non diventa notte: fa il pisolino e, se c'e' il sole, apre i pannelli e si ricarica */
 function oraAdesso(){const d=new Date();return d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}
 function sonoLe(){const o=oraAdesso();return(/^1:/.test(o)?"è solo l'":"sono solo le ")+o}
-function nanna(si){const eraUovo=P.nannaUovo;P.nanna=si;etichettaNanna();if(si){P.nannaUovo=true;fermaScena();umore("dorme");
+function nanna(si){const eraUovo=P.nannaUovo;P.nanna=si;P.nannaUtente=!!si;P.sbadiglio=Date.now()+(1200000+Math.random()*300000);etichettaNanna();if(si){P.nannaUovo=true;fermaScena();umore("dorme");
   const giorno=momento()!=="notte";if(giorno&&MONDO.meteo==="sereno"&&momento()==="giorno"&&!aperto())cambiaPosto("giardino");
   fumetto(!giorno?"Yohualtl...":solePieno()?"Pisolino al sole: apro i pannelli e mi ricarico...":"È giorno: faccio solo un pisolino...",2.8);ninnananna()}else{P.nannaUovo=false;risveglio()}salva()}
 /* si sveglia piano: apre gli occhi, sbadiglia, si alza lento, inciampa, sbaglia il saluto e poi saluta giusto */
@@ -799,7 +799,8 @@ setInterval(()=>{const now=Date.now();if(!caldo()){B.caldoVolte=0;return}if(B.at
   else frase(pick(["Totonqui… che caldo!","Uff, sudo tutto!","Mi sciolgo come un gelato…","Totonqui! Un po' d'ombra?"]),true)},2000);
 setInterval(()=>{const now=Date.now();if(freddo()&&!B.att&&!B.mossa&&!B.gioco&&!P.nanna&&B.umore==="normale"&&now>(B.prossFreddo||0)){B.prossFreddo=now+22000;frase(pick(["Brrr... cecec! Coprimi!","Cecec... calli?","Etciù! Cecec!"]),true)}},1000);
 setInterval(salva,5000);
-(function avvio(){const h=new Date().getHours();if(h>=22||h<7){P.nanna=true;P.nannaUovo=false;P.posto="casa";umore("dorme")}else{P.nanna=false;P.posto=estate()?"mare":(P.posto==="mare"?"giardino":P.posto)}etichettaNanna();salva()})();
+/* BEDO 23/12/2026: se l'hai messo tu a nanna dorme finche' non lo svegli tu, anche se chiudi e riapri l'app */
+(function avvio(){const h=new Date().getHours();if(P.nanna&&P.nannaUtente){umore("dorme")}else if(h>=22||h<7){P.nanna=true;P.nannaUtente=false;P.nannaUovo=false;P.posto="casa";umore("dorme")}else{P.nanna=false;P.posto=estate()?"mare":(P.posto==="mare"?"giardino":P.posto)}etichettaNanna();salva()})();
 disegnaBarre();etichettaNanna();etichettaCopri();
 
 /* ---------- barra delle sezioni in fondo e pannelli ---------- */
@@ -1882,6 +1883,10 @@ function impara(tratto,n,id){const v=vita();v.x[tratto]=(v.x[tratto]||0)+(n||1);
 setInterval(()=>{const now=Date.now();if(!P.barzProssima){P.barzProssima=now+240000;return}if(now<P.barzProssima||now-B.ultimoTocco>90000)return;
   if(B.att||B.mossa||B.gioco||P.nanna||B.chiuso||B.uovo||CURA||PROP||PORTA||B.testo||B.preso||B.affranto||B.umore!=="normale"||inStudio()||dialoghiAperti()||!pannello.hidden||!benvEl.hidden)return;
   P.barzProssima=now+600000;fanne("barzelletta")},5000);
+/* BEDO 23/12/2026: mentre dorme, ogni 20-25 minuti un piccolo sbadiglio (suono morbido, niente registrazione) e torna a dormire */
+setInterval(()=>{if(!P.nanna){P.sbadiglio=0;return}const now=Date.now();if(!P.sbadiglio){P.sbadiglio=now+1200000+Math.random()*300000;return}if(now<P.sbadiglio)return;
+  P.sbadiglio=now+1200000+Math.random()*300000;if(B.umore!=="dorme")umore("dorme");fumetto(pick(["Uaaah… zzz","Mmh… uaaah…","Uaah… cochi…"]),2.2);B.parla=0;B.sbadT=now;
+  if(suoniOk())try{tono(330,180,1.1,.035,"sine");setTimeout(()=>tono(260,150,.9,.025,"sine"),700)}catch(e){}},5000);
 let cresciuto=0;setInterval(()=>{if(!cresciuto||B.att||B.gioco||B.mossa||P.nanna||CURA||B.umore!=="normale"||inStudio()||(typeof dialoghiAperti==="function"&&dialoghiAperti())||!pannello.hidden)return;const l=cresciuto;cresciuto=0;umore("festa",5);fumetto("Sto crescendo con te"+tu()+"! Ora sono "+ETA[l][1]+"!",5);B.parla=10;campanella()},1500);
 /* scene che gli piacciono di piu', secondo il carattere */
 const SCENA_DI={libro:"curioso",telescopio:"curioso",dipinge:"curioso",caldaia:"curioso",albero:"verde",cartaccia:"verde",farfalla:"verde",rubinetto:"verde",luce:"verde",palla:"giocoso",giocoliere:"giocoso",ginnastica:"giocoso",aquilone:"giocoso",nascondino:"giocoso",bolle:"tenero",pupazzo:"tenero",cucina:"tenero",chitarra:"buffo",dispettoso:"buffo",singhiozzo:"buffo",banana:"buffo",gomma:"buffo",calamita:"buffo"};
