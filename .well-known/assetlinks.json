@@ -1,8 +1,11 @@
 [{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.bebotl",
-        "sha256_cert_fingerprints": ["B0:9A:10:01:6B:66:60:25:9D:63:22:B3:B3:43:7F:03:37:F8:AF:03:B4:4F:AF:07:5D:EF:D8:A6:1C:E4:E0:D5"]
-      }
-    }]
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.bebotl",
+    "sha256_cert_fingerprints": [
+      "F0:92:1A:E1:73:37:65:28:8B:EB:8B:4A:27:25:68:C9:17:6E:AC:3B:2D:AD:7B:D5:78:72:8D:BA:B4:FB:06:90",
+      "B0:9A:10:01:6B:66:60:25:9D:63:22:B3:B3:43:7F:03:37:F8:AF:03:B4:4F:AF:07:5D:EF:D8:A6:1C:E4:E0:D5"
+    ]
+  }
+}]
