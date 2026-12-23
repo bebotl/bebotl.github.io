@@ -21,8 +21,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 30%,#4a2712,#1c0e05 75%)
 header{text-align:center;padding:14px 16px 6px}
 h1{margin:0;font-weight:400;font-size:clamp(28px,6vw,44px);line-height:1.05;color:var(--oro)}
 header p{margin:4px 0 0;font-style:italic;opacity:.8}
-#scena{flex:1;display:flex;align-items:center;justify-content:center;padding:8px 12px;perspective:2200px}
-#libro{position:relative;display:flex;gap:0;height:100%;max-height:calc(100vh - 170px)}
+#scena{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px 12px;perspective:2200px}
+#libro{position:relative;display:flex;gap:0;height:60vh}
 .pg{height:100%;aspect-ratio:740/1242;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.6);background:#3a1c0b center/cover no-repeat;transform-origin:left center;transition:transform .55s ease,opacity .55s}
 .pg.sx{transform-origin:right center}
 .gira{transform:rotateY(-80deg);opacity:.2}
@@ -56,7 +56,10 @@ for(let i=0;i<N;i++){const im=new Image();im.src=img(i)}
 let pos=-1;// -1 = copertina
 const doppio=()=>innerWidth>=innerHeight*1.05;
 function passo(){return doppio()?2:1}
-function mostra(dir){
+/* 23/12/2026: su iPhone l'altezza in % dentro la colonna flessibile valeva 0 e la pagina non si vedeva: misura in pixel */
+const scena=document.getElementById("scena");
+function misura(){const k=doppio()&&pos>=0?2:1,H=Math.max(200,scena.clientHeight-16),Wd=Math.max(150,scena.clientWidth-24);libro.style.height=Math.floor(Math.min(H,Wd/k*1242/740))+"px"}
+function mostra(dir){misura();
   if(pos<0){libro.innerHTML=`<button id="copertina" type="button" aria-label="Apri il libro"><span>Il diario di</span><b>BeBotl</b>${SP}<em>Tocca per aprire</em></button>`;document.getElementById("copertina").onclick=()=>vai(1);num.textContent="Copertina";prima.disabled=true;dopo.disabled=false;return}
   const k=doppio()?[pos,pos+1].filter(i=>i<N):[pos];
   libro.innerHTML=k.map((i,j)=>`<div class="pg${j?"":(k.length>1?" sx":"")}" role="img" aria-label="Pagina ${i+1}" style="background-image:url(${img(i)})"></div>`).join("");
