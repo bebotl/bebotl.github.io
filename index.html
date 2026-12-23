@@ -132,10 +132,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #riciclo .qt{display:flex;justify-content:space-between;align-items:center;font:800 15px Nunito,sans-serif;opacity:.85}#riciclo .x{width:40px;height:40px;border-radius:20px;border:0;background:var(--line);color:var(--ink);font:800 18px Nunito,sans-serif;cursor:pointer}
 #r-bidoni{grid-template-columns:repeat(6,minmax(0,1fr))!important}#r-bidoni>*{grid-column:span 2;min-width:0}#r-bidoni>:nth-child(n+4){grid-column:span 3}
 #riciclo .rnota{font-size:11px;opacity:.6;margin:8px 0 0}
-:is(#quiz,#calc,#forme,#compiti,#benv){position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 64px);z-index:21;display:flex;justify-content:center;padding:0 8px}:is(#quiz,#calc,#forme,#compiti,#benv)[hidden]{display:none}
-:is(#quiz,#calc,#forme,#compiti)>div,#benv>form{background:var(--card);color:var(--ink);width:min(720px,100%);border-radius:20px;padding:10px 14px 14px;box-shadow:0 -10px 30px rgba(0,0,0,.35);text-align:center}
-:is(#quiz,#calc,#forme,#compiti,#benv) .qt{display:flex;justify-content:space-between;align-items:center;font:800 15px Nunito,sans-serif;opacity:.85}
-:is(#quiz,#calc,#forme,#compiti,#benv) .qp{font:800 30px/1.15 Nunito,sans-serif;margin:2px 0 2px;color:#7E57C2;cursor:pointer}
+:is(#quiz,#calc,#forme,#compiti,#benv,#parere){position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 64px);z-index:21;display:flex;justify-content:center;padding:0 8px}:is(#quiz,#calc,#forme,#compiti,#benv,#parere)[hidden]{display:none}
+:is(#quiz,#calc,#forme,#compiti)>div,#benv>form,#parere>form{background:var(--card);color:var(--ink);width:min(720px,100%);border-radius:20px;padding:10px 14px 14px;box-shadow:0 -10px 30px rgba(0,0,0,.35);text-align:center}
+:is(#quiz,#calc,#forme,#compiti,#benv,#parere) .qt{display:flex;justify-content:space-between;align-items:center;font:800 15px Nunito,sans-serif;opacity:.85}
+:is(#quiz,#calc,#forme,#compiti,#benv,#parere) .qp{font:800 30px/1.15 Nunito,sans-serif;margin:2px 0 2px;color:#7E57C2;cursor:pointer}
 :is(#quiz,#calc,#forme,#compiti,#benv) .qs{font-size:14px;opacity:.7;margin:0 0 12px}
 :is(#quiz,#calc,#forme,#compiti,#benv) .qr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 :is(#quiz,#calc,#forme,#compiti,#benv) .qr button{font:800 16px Nunito,sans-serif;padding:12px 4px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
@@ -151,6 +151,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #domanda form{background:var(--card);color:var(--ink);width:min(720px,100%);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.35)}
 #domanda .riga{display:flex;gap:8px;align-items:center}
 #domanda input{flex:1;min-width:0;font:600 17px Nunito,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+#parere .stelle{display:flex;justify-content:center;gap:6px;margin:4px 0 10px}#parere .stelle button{font-size:38px;line-height:1;background:none;border:0;color:#B0BEC5;cursor:pointer;padding:2px 4px;min-width:48px;min-height:48px}#parere .stelle button.on{color:#FFB300}
+#parere textarea{width:100%;min-height:84px;font:600 15px Nunito,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);resize:vertical}
+#parere .invia{margin-top:10px;width:100%;min-height:50px;font:800 16px Nunito,sans-serif;border:0;border-radius:14px;background:#FFC107;color:#1b1b1b;cursor:pointer}#parere .invia:disabled{opacity:.45}
+#parere .nota{font-size:13px;opacity:.75;margin:8px 0 0}#parere a.play{display:inline-block;margin-top:10px;font:800 15px Nunito,sans-serif;color:#1E88E5}
 #domanda .vai{font:800 16px Nunito,sans-serif;padding:12px 16px;border-radius:14px;border:0;background:#FFC107;color:#1b1b1b;cursor:pointer}
 #domanda .x{width:40px;height:40px;border-radius:20px;border:0;background:var(--line);color:var(--ink);font:800 18px Nunito,sans-serif;cursor:pointer}
 #domanda .es{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -269,7 +273,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <h4>Un segno sulla nuca</h4>
   <p id="st-nuca">Quando si gira, sulla nuca si vede una spirale con un piccolo pallino. Lui dice che è un segreto del vento… Cosa vorrà dire? Il diario lo svela un pezzo alla volta (il segnalibro 🌀).</p>
   <p style="text-align:center;font-style:italic;font-size:21px;margin-top:22px">… ma questa è tutta fantasia.</p>
-  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 79 del 23/12/2026</p>
+  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 80 del 23/12/2026</p>
 </article></div>
 <div id="riciclo" hidden role="dialog" aria-label="Raccolta differenziata"><div>
   <div class="qt"><span id="r-punti">Rifiuto 1 di 6</span><button class="x" type="button" id="r-chiudi" aria-label="Chiudi">✕</button></div>
@@ -283,6 +287,17 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <div class="qt"><span id="b-sopra">Ciao!</span><button class="x" type="button" id="b-chiudi" aria-label="Chiudi">✕</button></div>
   <div class="qp" id="b-tit">Io sono BeBotl. E tu come ti chiami?</div><p class="nota" id="b-nota">Così ti chiamo per nome e mi ricordo le tue scelte. Il nome resta solo su questo telefono.</p>
   <div class="nomebox"><input id="b-nome" type="text" maxlength="14" enterkeyhint="done" placeholder="Il tuo nome" aria-label="Il tuo nome"><button type="submit">Eccomi!</button></div></form></div>
+<!-- BEDO 23/12/2026: "Ti piace BeBotl?" per i grandi, dopo 2 giorni. Nessun dato raccolto: parte una mail normale solo se il genitore la invia -->
+<div id="parere" hidden role="dialog" aria-labelledby="pa-tit"><form id="pa-form" autocomplete="off">
+  <div class="qt"><span>Per i grandi</span><button class="x" type="button" id="pa-chiudi" aria-label="Chiudi">✕</button></div>
+  <div id="pa-1"><div class="qp" id="pa-tit">Ti piace BeBotl?</div><p class="nota">Questa parte è per un adulto. Per continuare scrivi quanto fa <b id="pa-conto"></b>.</p>
+    <div class="nomebox"><input id="pa-ris" type="text" inputmode="numeric" maxlength="4" aria-label="Risultato" placeholder="Risultato"><button type="button" id="pa-ok">Avanti</button></div></div>
+  <div id="pa-2" hidden><div class="qp">Quante stelline gli dai?</div><div class="stelle" id="pa-stelle" role="radiogroup" aria-label="Stelline"></div>
+    <textarea id="pa-testo" maxlength="600" placeholder="Cosa vi piace? Cosa miglioreresti? (facoltativo)" aria-label="Il tuo parere"></textarea>
+    <button type="submit" class="invia" id="pa-invia" disabled>Invia il parere per email</button>
+    <p class="nota">Si apre la tua app di posta e decidi tu se inviare. BeBotl non raccoglie dati.</p>
+    <a class="play" id="pa-play" hidden href="https://play.google.com/store/apps/details?id=io.github.bebotl" target="_blank" rel="noopener">Grazie! Lasciaci anche una recensione su Google Play ›</a></div>
+</form></div>
 <div id="compiti" hidden role="dialog" aria-label="Facciamo i compiti"><div>
   <div class="qt"><span id="s-sopra">Compagno di compiti</span><button class="x" type="button" id="s-chiudi" aria-label="Chiudi">✕</button></div>
   <div class="qp" id="s-chiede"></div><p class="nota" id="s-nota"></p><div class="qr" id="s-scelte"></div></div></div>
@@ -330,8 +345,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <section class="gruppo"><h3>Aiuto e informazioni</h3>
       <details><summary>Come si gioca</summary><ul><li>Tocca BeBotl per farlo parlare.</li><li>Prendilo con il dito per spostarlo.</li><li>Striscia il dito nel cielo per far soffiare il vento.</li><li>Se non lo tocchi per 2 minuti, si addormenta.</li><li>Fame, energia, allegria e pulizia scendono anche quando l'app è chiusa: ricordati di lui!</li></ul></details>
       <details><summary>La tua storia con BeBotl</summary><p id="eta"></p></details>
+      <button type="button" id="apri-parere" class="vai" style="width:100%;margin:10px 0 0;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer">⭐ Dai il tuo parere su BeBotl (per i grandi)</button>
       <details id="mod-diario"><summary>Ricomincia il diario da capo</summary><p class="modonota">Cancella ricordi, altezze e pagine scritte del diario. Le foto restano. Se ti sbagli, puoi recuperarlo qui per 30 giorni.</p><div class="nomebox"><button id="dia-via" type="button">Cancella il diario</button><button id="dia-no" type="button" hidden style="background:#43A047">No</button></div><div class="nomebox" style="margin-top:8px"><button id="dia-rec" type="button" hidden style="background:#1565C0">Recupera il diario cancellato</button></div></details>
-      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 79 del 23/12/2026</b></p></section></div>
+      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 80 del 23/12/2026</b></p></section></div>
   <div class="tasti" id="tasti" hidden></div>
 </div>
 <nav id="schede" aria-label="Sezioni">
@@ -1895,6 +1911,25 @@ setInterval(()=>{const now=Date.now();if(!P.barzProssima){P.barzProssima=now+240
 setInterval(()=>{if(!P.nanna){P.sbadiglio=0;return}const now=Date.now();if(!P.sbadiglio){P.sbadiglio=now+1200000+Math.random()*300000;return}if(now<P.sbadiglio)return;
   P.sbadiglio=now+1200000+Math.random()*300000;if(B.umore!=="dorme")umore("dorme");fumetto(pick(["Uaaah… zzz","Mmh… uaaah…","Uaah… cochi…"]),2.2);B.parla=0;B.sbadT=now;
   if(suoniOk())try{tono(330,180,1.1,.035,"sine");setTimeout(()=>tono(260,150,.9,.025,"sine"),700)}catch(e){}},5000);
+/* ---------- BEDO 23/12/2026: parere dei grandi (stelline + commento via mail), una volta dopo 2 giorni di gioco ---------- */
+const paEl=document.getElementById("parere");let paVoto=0,paRis=0;
+function apriParere(auto){if(!paEl.hidden)return;if(typeof chiudiPannello==="function"&&!pannello.hidden)chiudiPannello();const a=11+Math.floor(Math.random()*8),b=6+Math.floor(Math.random()*4);paRis=a*b;
+  document.getElementById("pa-conto").textContent=a+" × "+b;document.getElementById("pa-ris").value="";document.getElementById("pa-1").hidden=false;document.getElementById("pa-2").hidden=true;document.getElementById("pa-play").hidden=true;
+  paVoto=0;disegnaStelle();document.getElementById("pa-testo").value="";document.getElementById("pa-invia").disabled=true;paEl.hidden=false;B.prossima=Date.now()+1e9;if(auto){P.parereChiesto=Date.now();salva()}}
+function chiudiParere(){paEl.hidden=true;B.prossima=Date.now()+8000}
+function disegnaStelle(){const w=document.getElementById("pa-stelle");w.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${n===paVoto}" aria-label="${n} stell${n===1?"a":"e"}" data-n="${n}" class="${n<=paVoto?"on":""}">★</button>`).join("")}
+document.getElementById("pa-stelle").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;paVoto=+b.dataset.n;disegnaStelle();document.getElementById("pa-invia").disabled=false});
+document.getElementById("pa-ok").addEventListener("click",()=>{const v=parseInt(document.getElementById("pa-ris").value,10);if(v===paRis){document.getElementById("pa-1").hidden=true;document.getElementById("pa-2").hidden=false}else{document.getElementById("pa-ris").value="";document.getElementById("pa-ris").placeholder="Riprova";chiudiParere()}});
+document.getElementById("pa-ris").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();document.getElementById("pa-ok").click()}});
+document.getElementById("pa-chiudi").addEventListener("click",chiudiParere);
+document.getElementById("apri-parere").addEventListener("click",()=>apriParere(false));
+document.getElementById("pa-form").addEventListener("submit",e=>{e.preventDefault();if(!paVoto)return;const g=Math.max(1,Math.floor((Date.now()-(P.nato||Date.now()))/864e5)+1),ver=(document.getElementById("ver")||{}).textContent||"";
+  const corpo="Stelline: "+"★".repeat(paVoto)+"☆".repeat(5-paVoto)+" ("+paVoto+"/5)\n\n"+(document.getElementById("pa-testo").value.trim()||"(nessun commento)")+"\n\n--\n"+ver+" · BeBotl vive con noi da "+g+" giorni";
+  P.parereDato=Date.now();salva();location.href="mailto:sicurcalor@gmail.com?subject="+encodeURIComponent("Parere su BeBotl: "+paVoto+"/5")+"&body="+encodeURIComponent(corpo);
+  if(paVoto>=4)document.getElementById("pa-play").hidden=false;else setTimeout(chiudiParere,1500)});
+document.getElementById("pa-play").addEventListener("click",()=>setTimeout(chiudiParere,500));
+setInterval(()=>{if(P.parereChiesto||P.parereDato)return;if(!P.nato){P.nato=Date.now();salva();return}const now=Date.now();if(now-P.nato<2*864e5||now-B.ultimoTocco>60000)return;
+  if(B.gioco||P.nanna||CURA||PORTA||B.preso||inStudio()||dialoghiAperti()||!pannello.hidden||!benvEl.hidden||!paEl.hidden)return;if(PROP)chiudiProposta(0);fermaScena();apriParere(true)},20000);
 let cresciuto=0;setInterval(()=>{if(!cresciuto||B.att||B.gioco||B.mossa||P.nanna||CURA||B.umore!=="normale"||inStudio()||(typeof dialoghiAperti==="function"&&dialoghiAperti())||!pannello.hidden)return;const l=cresciuto;cresciuto=0;umore("festa",5);fumetto("Sto crescendo con te"+tu()+"! Ora sono "+ETA[l][1]+"!",5);B.parla=10;campanella()},1500);
 /* scene che gli piacciono di piu', secondo il carattere */
 const SCENA_DI={libro:"curioso",telescopio:"curioso",dipinge:"curioso",caldaia:"curioso",albero:"verde",cartaccia:"verde",farfalla:"verde",rubinetto:"verde",luce:"verde",palla:"giocoso",giocoliere:"giocoso",ginnastica:"giocoso",aquilone:"giocoso",nascondino:"giocoso",bolle:"tenero",pupazzo:"tenero",cucina:"tenero",chitarra:"buffo",dispettoso:"buffo",singhiozzo:"buffo",banana:"buffo",gomma:"buffo",calamita:"buffo"};
