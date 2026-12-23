@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.bebotl",
+        "sha256_cert_fingerprints": ["B0:9A:10:01:6B:66:60:25:9D:63:22:B3:B3:43:7F:03:37:F8:AF:03:B4:4F:AF:07:5D:EF:D8:A6:1C:E4:E0:D5"]
+      }
+    }]
