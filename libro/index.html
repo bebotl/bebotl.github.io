@@ -23,10 +23,18 @@ h1{margin:0;font-weight:400;font-size:clamp(28px,6vw,44px);line-height:1.05;colo
 header p{margin:4px 0 0;font-style:italic;opacity:.8}
 #scena{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px 12px;perspective:2200px}
 #libro{position:relative;display:flex;gap:0;height:60vh}
-.pg{height:100%;aspect-ratio:740/1242;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.6);background:#3a1c0b center/cover no-repeat;transform-origin:left center;transition:transform .55s ease,opacity .55s}
+.pg{position:relative;height:100%;aspect-ratio:740/1242;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.6);background:#3a1c0b center/cover no-repeat;transform-origin:left center}
 .pg.sx{transform-origin:right center}
-.gira{transform:rotateY(-80deg);opacity:.2}
-.pg.sx.gira{transform:rotateY(80deg)}
+/* 23/12/2026 BEDO: la pagina gira lenta come in un libro antico */
+.foglio{position:absolute;top:0;height:100%;aspect-ratio:740/1242;border-radius:6px;background:#3a1c0b center/cover no-repeat;transform-origin:left center;backface-visibility:hidden;z-index:3;pointer-events:none;will-change:transform}
+.foglio::after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,rgba(40,20,5,0),rgba(40,20,5,.45));opacity:0;animation:ombra 1.6s ease-in-out forwards}
+.foglio.via{animation:via 1.6s cubic-bezier(.45,.05,.35,1) forwards}.foglio.torna{animation:torna 1.6s cubic-bezier(.45,.05,.35,1) forwards}
+.foglio.sx{transform-origin:right center}.foglio.sx.via{animation-name:viaSx}.foglio.sx.torna{animation-name:tornaSx}
+@keyframes via{0%{transform:rotateY(0) skewY(0)}15%{transform:rotateY(-14deg) skewY(-1.5deg)}100%{transform:rotateY(-180deg) skewY(0);filter:brightness(.55)}}
+@keyframes torna{0%{transform:rotateY(-180deg);filter:brightness(.55)}85%{transform:rotateY(-14deg) skewY(-1.5deg)}100%{transform:none}}
+@keyframes viaSx{0%{transform:none}15%{transform:rotateY(14deg) skewY(1.5deg)}100%{transform:rotateY(180deg);filter:brightness(.55)}}
+@keyframes tornaSx{0%{transform:rotateY(180deg);filter:brightness(.55)}85%{transform:rotateY(14deg) skewY(1.5deg)}100%{transform:none}}
+@keyframes ombra{0%{opacity:0}55%{opacity:1}100%{opacity:0}}
 #copertina{height:100%;aspect-ratio:740/1242;border-radius:8px 16px 16px 8px;background:linear-gradient(92deg,#3A1C0B,#6B3819 6%,#4A2511 9%,#7B4423 13%,#6B3819);box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 0 0 3px #3A1C0B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--oro);text-align:center;padding:20px;cursor:pointer;border:0;font:inherit}
 #copertina b{font-size:clamp(30px,7vw,46px);font-weight:400;line-height:1.05}
 #copertina em{opacity:.85}
@@ -39,7 +47,7 @@ nav button:disabled{opacity:.35;cursor:default}
 nav button:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
 #num{min-width:110px;text-align:center;font-style:italic}
 #casa{text-align:center;padding:0 12px 14px}#installa{min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--oro);background:#6B3819;color:#f3e6c4;font:400 18px "IM Fell English",Georgia,serif;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.pg{transition:none}}
+@media(prefers-reduced-motion:reduce){.foglio{animation-duration:.01s!important}}
 </style>
 </head>
 <body>
@@ -62,12 +70,19 @@ function misura(){const k=doppio()&&pos>=0?2:1,H=Math.max(200,scena.clientHeight
 function mostra(dir){misura();
   if(pos<0){libro.innerHTML=`<button id="copertina" type="button" aria-label="Apri il libro"><span>Il diario di</span><b>BeBotl</b>${SP}<em>Tocca per aprire</em></button>`;document.getElementById("copertina").onclick=()=>vai(1);num.textContent="Copertina";prima.disabled=true;dopo.disabled=false;return}
   const k=doppio()?[pos,pos+1].filter(i=>i<N):[pos];
+  const vecchie=[...libro.querySelectorAll(".pg")].map(e=>({src:e.style.backgroundImage,x:e.offsetLeft,w:e.offsetWidth,sx:e.classList.contains("sx")}));
   libro.innerHTML=k.map((i,j)=>`<div class="pg${j?"":(k.length>1?" sx":"")}" role="img" aria-label="Pagina ${i+1}" style="background-image:url(${img(i)})"></div>`).join("");
-  if(dir){const el=dir>0?libro.lastElementChild:libro.firstElementChild;el.classList.add("gira");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove("gira")))}
+  if(dir&&vecchie.length){const pg=[...libro.querySelectorAll(".pg")],f=document.createElement("div");
+    if(dir>0){const v=vecchie[vecchie.length-1];f.className="foglio via";f.style.backgroundImage=v.src;f.style.left=v.x+"px"}
+    else if(pg.length===1){const v=vecchie[0],n=pg[0],nuova=n.style.backgroundImage;f.className="foglio torna";f.style.backgroundImage=nuova;f.style.left=v.x+"px";n.style.backgroundImage=v.src;setTimeout(()=>{n.style.backgroundImage=nuova},1600)}
+    else{const v=vecchie[0],n=pg[0];f.className="foglio torna sx";f.style.backgroundImage=n.style.backgroundImage;f.style.left=v.x+"px"}
+    libro.appendChild(f);setTimeout(()=>f.remove(),1650);fruscio()}
   num.textContent=k.length>1?`Pagine ${k[0]+1}-${k[1]+1} di ${N}`:`Pagina ${pos+1} di ${N}`;
   prima.disabled=false;dopo.disabled=pos+k.length>=N;
 }
-function vai(d){
+let occupato=0;const AC=window.AudioContext||window.webkitAudioContext;let ac=null;
+function fruscio(){try{ac=ac||new AC();if(ac.state!=="running")ac.resume();const t=ac.currentTime,n=ac.sampleRate*1.4,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*i/n),2);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type="bandpass";f.frequency.setValueAtTime(2200,t);f.frequency.linearRampToValueAtTime(900,t+1.3);g.gain.value=.12;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t)}catch(e){}}
+function vai(d){if(Date.now()<occupato)return;occupato=Date.now()+1500;
   if(d>0){if(pos<0)pos=0;else if(pos+passo()<N)pos+=passo();else return}
   else{if(pos<=0){pos=-1}else pos=Math.max(0,pos-passo())}
   mostra(d)
