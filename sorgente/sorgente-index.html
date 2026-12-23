@@ -261,7 +261,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <h4>Un segno sulla nuca</h4>
   <p id="st-nuca">Quando si gira, sulla nuca si vede una spirale con un piccolo pallino. Lui dice che è un segreto del vento… Cosa vorrà dire? Il diario lo svela un pezzo alla volta (il segnalibro 🌀).</p>
   <p style="text-align:center;font-style:italic;font-size:21px;margin-top:22px">… ma questa è tutta fantasia.</p>
-  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 77 del 23/12/2026</p>
+  <p style="text-align:center;font-size:13px;opacity:.6;margin-top:18px">Versione 78 del 23/12/2026</p>
 </article></div>
 <div id="riciclo" hidden role="dialog" aria-label="Raccolta differenziata"><div>
   <div class="qt"><span id="r-punti">Rifiuto 1 di 6</span><button class="x" type="button" id="r-chiudi" aria-label="Chiudi">✕</button></div>
@@ -323,7 +323,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       <details><summary>Come si gioca</summary><ul><li>Tocca BeBotl per farlo parlare.</li><li>Prendilo con il dito per spostarlo.</li><li>Striscia il dito nel cielo per far soffiare il vento.</li><li>Se non lo tocchi per 2 minuti, si addormenta.</li><li>Fame, energia, allegria e pulizia scendono anche quando l'app è chiusa: ricordati di lui!</li></ul></details>
       <details><summary>La tua storia con BeBotl</summary><p id="eta"></p></details>
       <details id="mod-diario"><summary>Ricomincia il diario da capo</summary><p class="modonota">Cancella ricordi, altezze e pagine scritte del diario. Le foto restano. Se ti sbagli, puoi recuperarlo qui per 30 giorni.</p><div class="nomebox"><button id="dia-via" type="button">Cancella il diario</button><button id="dia-no" type="button" hidden style="background:#43A047">No</button></div><div class="nomebox" style="margin-top:8px"><button id="dia-rec" type="button" hidden style="background:#1565C0">Recupera il diario cancellato</button></div></details>
-      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 77 del 23/12/2026</b></p></section></div>
+      <p class="modonota">Tutto resta salvato solo su questo telefono. <b id="ver">Versione 78 del 23/12/2026</b></p></section></div>
   <div class="tasti" id="tasti" hidden></div>
 </div>
 <nav id="schede" aria-label="Sezioni">
@@ -1091,7 +1091,9 @@ function rispostaVera(q){const DL=doveLoButto(q);if(DL)return DL;const d=new Dat
   if(ha(q,"caldaia","tecnico","riscaldamento","termosifon"))return{t:"Tletl? Ci pensa il tecnicotl BeBotl! Pistolotl pronta.",v:["tletl","tecnicotl"],u:"felice"};
   return null}
 /* ---------- BEDO 23/12/2026: capisce piu' cose possibili (saluti, cose da fare, domande su di lui, feste) ---------- */
-const BARZ=["Perché il robot è andato dal dottore? Aveva un virus… nel bullone!","Cosa dice un pannello solare al sole? Grazie per la ricarica, amico!","Perché la lampadina va a scuola? Per diventare più brillante!","Qual è il colmo per un robot? Avere i nervi d'acciaio!","Cosa fa un fiore quando ride? Sboccia dalle risate!","Perché il calorifero è sempre allegro? Perché è caloroso!","Sai cosa beve un robot a colazione? Olio di gomito!"];
+/* BEDO 23/12/2026: 30 barzellette per bambini, "domanda|risposta". Le dice tutte prima di ripeterne una */
+const BARZ=["Perché il robot è andato dal dottore?|Aveva un virus… nel bullone!","Cosa dice un pannello solare al sole?|Grazie per la ricarica, amico!","Perché la lampadina va a scuola?|Per diventare più brillante!","Qual è il colmo per un robot?|Avere i nervi d'acciaio!","Cosa fa un fiore quando ride?|Sboccia dalle risate!","Perché il calorifero è sempre allegro?|Perché è caloroso con tutti!","Cosa beve un robot a colazione?|Olio di gomito!","Qual è il colmo per un elettricista?|Non essere al corrente!","Qual è il colmo per un idraulico?|Non capire un tubo!","Perché il libro di matematica è triste?|Perché ha troppi problemi!","Perché i pesci non usano il telefono?|Hanno paura dell'amo!","Qual è il colmo per un orologio?|Non avere mai tempo!","Che musica ascolta la mucca?|La muuusica!","Qual è il colmo per un ascensore?|Avere sempre alti e bassi!","Cosa dice lo zero all'otto?|Che bella cintura!","Perché la banana va dal dottore?|Perché non si sbuccia bene!","Qual è il colmo per un sarto?|Perdere il filo del discorso!","Cosa fa un ragno sul computer?|Naviga in rete!","Cosa dice una nuvola all'altra?|Ci vediamo in giro, sono di passaggio!","Perché il pinguino non prende l'aereo?|Ha dimenticato il biglietto al Polo!","Qual è l'animale più forte del mondo?|La lumaca: porta la casa sulle spalle!","Cosa mangia il gatto al picnic?|La miao-nese!","Qual è il colmo per un pittore?|Fare una vita in bianco e nero!","Perché la caldaia è sempre di buon umore?|Perché non perde mai la pressione!","Cosa dice un termosifone all'altro?|Che caldo oggi, eh?","Perché il dinosauro non usa il computer?|Ha paura del mouse!","Cosa fa l'ape in palestra?|Lo zum-zum-ba!","Qual è il colmo per il vento?|Restare senza fiato!","Perché la luna è sempre stanca?|Fa sempre il turno di notte!","Qual è il colmo per un giardiniere?|Piantare in asso gli amici!"];
+function nuovaBarz(){if(!Array.isArray(P.barzOrd)||!P.barzOrd.length){P.barzOrd=BARZ.map((_,i)=>i).sort(()=>Math.random()-.5);if(P.barzOrd[0]===P.barzUltima)P.barzOrd.push(P.barzOrd.shift())}const i=P.barzOrd.shift();P.barzUltima=i;salva();return BARZ[i].split("|")}
 function giorniA(m,g){const d=new Date(),o=new Date(d.getFullYear(),d.getMonth(),d.getDate());let t=new Date(d.getFullYear(),m,g);if(t<o)t=new Date(d.getFullYear()+1,m,g);return Math.round((t-o)/864e5)}
 function stagione(){const d=new Date(),n=(d.getMonth()+1)*100+d.getDate();return n>=1221||n<321?"inverno":n<621?"primavera":n<923?"estate":"autunno"}
 function capisciDiPiu(q){const h=oraDec(),nm=NOME?" "+NOME:"",sv=()=>{if(P.nanna)nanna(false)};
@@ -1133,7 +1135,7 @@ function capisciDiPiu(q){const h=oraDec(),nm=NOME?" "+NOME:"",sv=()=>{if(P.nanna
   if(ha(q,"specchio","specchietto"))return{t:"Prendo lo specchietto…",v:["tlein"],fai:()=>{sv();mossa("specchio")}};
   if(ha(q,"giochiamo","vuoi giocare","facciamo un gioco","gioca con me","giocare"))return{t:"Quema! Giochiamo!",v:["mitotia"],fai:()=>{sv();gioca()}};
   if(ha(q,"canta","cantiamo","cantare","canzone"))return{t:"Cuica! La la laaa… tonatiuh, xochitl, la la!",v:["cuica"],u:"festa"};
-  if(ha(q,"barzelletta","fammi ridere","una battuta","dimmi una cosa divertente"))return{t:pick(BARZ),v:["ahuiyac"],u:"felice",lungo:8};
+  if(ha(q,"barzelletta","barzellette","fammi ridere","una battuta","dimmi una cosa divertente"))return{t:"Quema! Ne so una nuova…",v:["quema"],fai:()=>{sv();fanne("barzelletta",true)}};
   if(ha(q,"una storia","una favola","un racconto","raccontami"))return{t:"La storia più bella è nel mio diario: la spirale del vento! Apri il libro in basso.",v:["ehecatl"],u:"felice",lungo:7};
   if(ha(q,"bagno","lavati","lavarti","doccia","sei sporco"))return{t:"Atl! Bagnetto!",v:["atl"],fai:()=>{sv();lava();disegnaBarre()}};
   if(ha(q,"annaffia","innaffia","acqua ai fiori","fiori hanno sete"))return{t:"Xochitl! Annaffio i fiori!",v:["xochitl"],fai:()=>{sv();annaffia()}};
@@ -1382,7 +1384,7 @@ function robot(){
   if(TRE&&!PIR)g=Math.max(-2.8,Math.min(2.8,g+syw*3));if(Math.abs(B.lean||0)>.03)gs=Math.max(gs,Math.abs(B.lean)*7);const chiusi=dorme||B.blink>0;
   // BeBotl store: niente bocca, due occhi grandi che dicono tutto (palpebre, pupille, riflessi)
   {const INK="#2B3A4A",PELLE="#E3E9EF",EX=[28.9,41.1],EY=24.2,RX=5.0,RY=5.7;
-   const AB=B.att&&B.att.tipo==="abbraccio"?B.att.v:null;const em=AB?(AB.tb?(Date.now()-AB.tb<900?"blink":"cuori"):chiusi?"blink":"felice"):dorme?"dorme":(S>.4||(B.affranto&&Date.now()-B.affranto<6000)||Math.abs(B.tilt||0)>.7)?"giro":(B.att&&B.att.v&&(B.att.v.su>.2&&B.att.tipo==="dispettoso"||B.att.v.bu&&Date.now()-B.att.v.bu<1300||B.att.tipo==="gomma"&&B.att.v.alto>.1))?"paura":B.preso?"paura":e==="festa"?"festa":(e==="felice"&&B.saluta<=0&&Math.floor(t/40)%2)?"cuori":felice?"felice":triste?"triste":e==="avviso"?"stupito":pensa?"pensa":e==="freddo"?"freddo":e==="caldo"?"caldo":stanco?"stanco":chiusi?"blink":B.parla>0?"parla":"normale";
+   const AB=B.att&&B.att.tipo==="abbraccio"?B.att.v:null;const em=AB?(AB.tb?(Date.now()-AB.tb<900?"blink":"cuori"):chiusi?"blink":"felice"):dorme?"dorme":(S>.4||(B.affranto&&Date.now()-B.affranto<6000)||Math.abs(B.tilt||0)>.7&&!(B.att&&B.att.tipo==="barzelletta"))?"giro":(B.att&&B.att.v&&(B.att.v.su>.2&&B.att.tipo==="dispettoso"||B.att.v.bu&&Date.now()-B.att.v.bu<1300||B.att.tipo==="gomma"&&B.att.v.alto>.1))?"paura":B.preso?"paura":e==="festa"?"festa":(e==="felice"&&B.saluta<=0&&Math.floor(t/40)%2)?"cuori":felice?"felice":triste?"triste":e==="avviso"?"stupito":pensa?"pensa":e==="freddo"?"freddo":e==="caldo"?"caldo":stanco?"stanco":chiusi?"blink":B.parla>0?"parla":"normale";
    const parlaSq=(em==="parla"||((em==="felice"||em==="normale")&&B.parla>0))?1-.13*Math.abs(Math.sin(t*.55)):1;
    EX.forEach((ex,i)=>{const sx=i?1:-1;let ry=RY*parlaSq,rx=RX,cy=EY+(RY-ry);
      // contorno e bianco dell'occhio
@@ -1815,6 +1817,16 @@ Object.assign(ATT,{
   mondo(a){const v=a.v,now=Date.now();if(v.bu||now<v.pross)return;v.n++;v.pross=now+1500+Math.random()*700;if(v.n>=8){v.bu=now;B.vy=-9;tono(300,1200,.3,.12);fumetto("HIIIC!!!",1.4);setTimeout(()=>{if(B.att===a){fumetto("…passato! Che volo!",2.5);umore("felice",3);B.parla=6}},2100);chiudiScena(a,4500);return}
    B.vy=-3.4;B.volV=0;tono(420,950,.09,.12);if(v.n===3){fumetto("Hic! Mi fai BÙ? Toccami!",1.7)}else fumetto(pick(["Hic!","Hic! Hic!","Ayy-hic!","Nilt-hic!"]),1.1);B.parla=4},
   tap(a){const v=a.v;if(v.bu)return true;v.bu=Date.now();B.vy=-7;tono(200,1100,.25,.13,"square");fumetto("AAAH! Che spavento!",1.6);verso("uh");setTimeout(()=>{if(B.att===a){umore("felice",3.5);fumetto("Ehi… mi è passato! Tlazohcamati!",3);B.parla=8;ricorda("singhiozzo","Mi hai fatto passare il singhiozzo con un BÙ!")}},1800);chiudiScena(a,4800);return true}},
+ /* BEDO 23/12/2026: ogni tanto dice una parola per farsi notare, racconta una barzelletta e poi ride coricato per terra */
+ barzelletta:{n:"Racconta una barzelletta",dove:"*",ok:()=>false,dur:17000,
+  avvio(a,chiesta){const[d,r]=nuovaBarz();a.v={d,r,lato:Math.random()<.5?1:-1};B.tx=B.x;umore("felice",2);
+   if(chiesta){a.v.t0=0}else{a.v.t0=1.8;fumetto(pick(["Ehi!","Psst!","Ehi"+tu()+"!","Senti questa!","Niltze! Ascolta…"]),1.6);B.parla=5;verso("uh")}},
+  mondo(a){const v=a.v,s=(Date.now()-a.inizio)/1000-v.t0;if(s<0)return;
+   unaVolta(v,"dom",()=>{umore("normale");fumetto(v.d,4.6);B.parla=9;B.prossima=Math.max(B.prossima,Date.now()+20000)});
+   if(s>4.8)unaVolta(v,"risp",()=>{umore("festa",3);fumetto(v.r,3.4);B.parla=8});
+   if(s>8.3&&s<13.3){B.tiltT=v.lato*-1.45+Math.sin(Date.now()/85)*.07;B.tx=B.x;
+     unaVolta(v,"ride",()=>{umore("felice",5);fumetto(pick(["Ah ah ah ah!","Ih ih ih! Che ridere!","Ah ah! Pataplotl dalle risate!"]),3.6);B.parla=6;verso("risatina");setTimeout(()=>{if(B.att===a)verso("risatina")},1500);setTimeout(()=>{if(B.att===a)verso("risatina")},3000)})}},
+  fine(a){P.allegria=lim(P.allegria+4);disegnaBarre();umore("felice",3);fumetto(pick(["Ne so un'altra… ma te la dico dopo!","Ti è piaciuta?","Ahuiyac! Che ridere!"]),2.4);B.parla=5;P.barzProssima=Date.now()+(360000+Math.random()*300000)*fattore();salva()}},
  banana:{n:"Scivolone",dove:"*",buffa:1,ok:()=>!(aperto()&&MONDO.meteo==="neve"),dur:16000,
   avvio(a){const d=B.x<W/2?1:-1;a.v={d,x:W/2+d*4*k,bin:d>0?W-13*k:13*k};B.tx=W/2+d*30*k;MONDO.prossPosto=Math.max(MONDO.prossPosto,Date.now()+30000);fumetto("La la la… che bella passeggiata!",2.4);B.parla=8},
   mani(a){const v=a.v;return v.f&&!v.su?[[12,46],[58,46]]:v.prende?(v.d>0?[null,[56,46]]:[[14,46],null]):null},
@@ -1867,6 +1879,9 @@ function carattere(){const x=vita().x;return Object.keys(TRATTI).filter(t=>(x[t]
 function preferito(){const e=Object.entries(vita().cibi).sort((a,b)=>b[1]-a[1])[0];return e&&e[1]>=3?e[0]:""}
 function ricorda(id,testo){const v=vita();if(v.ric.some(r=>r.id===id))return;v.ric.push({id,g:Date.now(),t:testo});if(v.ric.length>40)v.ric.splice(1,1);salva()}
 function impara(tratto,n,id){const v=vita();v.x[tratto]=(v.x[tratto]||0)+(n||1);if(id&&PRIMA[id])ricorda(id,PRIMA[id]);const l=livello();if(l>v.liv){v.liv=l;ricorda("eta"+l,"Sono diventato "+ETA[l][1]);cresciuto=l}salva()}
+setInterval(()=>{const now=Date.now();if(!P.barzProssima){P.barzProssima=now+240000;return}if(now<P.barzProssima||now-B.ultimoTocco>90000)return;
+  if(B.att||B.mossa||B.gioco||P.nanna||B.chiuso||B.uovo||CURA||PROP||PORTA||B.testo||B.preso||B.affranto||B.umore!=="normale"||inStudio()||dialoghiAperti()||!pannello.hidden||!benvEl.hidden)return;
+  P.barzProssima=now+600000;fanne("barzelletta")},5000);
 let cresciuto=0;setInterval(()=>{if(!cresciuto||B.att||B.gioco||B.mossa||P.nanna||CURA||B.umore!=="normale"||inStudio()||(typeof dialoghiAperti==="function"&&dialoghiAperti())||!pannello.hidden)return;const l=cresciuto;cresciuto=0;umore("festa",5);fumetto("Sto crescendo con te"+tu()+"! Ora sono "+ETA[l][1]+"!",5);B.parla=10;campanella()},1500);
 /* scene che gli piacciono di piu', secondo il carattere */
 const SCENA_DI={libro:"curioso",telescopio:"curioso",dipinge:"curioso",caldaia:"curioso",albero:"verde",cartaccia:"verde",farfalla:"verde",rubinetto:"verde",luce:"verde",palla:"giocoso",giocoliere:"giocoso",ginnastica:"giocoso",aquilone:"giocoso",nascondino:"giocoso",bolle:"tenero",pupazzo:"tenero",cucina:"tenero",chitarra:"buffo",dispettoso:"buffo",singhiozzo:"buffo",banana:"buffo",gomma:"buffo",calamita:"buffo"};
