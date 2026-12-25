@@ -1,4 +1,4 @@
-# BeBotl – sorgente (25/12/2026, versione 107)
+# BeBotl – sorgente (25/12/2026, versione 108)
 
 - `sorgente-index.html` = file principale (master). Le voci stanno nella cartella `voce/NOME.mp3` (nel sito sono i file `voce-NOME.mp3`).
 - `build_pwa.py bebo-NN` crea il sito (index.html + sw.js): legge `/home/claude/web/index.html`, scrive in `/home/claude/pwa/`.
@@ -14,3 +14,5 @@ Per ripartire in una sessione nuova: `web/index.html` = questo sorgente, `web/vo
 - **Domande e bottoni (25/12/2026)**: se si aggiunge una frase che finisce con "?", aggiungere anche la sua risposta in `sceltaRisposta`: ogni bottone deve fare davvero quello che dice. Senza una risposta adatta i bottoni non compaiono.
 
 - **Ombra e braccia (25/12/2026)**: `ombraViva` e `appoggio` calcolano dove testa e pancia toccano terra quando BeBotl si inclina o si corica. Le braccia libere le muove `manoLibera` (solo quando fa o dice qualcosa: passo, salti, parole, scene; da fermo quasi immobili, con un movimento leggero di 3-4 secondi ogni 8-14, scelta di BEDO); se una scena usa `mani`, comanda la scena.
+
+- **Numero di versione**: a ogni pubblicazione cambiarlo in `sw.js`, nella riga "Versione N del ..." (libretto "Chi è BeBotl?") di `index.html` e `sorgente-index.html`, e in cima a questo file. Prima di pubblicare: `sh sorgente/prova-versione.sh`. Dalla 104 alla 107 il numero scritto era rimasto 103.
