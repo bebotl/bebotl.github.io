@@ -1417,6 +1417,36 @@ function manometro(x,y,r,val,bordo,rosso){P2(x,y,r*1.2,r*1.2,bordo);ell(x,y,r,r,
 function P2(x,y,rx,ry,cols){palla(x,y,rx,ry,cols,.5)}
 function robotPorta(){const v=PORTA&&PORTA.vis;if(!v){robot();return}if(v.a<=.01)return;c.save();c.globalAlpha=v.a;c.translate(B.x,G-v.dy);c.scale(v.s,v.s);c.translate(-B.x,-G);robot();c.restore();c.globalAlpha=1}
 function rimonta(muto){if(!B.smontato)return;B.smontato=false;B.vy=-3.5;if(!muto){fumetto("Clac! Cualli!",2);B.parla=8}}
+/* BEDO 25/12/2026: ombra che segue davvero il corpo (testa e pancia, anche da coricato) e braccia sempre vive */
+function appoggio(T,h){const s=Math.sin(T),q=Math.cos(T),r=21.4+h,bx=-3.4*s,by=45+3.4*q+Math.hypot(12*s,13.6*q),hx=r*s,hy=45-r*q+Math.hypot(17.6*s,14.4*q);return{bx,by,hx,hy,bw:Math.hypot(12*q,13.6*s),hw:Math.hypot(17.6*q,14.4*s),giu:62-Math.max(by,hy)}}
+function ombraViva(T,h,alto,U,S){const A=appoggio(T,h),forme=[[A.bx*(1-U),13/12*A.bw+1.5*U,62-A.by-A.giu,2.6]];
+  if(S>.02)forme.push([27*S,16*S,0,2.8]);else{const hh=62-A.hy-A.giu,q=Math.max(0,1-hh/23)*(1-U);if(q>.01)forme.push([A.hx,A.hw*1.04*Math.sqrt(q),hh,3])}
+  const via=1-Math.min(.55,alto/60);
+  for(const[gr,al]of[[1.22,.05],[1.15,.06],[1.08,.07],[1,.08],[.92,.09],[.83,.1],[.73,.1]]){c.beginPath();for(const[x,w,hh,p]of forme){const z=via*(1-Math.min(.5,Math.max(0,hh)/50)),rx=Math.max(.1,w*gr*z),ry=Math.max(.1,p*gr*(.5+.5*z));c.moveTo(x+rx,.4);c.ellipse(x,.4,rx,ry,0,0,Math.PI*2)}c.fillStyle="rgba(8,20,36,"+al*(.45+.55*via)+")";c.fill()}}
+/* quando la mano cambia posa non scatta: ci arriva con una piccola molla */
+function manoMorbida(id,x,y){const s=(B.br||(B.br={}))[id]||(B.br[id]={x,y,ox:0,oy:0,vx:0,vy:0});if(Math.hypot(x-s.x,y-s.y)>4){s.ox+=s.x-x;s.oy+=s.y-y}s.x=x;s.y=y;
+  s.vx+=(-s.ox*.075-s.vx*.36)*F;s.vy+=(-s.oy*.075-s.vy*.36)*F;s.ox+=s.vx*F;s.oy+=s.vy*F;return[x+s.ox,y+s.oy]}
+const GESTI={stira:2600,dondola:3000,spalle:1300,saluta:2200,guarda:2600,pancia:2000,ali:1900};
+/* mano libera: respira, oscilla col passo, segue i salti, gesticola quando parla e ogni tanto fa un gesto */
+function manoLibera(lato,t,h,vxa,bf,e){const n=Date.now(),s=(B.lib||(B.lib={}))[lato]||(B.lib[lato]={a:.58,l:12}),sx=lato<0;
+  const calmo=vxa<.15&&B.y===0&&!B.att&&!B.mossa&&!B.testo&&(e==="normale"||e==="felice"||e==="caldo");
+  if(!B.gesto||n>B.gesto.da+B.gesto.dur){if(!B.gestoPross||B.gesto){B.gestoPross=n+2500+Math.random()*3500;B.gesto=null}if(calmo&&n>B.gestoPross){const L=Object.keys(GESTI).filter(x=>x!==B.gestoUlt),g=pick(L);B.gestoUlt=g;B.gesto={g,da:n,dur:GESTI[g]}}}
+  let a=.55+.07*Math.sin(t*.12)+.12*Math.sin(t*.17+(sx?0:1.3)),l=12;
+  if(e==="felice")a+=.3+.22*Math.sin(t*.45+(sx?0:.6));else if(e==="freddo")a=.3+Math.sin(t*4)*.05;
+  a+=lato*Math.sin(t*bf)*.62*vxa+.1*vxa;
+  if(B.y<0&&!B.volo)a+=Math.max(-.35,Math.min(1.5,(B.vy||0)*.3));
+  const q=t*.2,p=B.testo&&e!=="freddo"?Math.pow(Math.max(0,Math.sin(q)*lato),.6):0;if(p){a+=(1.45+.24*Math.sin(t*.8+lato)-a+.55)*p;l+=2*p}
+  if(Math.abs(B.tilt||0)>.12)a=Math.max(a,1.35+.5*Math.sin(t*.5+lato));
+  s.a+=(a-s.a)*Math.min(1,.2*F);s.l+=(l-s.l)*Math.min(1,.2*F);a=s.a;l=s.l;
+  let mx,my;const G0=B.gesto,x0=35+lato*10.5,punto=()=>{mx=x0+lato*Math.sin(a)*l;my=42+Math.cos(a)*l};punto();
+  if(G0&&!B.testo&&!B.att){const d=n-G0.da,w0=Math.max(0,Math.min(1,d/420,(G0.dur-d)/420)),w=w0*w0*(3-2*w0),g=G0.g;let b=null,xy=null,ll=15;
+    if(g==="stira")b=2.62+.1*Math.sin(t*1.5);else if(g==="dondola"){b=.5+lato*Math.sin(d/1000*5.2)*.85;ll=12.5}else if(g==="spalle"){b=1.45;ll=12}else if(g==="ali")b=1.35+.55*Math.sin(d/1000*13);
+    else if(!sx){if(g==="saluta")b=2.35+.38*Math.sin(d/1000*10);else if(g==="guarda")xy=[49,16-h];else if(g==="pancia")xy=[39+Math.sin(d/1000*9)*1.6,49+Math.cos(d/1000*9)*2]}
+    if(b!==null){a+=(b-a)*w;l+=(ll-l)*w;punto()}else if(xy){mx+=(xy[0]-mx)*w;my+=(xy[1]-my)*w}}
+  return[mx,my]}
+/* da coricato: il braccio sotto sta steso a terra, quello sopra si appoggia; se ride batte la pancia */
+function manoATerra(lato,t,T){const ride=B.att&&B.att.tipo==="barzelletta",sotto=T<0?lato<0:lato>0;if(sotto)return[35+lato*11,56.5];
+  if(ride)return lato>0?[41+Math.sin(t*1.1)*1.2,49+Math.sin(t*1.1)*3.2]:[14+Math.sin(t*1.1)*2,40+Math.sin(t*1.1)*5];return[35+lato*15,51+Math.sin(t*.12)*.5]}
 function robot(){
   const e=emo(),t=B.t,dorme=B.umore==="dorme",triste=e==="triste",felice=e==="felice"||e==="festa",pensa=e==="pensa",stanco=P.energia<25&&!dorme;
   const PO=B.pose||(B.pose={lie:0,sm:0,sq:0});
@@ -1432,26 +1462,28 @@ function robot(){
   const brr=(freddo()&&!dorme)?Math.sin(t*4)*.03:0;
   const inc=B.inciampo&&Date.now()-B.inciampo<1100?Math.sin((Date.now()-B.inciampo)/1100*Math.PI*3)*.35*(1-(Date.now()-B.inciampo)/1100):0;const inclina=inc+(1-L)*(1-S)*(B.lean||0)+(1-L)*(brr+((B.vx||0)*.045+(B.acc||0)*1.2)*AN.lean+Math.sin(t*AN.bf)*AN.dondola*vxa+Math.sin(t*.03)*.03+(B.preso?Math.sin(t*.25)*.18:0));
   // quando dorme sdraiato sta tutto dentro lo schermo, sopra la sua balla di fieno (BEDO)
+  const MA=B.mossa&&B.mossa.ang||0,T0=B.tilt||0,TV=Math.abs(T0)>1?Math.sign(T0)*(1+(Math.abs(T0)-1)*.8):T0,cq=Math.max(0,Math.min(1,(Math.abs(T0)-.7)/.5)),CO=cq*cq*(3-2*cq);
   const px0=B.x+L*12*k,pxC=Math.max(66*k,Math.min(W-26*k,px0)),PX=px0+(pxC-px0)*L,BH=14;
   if(L>.02)ballaFieno(PX-17*k,G,74*k,BH*k,Math.min(1,L*1.6));
   // ombra
-  c.save();c.translate(PX,G);c.scale(k,k);const alto=-B.y/k;if(L<.5)ell(0,0,(13+L*14+S*10)*(1-Math.min(.5,alto/60)),2.6,"rgba(8,20,36,.5)");c.restore();
-  c.save();c.translate(PX,G+B.y+gall*k);c.scale(k,k);c.translate(0,-L*(11.5+BH));
+  c.save();c.translate(PX,G);c.scale(k,k);const alto=-B.y/k;if(L<.5)ombraViva(MA||TV+inclina*.5*(1-CO)*(1-U),h,alto,U,S);c.restore();
+  c.save();c.translate(PX,G+B.y+gall*k*(1-CO));c.scale(k,k);c.translate(0,-L*(11.5+BH));
   const st=B.y<0&&!B.preso?Math.min(.1,Math.abs(B.vy)*.015):0;c.scale((1+.16*PO.sq-st*.5)/Math.sqrt(resp),(1-.16*PO.sq+st)*resp);
-  c.scale(1-.16*U,1-.3*U);c.rotate((inclina-L*1.45)*(1-U)+inc*U*.5);c.translate(-35,-62);
+  c.scale(1-.16*U,1-.3*U);c.rotate((inclina*(1-CO)-L*1.45)*(1-U)+inc*U*.5);c.translate(-35,-62);
   const MO=B.mossa;B.schiena=false;const PIR=!!(MO&&(MO.tipo==="piroetta"||MO.tipo==="trottola"||MO.tipo==="voltati"||MO.tipo==="specchio")&&MO.yaw!==undefined),YP=PIR?0:(L>.05||S>.05?0:(B.yp||0)),TRE=PIR||Math.abs(YP)>.01,cyw=PIR?Math.cos(MO.yaw):Math.cos(YP),syw=PIR?Math.sin(MO.yaw):Math.sin(YP);
-  const bracc3D=lato=>{const xs=35+lato*10.5*cyw,xh=35+lato*15.5*cyw;braccino(xs,42,xh,53+Math.sin(t*.4+lato)*1.5,2.6)};
+  const bracc3D=lato=>{const gira=MO.tipo==="piroetta"||MO.tipo==="trottola",xs=35+lato*10.5*cyw,xh=35+lato*(gira?23:16)*cyw;braccino(xs,42,xh,(gira?39:52)+Math.sin(t*.4+lato)*2,2.6)};
   const faccia=(dx,larga)=>{c.save();if(TRE){c.translate(35+dx*syw,0);c.scale(Math.max(.04,Math.abs(cyw))*(larga||1),1);c.translate(-35,0);if(cyw<0){c.beginPath();c.rect(0,0,0,0);c.clip()}}};
-  if(MO){if(MO.ang){c.translate(0,MO.tipo==="rotola"?-5:-8);c.translate(35,45);c.rotate(MO.ang);c.translate(-35,-45)}
+  if(MO){if(MO.ang){c.translate(0,appoggio(MO.ang,h).giu);c.translate(35,45);c.rotate(MO.ang);c.translate(-35,-45)}
     if(MO.sx!==undefined){c.translate(35,0);c.scale(Math.abs(MO.sx)<.08?.08*Math.sign(MO.sx||1):MO.sx,1);c.translate(-35,0);B.schiena=MO.sx<0}}
-  if(B.tilt){c.translate(35,45);c.rotate(B.tilt);c.translate(-35,-45)}
+  if(B.tilt){c.translate(0,appoggio(TV,h).giu*(1-U)*(1-S));c.translate(35,45);c.rotate(TV);c.translate(-35,-45)}
   // cuscino (dorme sdraiato)
   if(L>.2){c.globalAlpha=Math.min(1,(L-.2)*1.6);c.save();c.translate(15,23.6-h);rr(-5,-14,10,28,4);c.fillStyle=lg(-5,0,5,0,[[0,"#C5CAE9"],[1,"#FFFFFF"]]);c.fill();c.strokeStyle="#9FA8DA";c.lineWidth=.4;c.stroke();c.restore();c.globalAlpha=1}
   // braccia: posizioni
-  let mano=[18+Math.sin(t*.1),52],sp1=[24.5,42];
-  if(B.preso)mano=[20,57+Math.sin(t*.35)*2];else if(B.gratta&&Date.now()<B.gratta)mano=[21+Math.sin(t*1.7)*2.6,9+Math.cos(t*1.7)*1.2];else if(B.oggetto==="orologio")mano=[13,31];else if(B.saluta>0)mano=[16,30+Math.sin(t*.6)*5];else if(e==="festa")mano=[15,28+Math.sin(t*.5)*6];else if(triste||stanco)mano=[25,56];else if(B.oggetto)mano=[16,38];
+  let mano=manoLibera(-1,t,h,vxa,AN.bf,e),sp1=[24.5,42];
+  if(B.preso)mano=[20,57+Math.sin(t*.35)*2];else if(B.gratta&&Date.now()<B.gratta)mano=[21+Math.sin(t*1.7)*2.6,9+Math.cos(t*1.7)*1.2];else if(B.oggetto==="orologio")mano=[13,31];else if(B.saluta>0)mano=[12.5+Math.sin(t*.75)*4.5,28-Math.cos(t*.75)*1.5];else if(e==="festa")mano=[14+Math.cos(t*.5)*3,28+Math.sin(t*.5)*7];else if(triste||stanco)mano=[24.5+Math.sin(t*.14)*1.3,56];else if(B.oggetto)mano=[16,38];
   const AM=B.att&&ATT[B.att.tipo].mani?ATT[B.att.tipo].mani(B.att,qAtt(),t,h):null;if(AM&&AM[0]&&!dorme&&!B.preso)mano=AM[0];
   if(MO&&(MO.tipo==="rotola"||MO.tipo==="capriola"))mano=[26,40];else if(MO&&MO.tipo==="vola")mano=[14,46+Math.sin(t*.5)*3];
+  if(CO>0&&!B.preso){const m=manoATerra(-1,t,TV);mano=[mano[0]+(m[0]-mano[0])*CO,mano[1]+(m[1]-mano[1])*CO]}mano=manoMorbida("s",mano[0],mano[1]);
   if(L>0){mano=[mano[0]+(30-mano[0])*L,mano[1]+(58-mano[1])*L]}
   if(S>0){sp1=[sp1[0]+(3-sp1[0])*S,sp1[1]+(60.5-sp1[1])*S];mano=[mano[0]+(13-mano[0])*S,mano[1]+(61-mano[1])*S]}
   if(U>0)mano=[mano[0]+(27-mano[0])*U,mano[1]+(50-mano[1])*U];
@@ -1553,11 +1585,12 @@ function robot(){
   c.restore();
   if(MO&&MO.tipo==="vola"){for(const fx of[30,40]){const fl=3+Math.random()*2.5;ell(fx,63+fl*.5,1.6,fl,"#FF9800");ell(fx,62.5+fl*.3,.8,fl*.55,"#FFEB3B")}}
   // braccio destro davanti
-  let mano2=[52-Math.sin(t*.1),52],sp2=[45.5,42];
+  let mano2=manoLibera(1,t,h,vxa,AN.bf,e),sp2=[45.5,42];
   if(B.preso)mano2=[50,57-Math.sin(t*.35)*2];
-  else if(B.annaffia&&B.annaffia.fase==="versa")mano2=[53,40];else if(B.ombrello&&!dorme)mano2=[50,15-h];else if(B.cibo&&Date.now()<B.cibo.fine)mano2=[43,35-h+Math.abs(Math.sin(t*.7))*1.5];else if(pensa)mano2=[55+Math.sin(t*.8)*1.2,17-h];else if(e==="festa")mano2=[55,28-Math.sin(t*.5)*6];else if(triste||stanco)mano2=[45,56];
+  else if(B.annaffia&&B.annaffia.fase==="versa")mano2=[53,40];else if(B.ombrello&&!dorme)mano2=[50,15-h];else if(B.cibo&&Date.now()<B.cibo.fine)mano2=[43,35-h+Math.abs(Math.sin(t*.7))*1.5];else if(pensa)mano2=[55+Math.sin(t*.8)*1.2,17-h];else if(e==="festa")mano2=[56-Math.cos(t*.5)*3,28-Math.sin(t*.5)*7];else if(triste||stanco)mano2=[45.5+Math.sin(t*.14)*1.3,56];
   if(AM&&AM[1]&&!dorme&&!B.preso)mano2=AM[1];
   if(MO&&(MO.tipo==="rotola"||MO.tipo==="capriola"))mano2=[44,40];else if(MO&&MO.tipo==="vola")mano2=[56,46-Math.sin(t*.5)*3];
+  if(CO>0&&!B.preso){const m=manoATerra(1,t,TV);mano2=[mano2[0]+(m[0]-mano2[0])*CO,mano2[1]+(m[1]-mano2[1])*CO]}mano2=manoMorbida("d",mano2[0],mano2[1]);
   if(L>0){mano2=[mano2[0]+(44-mano2[0])*L,mano2[1]+(50-mano2[1])*L]}
   if(S>0){sp2=[sp2[0]+(9-sp2[0])*S,sp2[1]+(57.5-sp2[1])*S];mano2=[mano2[0]+(19-mano2[0])*S,mano2[1]+(58-mano2[1])*S]}
   if(U>0)mano2=[mano2[0]+(43-mano2[0])*U,mano2[1]+(50-mano2[1])*U];
