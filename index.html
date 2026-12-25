@@ -460,7 +460,7 @@ function codaFum(cx){const w=fum.offsetWidth,h=fum.offsetHeight;let dy=0;if(!fum
 /* BEDO 25/12/2026: i bottoni valgono solo per la domanda scritta nel fumetto. Se il bambino ha appena toccato, la frase nuova
    chiude la domanda; se invece BeBotl parla da solo, aspetta la risposta. B.mano = ultimo tocco vero sullo schermo */
 for(const ev of["pointerdown","click","keydown"])document.addEventListener(ev,()=>{B.mano=Date.now()},{capture:true,passive:true});
-function domandaAperta(txt){if(!PROP||PROP.tb===undefined||PROP.tb===txt)return false;if(Date.now()-(B.mano||0)>1200)return true;lasciaDomanda();return false}
+function domandaAperta(txt){if(!PROP||PROP.tb===undefined||PROP.tb===txt)return false;if(Date.now()-(B.mano||0)>400)return true;lasciaDomanda();return false}
 function fumetto(txt,secondi){if(B.fermo&&Date.now()<B.fermo)return false;txt=adatta(txt);if(domandaAperta(txt))return false;B.testo=txt;B.testoFine=Date.now()+tempoLettura(txt,secondi)*1000;scriviFum(colNome(italiano(txt)));fum.classList.add("su");setTimeout(()=>{if(B.testo!==txt)return;rispostaDomanda(txt);if(PROP&&PROP.tb===undefined)PROP.tb=txt},0);return true}
 function frase(txt,forza){txt=adatta(txt);if(!fumetto(txt))return;B.parla=Math.max(B.parla,14);dici(parole(txt),forza)}
 function umore(u,sec){B.umore=u;B.fine=sec?Date.now()+sec*1000:0;statoEl.textContent=NOMI[u]||u}
