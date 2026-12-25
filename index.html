@@ -1426,24 +1426,17 @@ function ombraViva(T,h,alto,U,S){const A=appoggio(T,h),forme=[[A.bx*(1-U),13/12*
 /* quando la mano cambia posa non scatta: ci arriva con una piccola molla */
 function manoMorbida(id,x,y){const s=(B.br||(B.br={}))[id]||(B.br[id]={x,y,ox:0,oy:0,vx:0,vy:0});if(Math.hypot(x-s.x,y-s.y)>4){s.ox+=s.x-x;s.oy+=s.y-y}s.x=x;s.y=y;
   s.vx+=(-s.ox*.075-s.vx*.36)*F;s.vy+=(-s.oy*.075-s.vy*.36)*F;s.ox+=s.vx*F;s.oy+=s.vy*F;return[x+s.ox,y+s.oy]}
-const GESTI={stira:2600,dondola:3000,spalle:1300,saluta:2200,guarda:2600,pancia:2000,ali:1900};
-/* mano libera: respira, oscilla col passo, segue i salti, gesticola quando parla e ogni tanto fa un gesto */
-function manoLibera(lato,t,h,vxa,bf,e){const n=Date.now(),s=(B.lib||(B.lib={}))[lato]||(B.lib[lato]={a:.58,l:12}),sx=lato<0;
-  const calmo=vxa<.15&&B.y===0&&!B.att&&!B.mossa&&!B.testo&&(e==="normale"||e==="felice"||e==="caldo");
-  if(!B.gesto||n>B.gesto.da+B.gesto.dur){if(!B.gestoPross||B.gesto){B.gestoPross=n+2500+Math.random()*3500;B.gesto=null}if(calmo&&n>B.gestoPross){const L=Object.keys(GESTI).filter(x=>x!==B.gestoUlt),g=pick(L);B.gestoUlt=g;B.gesto={g,da:n,dur:GESTI[g]}}}
-  let a=.55+.07*Math.sin(t*.12)+.12*Math.sin(t*.17+(sx?0:1.3)),l=12;
-  if(e==="felice")a+=.3+.22*Math.sin(t*.45+(sx?0:.6));else if(e==="freddo")a=.3+Math.sin(t*4)*.05;
+/* mano libera: BEDO 25/12/2026: si muove solo quando BeBotl fa o dice qualcosa (passo, salti, parole, scene); se non fa niente resta quasi ferma */
+function manoLibera(lato,t,h,vxa,bf,e){const s=(B.lib||(B.lib={}))[lato]||(B.lib[lato]={a:.58,l:12}),sx=lato<0;
+  const fa=!!(B.att||B.mossa||B.gioco||B.testo);
+  let a=.57+.025*Math.sin(t*.12)+(fa?.1*Math.sin(t*.17+(sx?0:1.3)):0),l=12;
+  if(e==="felice"&&fa)a+=.3+.22*Math.sin(t*.45+(sx?0:.6));else if(e==="freddo")a=.3+Math.sin(t*4)*.05;
   a+=lato*Math.sin(t*bf)*.62*vxa+.1*vxa;
   if(B.y<0&&!B.volo)a+=Math.max(-.35,Math.min(1.5,(B.vy||0)*.3));
-  const q=t*.2,p=B.testo&&e!=="freddo"?Math.pow(Math.max(0,Math.sin(q)*lato),.6):0;if(p){a+=(1.45+.24*Math.sin(t*.8+lato)-a+.55)*p;l+=2*p}
+  const q=t*.2,p=B.testo&&e!=="freddo"?Math.pow(Math.max(0,Math.sin(q)*lato),.6):0;if(p){a+=(1.3+.18*Math.sin(t*.7+lato)-a+.45)*p;l+=2*p}
   if(Math.abs(B.tilt||0)>.12)a=Math.max(a,1.35+.5*Math.sin(t*.5+lato));
   s.a+=(a-s.a)*Math.min(1,.2*F);s.l+=(l-s.l)*Math.min(1,.2*F);a=s.a;l=s.l;
-  let mx,my;const G0=B.gesto,x0=35+lato*10.5,punto=()=>{mx=x0+lato*Math.sin(a)*l;my=42+Math.cos(a)*l};punto();
-  if(G0&&!B.testo&&!B.att){const d=n-G0.da,w0=Math.max(0,Math.min(1,d/420,(G0.dur-d)/420)),w=w0*w0*(3-2*w0),g=G0.g;let b=null,xy=null,ll=15;
-    if(g==="stira")b=2.62+.1*Math.sin(t*1.5);else if(g==="dondola"){b=.5+lato*Math.sin(d/1000*5.2)*.85;ll=12.5}else if(g==="spalle"){b=1.45;ll=12}else if(g==="ali")b=1.35+.55*Math.sin(d/1000*13);
-    else if(!sx){if(g==="saluta")b=2.35+.38*Math.sin(d/1000*10);else if(g==="guarda")xy=[49,16-h];else if(g==="pancia")xy=[39+Math.sin(d/1000*9)*1.6,49+Math.cos(d/1000*9)*2]}
-    if(b!==null){a+=(b-a)*w;l+=(ll-l)*w;punto()}else if(xy){mx+=(xy[0]-mx)*w;my+=(xy[1]-my)*w}}
-  return[mx,my]}
+  return[35+lato*10.5+lato*Math.sin(a)*l,42+Math.cos(a)*l]}
 /* da coricato: il braccio sotto sta steso a terra, quello sopra si appoggia; se ride batte la pancia */
 function manoATerra(lato,t,T){const ride=B.att&&B.att.tipo==="barzelletta",sotto=T<0?lato<0:lato>0;if(sotto)return[35+lato*11,56.5];
   if(ride)return lato>0?[41+Math.sin(t*1.1)*1.2,49+Math.sin(t*1.1)*3.2]:[14+Math.sin(t*1.1)*2,40+Math.sin(t*1.1)*5];return[35+lato*15,51+Math.sin(t*.12)*.5]}
