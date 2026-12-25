@@ -1418,10 +1418,13 @@ function ombraViva(T,h,alto,U,S){const A=appoggio(T,h),forme=[[A.bx*(1-U),13/12*
 /* quando la mano cambia posa non scatta: ci arriva con una piccola molla */
 function manoMorbida(id,x,y){const s=(B.br||(B.br={}))[id]||(B.br[id]={x,y,ox:0,oy:0,vx:0,vy:0});if(Math.hypot(x-s.x,y-s.y)>4){s.ox+=s.x-x;s.oy+=s.y-y}s.x=x;s.y=y;
   s.vx+=(-s.ox*.075-s.vx*.36)*F;s.vy+=(-s.oy*.075-s.vy*.36)*F;s.ox+=s.vx*F;s.oy+=s.vy*F;return[x+s.ox,y+s.oy]}
-/* mano libera: BEDO 25/12/2026: si muove solo quando BeBotl fa o dice qualcosa (passo, salti, parole, scene); se non fa niente resta quasi ferma */
+/* mano libera: BEDO 25/12/2026: si muove solo quando BeBotl fa o dice qualcosa (passo, salti, parole, scene); se non fa niente resta quasi ferma, e ogni 8-14 secondi si muove piano per 3-4 secondi */
 function manoLibera(lato,t,h,vxa,bf,e){const s=(B.lib||(B.lib={}))[lato]||(B.lib[lato]={a:.58,l:12}),sx=lato<0;
-  const fa=!!(B.att||B.mossa||B.gioco||B.testo);
-  let a=.57+.025*Math.sin(t*.12)+(fa?.1*Math.sin(t*.17+(sx?0:1.3)):0),l=12;
+  const fa=!!(B.att||B.mossa||B.gioco||B.testo),n=Date.now();let lieve=0;
+  if(fa||vxa>.1||B.y<0||!B.lieve)B.lieve={da:n+4000+Math.random()*4000,dur:3000+Math.random()*1200,apre:Math.random()<.5};
+  else if(n>B.lieve.da+B.lieve.dur)B.lieve={da:n+8000+Math.random()*6000,dur:3000+Math.random()*1200,apre:!B.lieve.apre};
+  else if(n>B.lieve.da){const d=n-B.lieve.da,w=Math.max(0,Math.min(1,d/700,(B.lieve.dur-d)/700)),o=Math.sin(d/1000*3.6);lieve=w*w*(3-2*w)*(B.lieve.apre?.16+.16*o:lato*.3*o)}
+  let a=.57+.025*Math.sin(t*.12)+(fa?.1*Math.sin(t*.17+(sx?0:1.3)):0)+lieve,l=12;
   if(e==="felice"&&fa)a+=.3+.22*Math.sin(t*.45+(sx?0:.6));else if(e==="freddo")a=.3+Math.sin(t*4)*.05;
   a+=lato*Math.sin(t*bf)*.62*vxa+.1*vxa;
   if(B.y<0&&!B.volo)a+=Math.max(-.35,Math.min(1.5,(B.vy||0)*.3));
