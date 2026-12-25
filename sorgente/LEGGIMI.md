@@ -1,4 +1,4 @@
-# BeBotl – sorgente (25/12/2026, versione 102)
+# BeBotl – sorgente (25/12/2026, versione 103)
 
 - `sorgente-index.html` = file principale (master). Le voci stanno nella cartella `voce/NOME.mp3` (nel sito sono i file `voce-NOME.mp3`).
 - `build_pwa.py bebo-NN` crea il sito (index.html + sw.js): legge `/home/claude/web/index.html`, scrive in `/home/claude/pwa/`.
@@ -8,3 +8,5 @@
 Per ripartire in una sessione nuova: `web/index.html` = questo sorgente, `web/voce/` = le voce-*.mp3 rinominate, `pwa/` = i file del sito.
 
 - **Prima di pubblicare** controllare su GitHub se un'altra chat ha pubblicato nel frattempo (`git fetch; git log origin/main`): se la versione online non e' quella da cui sei partito, unire i lavori (`git merge-file`) e usare il numero successivo. Il 21/12/2026 due chat avevano fatto due "versione 50" diverse: unite nella 51.
+
+- **Voce A (25/12/2026)**: voce sintetica scelta da BEDO, col timbro delle sue registrazioni. Con questa voce sono fatti `voce-yolic.mp3`, `voce-ehecatl.mp3`, `voce-xocotl.mp3` e il file `parole-a.bin` (parole che il bambino insegna a BeBotl; elenco `PAROLE_A` nel sorgente). Le parole fuori elenco le dice la voce del telefono. Se si rifa' `parole-a.bin`, cambiare anche il nome della memoria `parole-a1` in `sw.js`, altrimenti i telefoni tengono quello vecchio.
