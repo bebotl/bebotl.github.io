@@ -76,7 +76,10 @@ function copertina(){aperto=false;libro.style.background="";if(pf){try{pf.destro
 function apri(da){aperto=true;libro.style.background="";if(pf){try{pf.destroy()}catch(e){}pf=null}const due=doppio();doppioOra=due;const H=Math.max(200,scena.clientHeight-16),Wd=Math.max(150,scena.clientWidth-24);let w=Math.min(due?Wd/2:Wd,H*740/1242);w=Math.floor(w);const h=Math.floor(w*1242/740);
   libro.innerHTML="";libro.style.height=h+"px";libro.style.width=(due?2*w:w)+"px";const el=document.createElement("div");libro.appendChild(el);
   pf=new St.PageFlip(el,{width:w,height:h,size:"fixed",flippingTime:1500,usePortrait:!due,showCover:false,maxShadowOpacity:.65,drawShadow:true,mobileScrollSupport:true,swipeDistance:25,startPage:da||0,autoSize:true,showPageCorners:true});
-  pf.on("flip",()=>etichetta());pf.on("changeState",e=>{if(e.data==="flipping")fruscio()});pf.loadFromImages(IMGS);setTimeout(etichetta,50)}
+  pf.on("flip",()=>{etichetta();piano()});pf.on("changeState",e=>{if(e.data==="flipping")fruscio()});pf.loadFromImages(IMGS);setTimeout(etichetta,50)}
+/* BEDO 25/12/2026: chi sfoglia di corsa viene invitato a fermarsi e guardare */
+let giri=[],pianoT=0;const sott=document.querySelector("header p"),sott0=sott.textContent;
+function piano(){const t=Date.now();if(giri.length&&t-giri[giri.length-1]<600)return;giri=giri.filter(x=>t-x<9000);giri.push(t);if(giri.length<4||t-pianoT<40000)return;pianoT=t;giri=[];sott.textContent="Piano, piano… fermati su una pagina e guarda bene le figure.";sott.style.color="var(--oro)";setTimeout(()=>{sott.textContent=sott0;sott.style.color=""},6000)}
 prima.onclick=()=>{if(!aperto)return;if(pf.getCurrentPageIndex()<=0){copertina();return}pf.flipPrev("top")};
 dopo.onclick=()=>{if(!aperto){apri(0);return}pf.flipNext("top")};
 addEventListener("keydown",e=>{if(e.key==="ArrowRight")dopo.click();else if(e.key==="ArrowLeft")prima.click()});
