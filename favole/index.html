@@ -178,7 +178,7 @@ const muovi=e=>{e.stopPropagation();e.preventDefault();if(!giu||e.touches.length
 const su=e=>{e.stopPropagation();if(!giu||e.touches.length)return;const x=e.changedTouches[0],r=libro.getBoundingClientRect(),d=giu[3];
 if(e.type=='touchcancel')giu[3]=0;if(piega)F.stopMove();else if(e.type=='touchend'&&Math.hypot(x.clientX-giu[0],x.clientY-giu[1])<12)x.clientX>r.left+r.width/2?pf.flipNext('bottom'):indietro();giu=null;piega=false};
 scena.addEventListener('touchstart',giuDito,{capture:true,passive:false});scena.addEventListener('touchmove',muovi,{capture:true,passive:false});scena.addEventListener('touchend',su,{capture:true});scena.addEventListener('touchcancel',su,{capture:true});
-// lo scaffale: ogni favola ha il suo indirizzo, #favola-1 ... #favola-37.
+// lo scaffale: ogni favola ha il suo indirizzo, #favola-1 ... #favola-41.
 // I libri tolti (via) restano in TESTI, perche' i numeri sono salvati sui telefoni, ma non si vedono e non si aprono.
 // I libri si aprono giocando (BEDO 26/12/2026): quali sono aperti e quanti se ne possono scegliere lo dice l'app (statoFavole, apriLibroVinto in ../index.html).
 // Se la pagina e' aperta da sola, fuori dall'app, sono tutti aperti.

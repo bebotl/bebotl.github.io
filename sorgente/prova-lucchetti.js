@@ -6,7 +6,7 @@ const conta=f=>f.evaluate(()=>[document.querySelectorAll('#libri a').length,docu
 const quieto='fermaScena();B.testo=null;fum.classList.remove("su");umore("normale");B.ultimoTocco=Date.now();favDaDireDopo=0;0';
 // 1. bimbo nuovo
 let A=await nuova(),{p,c,ev,w}=A;let f=await vai(A);
-ok('bimbo nuovo: 3 aperti e gli altri chiusi',(await conta(f)).join()=='3,4,true');ok('FAV_TOT come testi.js',await f.evaluate(()=>TESTI.length)==await ev('FAV_TOT'));await p.screenshot({path:F+'/lucc-1.png'});
+ok('bimbo nuovo: 3 aperti e gli altri chiusi',(await conta(f)).join()=='3,8,true');ok('FAV_TOT come testi.js',await f.evaluate(()=>TESTI.length)==await ev('FAV_TOT'));await p.screenshot({path:F+'/lucc-1.png'});
 await f.evaluate(()=>{location.hash='favola-35'});await w(300);ok('un libro chiuso non si apre dall\'indirizzo',await f.evaluate(()=>document.querySelector('main').hidden));await f.evaluate(()=>{location.hash=''});await w(200);
 await f.click('#chiusi a:nth-child(1)');await w(300);await p.screenshot({path:F+'/lucc-2.png'});ok('senza premio propone di giocare: '+await f.textContent('#c-tasti'),(await f.$$('#c-tasti button')).length==3);
 await f.click('#c-tasti button:nth-child(3)');ok('Dopo chiude il cartello',await f.evaluate(()=>document.querySelector('#cartello').hidden));
@@ -18,10 +18,10 @@ await ev('quizEl.hidden=calcEl.hidden=formeEl.hidden=riciEl.hidden=true;0');
 await ev('apriCalcoli();0');await p.click('#calc button[data-l="0"]');for(let i=0;i<5;i++){await w(150);await p.click(`#calc button[data-r="${await ev('KC.q.r')}"]`);await w(2300)}
 ok('esame superato: un libro vinto',await ev('P.favPremi')==1);ok('il bottone lo dice',/hai vinto/.test(await p.textContent('#t-favola')));
 await ev(quieto);await w(900);ok('lo propone: '+await ev('PROP&&PROP[0]'),/Scegliamo il libro/.test(await ev('PROP?PROP[0]:""')));await p.screenshot({path:F+'/lucc-3.png'});
-await p.click('#p-si');await p.waitForSelector('#favole iframe');f=await(await p.$('#favole iframe')).contentFrame();await f.waitForSelector('#libri a');await w(900);ok('scaffale con avviso',(await conta(f)).join()=='3,4,false');await p.screenshot({path:F+'/lucc-4.png'});
+await p.click('#p-si');await p.waitForSelector('#favole iframe');f=await(await p.$('#favole iframe')).contentFrame();await f.waitForSelector('#libri a');await w(900);ok('scaffale con avviso',(await conta(f)).join()=='3,8,false');await p.screenshot({path:F+'/lucc-4.png'});
 await f.click('#chiusi a[data-n="33"]');await w(200);await p.screenshot({path:F+'/lucc-5.png'});await f.click('#c-tasti button:nth-child(2)');ok('puo\' cambiare idea',await ev('P.favPremi')==1);
 await f.click('#chiusi a[data-n="33"]');await f.click('#c-tasti button:nth-child(1)');await w(450);await p.screenshot({path:F+'/lucc-6.png'});await w(1900);
-ok('il libro scelto si apre',f.url().endsWith('#favola-34')&&await f.isVisible('#leggitu'));await p.screenshot({path:F+'/lucc-7.png'});await f.click('#torna');await w(200);ok('4 aperti, premio speso',(await conta(f)).join()=='4,3,true'&&await ev('P.favPremi')==0);await f.click('#esci');await w(300);
+ok('il libro scelto si apre',f.url().endsWith('#favola-34')&&await f.isVisible('#leggitu'));await p.screenshot({path:F+'/lucc-7.png'});await f.click('#torna');await w(200);ok('4 aperti, premio speso',(await conta(f)).join()=='4,7,true'&&await ev('P.favPremi')==0);await f.click('#esci');await w(300);
 await p.reload();await w(2500);ok('dopo aver chiuso l\'app resta aperto',(await ev('P.favLibri')).includes(34));
 // 3. gli altri giochi e le soglie
 const vince=async(n,x,si)=>{await ev('P.favPremi=0;0');await ev(x+';0');ok(n,(await ev('P.favPremi||0'))==(si?1:0))};
@@ -31,7 +31,7 @@ await vince('forme 3 su 5','FO={l:0,ok:3};fineForme()',1);await vince('forme 2 s
 ok('pesca solo tra gli aperti',await ev('Array.from({length:200},prossimaFavola).every(n=>P.favLibri.includes(n)&&!FAV_VIA.includes(n))'));
 ok('non comincia da un capitolo avanzato',await ev('{const v=P.favLibri;P.favLibri=[1,2,3,31,32,33,34];const l=localStorage.getItem("bebo-favole");localStorage.setItem("bebo-favole","[31,32]");const a=Array.from({length:50},prossimaFavola).every(n=>n==33);localStorage.setItem("bebo-favole","[31,32,33]");const b=Array.from({length:50},prossimaFavola).every(n=>n==34);localStorage.setItem("bebo-favole",l||"[]");P.favLibri=v;a&&b}'));
 ok('le favole tolte non si vincono',await ev('{P.favPremi=1;P.favLibri=[31,32,33];const x=apriLibroVinto(2);P.favPremi=0;!x}'));
-await ev('P.favPremi=0;P.favLibri=Array.from({length:FAV_TOT},(_,i)=>i+1);vinciFavola();0');ok('tutti aperti: niente da vincere',await ev('P.favPremi')==0);f=await vai(A);ok('tutti aperti: scaffale semplice',(await conta(f)).join()=='7,0,true');await p.screenshot({path:F+'/lucc-8.png'});
+await ev('P.favPremi=0;P.favLibri=Array.from({length:FAV_TOT},(_,i)=>i+1);vinciFavola();0');ok('tutti aperti: niente da vincere',await ev('P.favPremi')==0);f=await vai(A);ok('tutti aperti: scaffale semplice',(await conta(f)).join()=='11,0,true');await p.screenshot({path:F+'/lucc-8.png'});
 await ev('P.favPremi=3;scriviFavBottone();favDaDire=true;0');await f.click('#esci');await w(300);await ev(quieto);await w(900);ok('premi avanzati e niente da aprire: non lo propone',!await ev('PROP&&/Scegliamo/.test(PROP[0])')&&!/hai vinto/.test(await p.textContent('#t-favola')));await ev('if(PROP)chiudiProposta(0);0');
 // 5. capitoli in ordine
 await ev('P.favLibri=[31,32,33];P.favPremi=2;0');f=await vai(A);await f.evaluate(()=>{location.hash='favola-31'});await w(300);await f.click('#torna');await w(300);
