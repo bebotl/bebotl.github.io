@@ -250,3 +250,122 @@ scena('notte',{luna:[300,90,40]},()=>m(200,1.5,B({o:'ride',a2:[52,-90]}))+m(60,1
 scena('casanotte',{stanza:1},()=>m(310,1,F.finestra(130,170,stelle(6)+luna(26,-120,18),'#1d2a72'),{y:230})+m(150,1.75,B({o:'dorme',a1:[-16,-58]}))),
 scena('casanotte',{stanza:1},()=>m(310,1,F.finestra(130,170,stelle(6)+luna(26,-120,18),'#1d2a72'),{y:220})+`<rect x="30" y="286" width="340" height="66" rx="16" fill="${K}"/><rect x="22" y="210" width="16" height="142" rx="8" fill="${K}"/>`+e(110,276,66,24,'#fff6e2')+g('translate(196 268) rotate(-84) scale(1.2)',B({o:'dorme'}))+p('M170 230Q260 204 366 250V330H170z',A)+[[210,256],[262,246],[310,264],[236,298],[290,304],[342,300]].map(([x,y])=>`<path transform="translate(${x} ${y})" fill="${L}" d="M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2z"/>`).join('')+m(130,1.2,F.zz('#fff'),{y:200}))],
 ()=>C(B({o:'dorme'}),217,412,1.05)+C(F.zz(O),262,310,1));
+// La principessina sul pisello
+const RE=(o={})=>F.reale({h:112,barba:1,mantello:1,...o}), REGINA=(o={})=>F.reale({...nonna,h:112,...o}), PRINCIPE=(o={})=>F.reale({mantello:1,h:112,...o}), PRINCIPESSA=(o={})=>F.reale({gonna:1,trecce:1,h:104,...o});
+V(()=>C(F.lettone([10,8],{w:128,sponda:60}),217,412,1)+C(g('scale(.8)',F.sdraiata()),221,281,1),[
+scena('giorno',{sole:[330,70,34],nuvole:[[40,70,.8],[210,50,.6]],fiori:[[24,44],[380,52]],dietro:()=>m(70,.62,F.castello(),{y:262})+m(330,.78,F.castello(),{y:300})},()=>m(190,1.55,PRINCIPE({a1:[-26,-40],a2:[36,-88],o:'ride'}),{a:'corre'})),
+scena('tramonto',{sole:[90,210,56],stelle:1,dietro:()=>m(306,1.15,F.castello(),{y:345})},()=>m(130,1.6,PRINCIPE({o:'dorme',a2:[14,-44]}),{r:5})),
+scena('pioggia',{nuvole:[[20,80,1.3],[150,60,1.5],[270,84,1.3]],cn:'#2f4560'},()=>m(210,1.55,F.castello())+m(80,1.15,F.lampo(),{y:84})+m(330,1.3,F.lampo(),{y:80})+m(200,1,F.gocce(34,400),{y:120})+m(200,1,F.gocce(34,400),{y:240})),
+scena('pioggia',{nuvole:[[10,70,1.2]],cn:'#2f4560'},()=>`<rect x="216" y="0" width="184" height="352" fill="${K}"/><path d="M252 352V176Q312 96 372 176V352z" fill="#ffd98a"/>`+m(318,1.4,g('scale(-1 1)',RE({a2:[34,-58]})))+m(262,1,F.lanterna(),{y:300})+m(112,1.55,PRINCIPESSA({a1:[-24,-50],a2:[26,-60]}),{r:-3})+[[70,200],[154,214],[62,262],[166,270],[84,318],[146,322]].map(([x,y])=>m(x,.34,F.goccia(),{y})).join('')+e(112,356,70,7,'#8fdcf0',.8)+m(108,1,F.gocce(22,216),{y:80})+m(108,1,F.gocce(22,216),{y:210})),
+scena('casanotte',{stanza:1},()=>m(330,.8,F.finestra(110,150,F.gocce(12,110)+g('translate(0 -80)',F.gocce(12,110)),'#1d2a72'),{y:190})+m(270,1.12,F.lettone([0,0],{pisello:0}))+m(262,1.7,F.pisello(9),{y:319})+m(96,1.6,REGINA({a2:[52,-52]}))+e(262,303,40,40,'#e4f7c8',.16)),
+scena('casanotte',{stanza:1},()=>m(210,1,F.lettone([20,20],{w:210}))+m(352,1.12,F.scala(228))+m(66,1.25,REGINA({a1:[-20,-62],a2:[22,-92],o:'ride'}))),
+scena('casa',{stanza:1},()=>m(330,.8,F.finestra(110,150,e(0,-70,28,28,'#fff1bd'),'#8fd0e0'),{y:200})+m(214,1.55,PRINCIPESSA({a1:[-24,-70],a2:[24,-70],grida:1}))+m(78,1.35,RE({a2:[22,-52]}))+m(338,-1.3,REGINA({a2:[24,-64]}))),
+scena('casa',{stanza:1},()=>m(290,1,F.pensiero(m(0,.32,F.lettone([20,20]),{y:29})),{y:92})+m(204,1.55,PRINCIPESSA({o:'ride',a1:[-18,-46],a2:[18,-46]}))+m(80,1.4,REGINA({a1:[-14,-60],a2:[30,-94],o:'ride'}))+m(332,-1.4,PRINCIPE({a2:[26,-70],o:'ride'}))),
+scena('rosa',{sole:[200,170,74],fiori:[[24,50],[60,38],[344,40],[380,52]],dietro:()=>m(200,1.15,F.castello(),{y:318})},()=>m(146,1.6,PRINCIPE({o:'ride',a2:[32,-56]}))+m(254,-1.6,PRINCIPESSA({o:'ride',a2:[32,-58]}))+m(200,1.5,F.cuore(),{y:126,a:'dond'})+m(140,.8,F.cuore(),{y:84})+m(262,.8,F.cuore(),{y:78})),
+scena('casa',{stanza:1},()=>[34,128,272,366].map(x=>m(x,1.1,F.colonna(),{y:348})).join('')+e(200,190,96,96,'#fff1cf',.28)+m(200,1.35,F.teca())+m(76,1.25,P({...bimba,a2:[28,-74],o:'ride'}))+m(330,-1.25,P({...nonno,h:104,a2:[26,-56]})))],
+()=>C(F.teca(),217,418,1.05));
+// I vestiti nuovi dell'imperatore (pagine col testo lungo: del disegno si vede da y=121 in giu')
+{const IM=(o)=>F.imperatore(o),LUI=F.magro,LUI2=F.basso,TELE=(...a)=>F.telaio(...a),sala=(t,fn)=>scena(t,{stanza:1},fn);
+const strada=(x=0)=>'<g opacity=".42">'+m(30+x,1,F.casa(76,150),{y:350})+m(118+x,1,F.casa(66,118),{y:350})+m(300-x,1,F.casa(70,124),{y:350})+m(378-x,1,F.casa(76,156),{y:350})+'</g>';
+const corte=(xs,o={})=>xs.map((x,i)=>m(x,(i%2?-1:1)*1.05,F.cortigiano(i,{o:i%3?0:'ride',...o}))).join('');
+V(()=>C(IM({nudo:1,o:'ride',a2:[46,-92]}),217,412,1.2),[
+sala('casa',()=>[40,92,144].map((x,i)=>s(`M${x} 176l-14 12M${x} 176l14 12`,4)+p(`M${x-24} 192L${x} 180L${x+24} 192L${x+14} 208V280H${x-14}V208z`,[A,'#e2574c','#fff1cf'][i])).join('')+s('M14 172H170',6)+m(330,1,F.specchio(),{y:350})+m(232,1.5,IM({a2:[42,-84],o:'ride'}))),
+scena('giorno',{sole:[210,170,30],colli:0,dietro:()=>m(210,.95,F.castello(),{y:330})+strada()},()=>m(166,1.1,LUI({a2:[30,-88],o:'ride'}))+m(236,1.1,LUI2({a1:[-24,-60],a2:[30,-70],o:'ride'}))+m(278,.8,F.gomitolo())),
+sala('casa',()=>m(110,1.5,IM({a2:[56,-60],o:'ride'}))+m(204,1,F.sacco())+m(276,-1.25,LUI({a2:[40,-52],o:'ride'}))+m(344,-1.25,LUI2({a2:[34,-50],o:'ride'}))),
+sala('casanotte',()=>m(112,1.05,TELE())+m(290,-1.05,TELE())+m(200,1.15,LUI({a1:[-34,-74],a2:[30,-84],o:'ride'}))+m(362,-1.05,LUI2({a2:[30,-60],o:'ride'}))+m(30,.9,F.sacco())+m(246,.7,F.gomitolo())+m(270,.7,F.gomitolo('#ffd166'))),
+sala('casa',()=>m(300,.95,F.pensiero(m(0,.46,TELE(),{y:30})),{y:176})+m(190,1.5,IM({a2:[18,-88],a1:[-44,-40]}))+m(60,1.15,F.ministro({a2:[22,-50]}))),
+sala('casa',()=>m(262,1.2,TELE())+m(110,1.45,F.ministro({a1:[-30,-80],a2:[32,-82],grida:1}))+m(360,-1.15,LUI({a2:[34,-80],o:'ride'}))),
+sala('casa',()=>m(200,1.15,TELE())+m(70,1.35,F.ministro({a2:[18,-76]}))+m(306,-1.25,LUI({a2:[48,-88],o:'ride'}))+m(362,-1.2,LUI2({a2:[40,-66],o:'ride'}))),
+sala('casa',()=>m(96,1.1,TELE())+m(206,-1.5,F.ministro({a1:[-22,-84],a2:[34,-84],o:'ride'}))+m(318,-1.25,LUI2({a2:[24,-70],o:'ride'}))),
+sala('casanotte',()=>m(250,1.15,TELE())+m(80,1.25,LUI({a1:[-30,-56],a2:[30,-54],o:'ride'}))+m(128,.95,F.sacco())+m(36,.8,F.sacco())+m(352,-1.2,LUI2({a2:[34,-60],o:'ride'}))+[170,196].map((x,i)=>m(x,.7,F.gomitolo(i?ORO:A))).join('')),
+sala('casa',()=>m(250,1.2,TELE())+m(110,1.35,F.ufficiale({a1:[-20,-50],a2:[24,-86]}))+m(352,-1.2,LUI({a2:[36,-86],o:'ride'}))),
+sala('casa',()=>m(270,1.45,IM({a2:[40,-76],o:'ride'}))+m(110,1.4,F.ufficiale({a1:[-30,-80],a2:[40,-88],o:'ride'}))),
+sala('casa',()=>m(300,1.1,TELE())+m(382,-1.1,LUI({a2:[34,-84],o:'ride'}))+m(182,1.35,IM({a2:[36,-60]}))+m(96,1.15,F.ministro({a2:[40,-76],o:'ride'}))+m(40,1.1,F.ufficiale({a2:[38,-76],o:'ride'}))),
+sala('casa',()=>m(296,1.25,TELE())+m(150,1.5,IM({a1:[-46,-88],a2:[46,-90],grida:1}))+m(40,1.05,F.cortigiano(1))),
+sala('rosa',()=>m(200,1.45,IM({a1:[-54,-66],a2:[54,-66],o:'ride'}))+m(66,1.2,LUI({a2:[34,-60],o:'ride'}))+m(334,-1.2,LUI2({a2:[34,-56],o:'ride'}))+[[104,268],[296,280]].map(([x,y])=>e(x,y,8,8,ORO)+p(`M${x-5} ${y+6}l-3 17 8-6 8 6-3-17z`,'#e2574c')).join('')),
+sala('casanotte',()=>[24,48,72,96,120,144,168,192,216,240,264,288,312,336,360,384].map((x,i)=>m(x,.8,F.candela(18+i*7%16),{y:172})).join('')+s('M0 174H400',4)+m(320,.95,TELE())+m(120,1.3,LUI({a1:[-26,-70],a2:[40,-78],o:'ride'}))+m(186,1.05,F.forbici(),{y:262,r:62})+m(244,-1.2,LUI2({a1:[-20,-40],a2:[26,-72],o:'ride'}))),
+sala('casa',()=>m(300,1.45,IM({a1:[-40,-60],a2:[40,-50],o:'ride'}))+m(80,1.25,LUI({a1:[-30,-96],a2:[44,-96],o:'ride'}))+m(176,1.2,LUI2({a1:[-34,-88],a2:[34,-90],o:'ride'}))+`<path d="M34 236Q74 250 128 234M34 236V318M128 234V318M138 246Q174 256 214 244V318M138 246V318" fill="none" stroke="${L}" stroke-width="2.6" stroke-dasharray="3 9" stroke-linecap="round" opacity=".85"/>`),
+sala('casa',()=>m(322,1.15,F.specchio(m(4,.98,IM({nudo:1,o:'ride'}),{y:-18})))+m(180,1.5,IM({nudo:1,a1:[-48,-70],a2:[46,-84],o:'ride'}))+m(56,1.15,LUI2({a2:[52,-40],o:'ride'}))+m(20,.9,F.cortigiano(0,{a2:[20,-90]}))),
+sala('casa',()=>m(300,1.4,IM({nudo:1,a2:[42,-84]}))+[160,76].map((x,i)=>g(`translate(${x} 352) rotate(16) scale(1.2)`,P({h:78,cap:'lana',a1:[36,-34],a2:[42,-42]}))).join('')+`<path d="M250 304Q206 336 120 316" fill="none" stroke="${L}" stroke-width="2.6" stroke-dasharray="3 9" stroke-linecap="round"/>`),
+scena('giorno',{sole:[0,-300,10],colli:0,dietro:()=>strada()+F.festoni(40,200,196)+F.festoni(200,366,196)},()=>m(226,1.02,F.baldacchino(150,176))+m(226,1.22,IM({nudo:1,a2:[44,-86],o:'ride'}))+[118,66].map(x=>g(`translate(${x} 352) rotate(14) scale(.98)`,P({h:78,cap:'lana',a1:[36,-34],a2:[42,-42]}))).join('')+m(330,-1,F.cortigiano(1,{a2:[26,-96],o:'ride'}))+m(376,-1,F.cortigiano(2,{a2:[22,-96],o:'ride'}))),
+scena('giorno',{sole:[0,-300,10],colli:0,dietro:()=>strada()},()=>m(250,1.5,IM({nudo:1,a1:[-44,-40],a2:[44,-40]}))+m(110,1.35,P({h:62,a1:[-14,-22],a2:[34,-54],grida:1}))+m(48,1.3,F.persona({h:108,barba:1,a1:[-10,-84],a2:[22,-50]}))+m(360,-1.1,F.cortigiano(1,{a2:[10,-76],grida:1})))],
+()=>C(F.telaio(),217,412,1.15));
+}
+// Pollicina, cinque capitoli (pagine col testo lungo: si vede da y=121 in giu')
+TINTE.tana=['#4a2f1c','#7a5230','#a87746','#5a3a22','#4a2f1c','#24140c','#ffdc8a','#2f9c97','#ffeab0'];
+{const G=F.polli,S=F.polliSeduta,R=F.rana,T=F.talpone,W=F.rondine;
+const onde=(y,c)=>Array.from({length:14},(_,i)=>s(`M${(i*67+13)%380} ${y+10+(i*29)%(390-y)}q9-6 18 0t18 0`,2.6,c,.75)).join('');
+const lago=(y=292)=>`<rect y="${y}" width="400" height="120" fill="#3f9fc0"/>`+s(`M0 ${y}H400`,3,'#c9f0f5',.8)+onde(y,'#c9f0f5');
+const SX=(x,y,sc,f)=>m(x,sc,f,{y}),FO=(x,y,w=110)=>m(x,1,F.ninfea(w),{y});
+// il maggiolino tiene Pollicina con le zampine
+const rapita=(x,y,sc=1)=>m(x,sc,F.maggiolino({vola:1}),{y})+m(x,sc*.8,G({a1:[-12,-88],a2:[14,-88],grida:1}),{y:y+58*sc});
+// galleria: volta di terra scura con le radici
+const volta=(foro)=>p(foro?`M0 0H${foro-34}Q${foro-28} 150 ${foro-44} 178Q80 150 0 200zM400 0H${foro+34}Q${foro+26} 150 ${foro+46} 176Q340 158 400 196z`:'M0 0H400V196Q300 150 200 168T0 200z')+(foro?`<path d="M${foro-34} 0H${foro+34}L${foro+92} 352H${foro-92}z" fill="#fff2b8" opacity=".5"/>`:'')+[40,96,160,300,356].filter(x=>!foro||Math.abs(x-foro)>50).map((x,i)=>s(`M${x} 150q${i%2?8:-8} 24 0 44`,3,'#8a6238')).join('');
+const tana=(fn,foro)=>scena('tana',{colli:0,erba:0,dietro:()=>volta(foro)},fn);
+const casaT=(fn)=>tana(()=>m(348,.9,F.tavola(90))+m(348,.8,F.tazza?F.tazza():'',{y:300})+[14,34,54,24,44].map((x,i)=>e(x,346-(i>2?12:0),11,7,ORO)).join('')+fn());
+const giunchi=(xs,y=300)=>xs.map((x,i)=>m(x,1,s(`M0 0Q4-50 ${i%2?8:-6}-${88+i%3*14}`,4,'#2f6f3a')+e(i%2?8:-6,-(90+i%3*14),5,13,'#7a4a24'),{y})).join('');
+const M=F.maggiolino,sega=(x,y,r)=>g(`translate(${x} ${y}) scale(${r})`,F.gigliacqua('#ffd84a'));
+
+// 1. il fiore, il rospo
+V(()=>C(F.tulipano({h:70,aperto:1,dentro:m(0,.95,G({o:'ride',a1:[-26,-80],a2:[26,-82]}),{y:4})}),217,412,1.25),[
+scena('casa',{stanza:1},()=>m(110,1.35,P({gonna:1,crocchia:1,a1:[-22,-50],a2:[36,-60]}))+m(286,-1.35,P({gonna:1,cap:'piuma',mantello:1,bastone:-30,h:100,a2:[44,-62]}))+m(196,1,e(0,0,8,5,ORO)+e(0,0,18,14,'#ffe9a0',.3),{y:262})+m(362,.8,F.pentola())),
+scena('casa',{stanza:1},()=>m(300,.95,F.finestra(110,120,'','#8fd0e0'),{y:276})+m(228,1,p('M-26 0L-34-44H34L26 0z','#b9603a')+s('M-37-44H37',8,'#c9764a'))+m(228,.92,F.tulipano({h:84,aperto:1,dentro:m(0,.86,G({o:'ride',a2:[24,-84]}),{y:4})}),{y:310})+m(100,1.4,P({gonna:1,crocchia:1,a2:[40,-86],a1:[-28,-76],o:'ride'}))),
+scena('casa',{stanza:1},()=>s('M0 330H400',16)+m(118,1.35,F.noce(1),{y:314})+m(275,1,e(0,0,118,22,'#fff6e2')+e(0,-3,96,15,'#3f9fc0'),{y:312})+m(275,1.15,p('M-50-12Q0 10 50-14Q34 12 0 12Q-34 12-50-12z','#e2574c')+m(-4,.92,S({o:'ride',a1:[-26,-16],a2:[26,-18]}),{y:0})+s('M-34-30L-52 10M20-30L44 10',2.6,'#fff'),{y:304})+[164,190,222,256,294,330,362,386].map((x,i)=>m(x,.36,F.fior({h:26}),{y:i%2?336:330})).join('')),
+scena('casanotte',{stanza:1},()=>m(280,1.05,F.finestra(130,130,stelle(9,120)+luna(34,-70,15),'#24306e'),{y:286})+s('M250 210l14 16-8 10 16 14',3,'#fff')+s('M0 330H400',16)+m(110,1.15,F.noce(),{y:314})+m(296,-1.75,R(),{y:322})),
+scena('notte',{luna:[330,166,20],dietro:()=>lago(312)},()=>giunchi([14,34,384,366],330)+p('M0 330Q110 318 190 352V400H0z')+p('M400 330Q320 326 260 354V400H400z')+m(84,1.5,R(),{y:338})+m(176,1.1,F.noce(),{y:352})+m(306,-1.5,R({ride:1}),{y:346})),
+scena('alba',{sole:[70,190,24],dietro:()=>lago(286)},()=>[[40,330,44],[370,346,50],[330,300,34]].map(a=>FO(...a)).join('')+sega(352,332,1)+FO(200,344,130)+m(150,.95,F.noce(1),{y:342})+m(236,1.15,S({piange:1,a2:[12,-38]}),{y:342})),
+scena('giorno',{dietro:()=>lago(286)},()=>giunchi([12,30,50],330)+sega(76,330,1.2)+sega(24,346,1)+m(120,1.55,R(),{y:350})+m(66,1.2,R({ride:1}),{y:362})+FO(290,342,104)+m(306,-1.1,S({piange:1,a1:[-14,-60]}),{y:340})+m(236,.62,F.noce(1),{y:338})),
+scena('giorno',{sole:[330,170,20],dietro:()=>lago(280)},()=>m(50,.95,R(),{y:304})+m(92,.6,F.noce(1),{y:292})+FO(212,326,116)+m(212,1.2,S({piange:1}),{y:324})+[[90,362,1,A],[150,380,1,'#ffd84a'],[262,384,-1,A],[318,366,-1,'#ffd84a'],[364,346,-1,A]].map(([x,y,v,c])=>g(`translate(${x} ${y}) scale(${v*1.1} 1.1) rotate(-24)`,F.pesce(c))).join(''))],
+()=>C(F.ninfea(92)+S({o:'ride',a2:[24,-60]}),217,404,1.3));
+
+// 2. il viaggio, i maggiolini, l'inverno
+V(()=>C(g('rotate(-6)',F.farfalla({c:'#fff'})),217,340,2),[
+scena('giorno',{sole:[330,170,24],nuvole:[[90,160,.7]],dietro:()=>'<g opacity=".5">'+m(60,.8,F.casa(60,60),{y:290})+m(130,.8,F.casa(50,84),{y:290})+m(190,.7,F.casa(60,56),{y:290})+'</g>'+lago(288)},()=>FO(200,344,124)+m(180,1.25,S({o:'ride',a2:[28,-62]}),{y:342})+m(272,1.05,F.farfalla({c:'#fff'}),{y:300})+m(40,1.2,F.uccello(),{y:270})),
+scena('giorno',{dietro:()=>lago(300)},()=>m(20,1.7,F.albero('#4f9a4c'),{y:330})+rapita(200,238,1.1)+FO(300,350,84)+s('M290 346Q300 320 318 316',3,A)+m(330,.95,F.farfalla({c:'#fff'}),{y:308})),
+scena('prato',{colli:0,erba:0},()=>p('M0 340Q200 300 400 336V400H0z','#7a5230')+p('M30 330C100 270 300 270 372 322C300 366 100 370 30 330z','#5f9455')+s('M30 330Q200 306 372 322',3,'#a9c25a')+m(130,1.1,S({o:'ride'}),{y:326})+m(210,1.15,M(),{y:330})+m(282,1.1,M({gonna:1,c:'#b5702f'}),{y:328})+m(342,1,M({gonna:1,c:'#7a4a24'}),{y:326})+m(52,1,M({c:'#7a4a24'}),{y:324})),
+scena('prato',{sole:[60,170,22]},()=>m(220,1,s('M0 0Q8-46 0-86',6,'#3f8f4f')+g('translate(0 -90) scale(1 .5)',petali(0,0,40,14,11,26,'#fff',1))+e(0,-92,32,15,ORO)+m(-6,1.05,S({piange:1,a2:[12,-38]}),{y:-94}))+m(330,.8,M({vola:1}),{y:206})+m(382,.6,M({vola:1}),{y:180})+m(70,.8,F.fior({h:70}))),
+scena('prato',{sole:[336,172,24]},()=>m(150,1.05,F.trifoglio({h:176}))+m(260,.8,F.trifoglio({h:120}))+s('M98 232Q104 290 124 300M208 232Q204 290 190 300',2.4,'#a9c25a')+p('M104 294Q158 336 210 294Q200 326 158 328Q114 326 104 294z','#a9c25a')+m(156,.95,S({o:'ride',a2:[24,-46]}),{y:312})+m(330,.9,F.fior({h:92}))+m(54,.8,F.fior({h:70}))+m(300,.9,F.uccello({}),{y:196})),
+scena('neve',{neve:1},()=>m(130,1.1,F.trifoglio({secco:1,h:160}))+m(230,1.4,G({o:'dorme',a1:[14,-40],a2:[18,-34]}))+g('translate(214 300) rotate(74) scale(2.1 1.7)',F.foglia('#b9783a'))+m(330,.8,F.trifoglio({secco:1,h:110}))),
+scena('neve',{neve:1},()=>[20,52,84,118,232,262].map((x,i)=>m(x,1.5,F.stoppia(56+i%3*16))).join('')+m(172,1.25,G({a1:[14,-40],a2:[20,-38]}))+p('M250 356Q276 262 336 262Q390 262 404 356z','#7a5230')+p('M302 354V322Q302 296 328 296Q354 296 354 322V354z','#ffdc8a')+m(330,1,F.stoppia(40),{y:266})+m(364,1,F.stoppia(50),{y:276})),
+scena('neve',{neve:1,fiocchi:0},()=>p('M190 0H400V400H190Q214 300 200 240T190 0z','#7a5230')+p('M236 354V258Q236 206 300 206Q380 206 400 240V354z','#ffdc8a')+m(320,-1.6,F.topo({o:'ride',cappello:1}))+[372,392,382].map((x,i)=>e(x,346-(i==2?12:0),12,8,ORO)).join('')+m(140,1.35,G({a1:[30,-44],a2:[34,-50]}))+m(40,1.5,F.stoppia(64)))],
+()=>C(F.topo({o:'ride',cappello:1}),210,412,1.6));
+
+// 3. il talpone e la rondine
+V(()=>C(T({legno:1}),200,412,1.35),[
+casaT(()=>m(110,1.35,G({o:'ride',a1:[-22,-44],a2:[30,-72]}))+m(210,-1.7,F.topo({o:'ride',cappello:1}))),
+casaT(()=>m(100,1.3,G({a1:[-34,-66],a2:[34,-66],grida:1}))+m(278,-1.45,T({cilindro:1}))+m(184,.8,F.topo({o:'ride'}))+m(146,.9,F.nota(L),{y:240})+m(176,.8,F.nota(L),{y:216})),
+tana(()=>m(240,1.35,T({legno:1}))+m(120,1.15,G({a2:[24,-50]}))+m(48,1.05,F.topo())),
+tana(()=>m(214,1.25,W({giace:1}))+m(330,-1.1,T())+m(80,1.15,G({a1:[-14,-40],a2:[12,-72]})),210),
+tana(()=>m(190,1.05,W({giace:1}))+m(318,-1.35,T())+m(56,1.15,F.topo({cappello:1})),180),
+tana(()=>m(190,1.35,W({giace:1}))+g('translate(326 350) scale(-1.15 1.15) rotate(18)',G({o:'dorme',a1:[24,-40],a2:[30,-52]}))+m(46,.6,T({legno:1}))),
+tana(()=>m(180,1.4,W({giace:1}))+p('M76 352Q90 296 190 292Q236 292 240 352z','#d9b45a')+Array.from({length:16},(_,i)=>s(`M${84+i*9.6} 350l${i%2?16:-6}-${34+i%4*6}`,2,i%2?'#a8842e':'#f2dc96')).join('')+[92,118,150,236,256].map((x,i)=>e(x,350,13,8,'#fff6e2')).join('')+m(318,-1.2,G({a1:[34,-28],a2:[38,-38],o:'dorme'}))),
+tana(()=>m(180,1.4,W({giace:1,sveglia:1}))+p('M76 352Q90 300 180 296Q226 296 232 352z','#d9b45a')+m(334,-1.2,G({a1:[-30,-70],a2:[30,-70],grida:1})))],
+()=>C(W({giace:1}),217,412,1.05));
+
+// 4. l'addio alla rondine e il corredo
+V(()=>C(W(),214,406,1.9),[
+tana(()=>m(170,1.4,W({giace:1,sveglia:1}))+p('M66 352Q80 306 164 300Q212 300 220 352z','#4f9a4c')+m(332,-1.25,G({a2:[30,-54]}))+m(292,1,s('M0 0L-4-26',5,'#bfe08a')+e(-4,-28,20,20,'#d9f59a',.4)+e(-4,-28,8,8,'#eeffc0'),{y:292})),
+tana(()=>m(150,1.5,W())+m(290,-1.25,G({a1:[34,-50],a2:[38,-58],o:'ride'}))+m(236,1,p('M-18-8Q0 6 18-8Q12 10 0 10T-18-8z','#e4607e')+e(0,-5,13,3,'#7fd4ee'),{y:286})),
+tana(()=>m(190,1.6,W({canta:1}))+m(310,-1.3,G({a2:[30,-84],o:'ride'})),200),
+scena('prato',{sole:[320,170,26]},()=>[14,40,66,280,306,332,358,384].map((x,i)=>m(x,1.15,F.spiga(120+i%3*26,i%2?5:-5))).join('')+m(170,1.35,G({a2:[30,-88],piange:1}))+m(216,.9,W({vola:1}),{y:182})),
+casaT(()=>m(270,-1.7,F.topo({cappello:1}))+m(110,1.35,G({a1:[-14,-44],a2:[20,-46]}))+[0,1,2].map(i=>`<rect x="26" y="${330-i*13}" width="46" height="11" rx="4" fill="${['#fff6e2','#e4607e','#fff6e2'][i]}"/>`).join('')),
+tana(()=>m(180,1.1,F.filatoio())+m(90,1.2,G({a1:[30,-56],a2:[40,-60]}))+[252,296,340,384].map((x,i)=>m(x,.8,F.ragno({f:120+i%2*30}),{y:228+i%2*26})).join('')+m(330,-1,T({cilindro:1}))),
+scena('tramonto',{sole:[210,236,30]},()=>[20,48,76,104,296,324,352,382].map((x,i)=>m(x,1.25,F.spiga(118+i%3*24,i%2?7:-7))).join('')+m(200,1.35,G({a1:[-30,-86],a2:[30,-88]}))),
+casaT(()=>m(90,1.3,G({piange:1,a2:[12,-66]}))+m(196,-1.35,F.topo({cappello:1}))+m(300,-1.4,T({cilindro:1})))],
+()=>C(F.soleFaccia(40),217,320,1.4));
+
+// 5. nei paesi caldi
+const inVolo=(x,y,sc,o={})=>m(x,sc,W({vola:1})+m(6,.62,S({o:'ride',a2:[22,-30],...o}),{y:-12}),{y});
+V(()=>C(W({vola:1})+m(6,.62,S({o:'ride',a2:[22,-30]}),{y:-12}),226,358,1.25),[
+scena('tramonto',{sole:[330,220,26]},()=>[20,52,90,290,330,376].map((x,i)=>m(x,1.3,F.stoppia(36+i%3*10))).join('')+m(214,1,F.fior({h:84}))+m(166,1.35,G({a1:[34,-54],a2:[34,-66],piange:1}))+m(110,.85,W({vola:1}),{y:176})),
+scena('tramonto',{sole:[60,220,24]},()=>m(150,1.6,W())+m(276,-1.4,G({piange:1,a1:[34,-50],a2:[-22,-54]}))+m(350,1.3,F.stoppia(44))+m(30,1.3,F.stoppia(50))),
+scena('tramonto',{sole:[320,190,26]},()=>m(120,1.7,W({canta:1}))+m(230,-1.4,G({a1:[-20,-84],a2:[30,-76]}))+m(350,1,p('M-48 4Q-30-44 0-44Q34-44 50 4z','#4a2f1c')+e(0,-6,17,12))+m(352,-.62,T(),{y:350})),
+scena('neve',{sole:[330,170,22],colli:0,erba:0,fiocchi:0,nuvole:[[60,180,.8]],dietro:()=>m(60,1.2,F.monte(190,130),{y:400})+m(330,1.3,F.monte(200,150,'#5a6ea0'),{y:410})+m(200,1,F.monte(210,120,'#7d90bd'),{y:410})},()=>inVolo(204,268,1.45)+nuvola(330,330,.8,'#fff')+nuvola(60,346,.9,'#fff')),
+scena('giorno',{sole:[336,168,24]},()=>m(60,1.05,F.agrumi())+m(150,.9,F.agrumi('#ffe14a'))+m(352,1.05,F.vite())+m(216,1,P({h:58,a1:[-20,-56],a2:[24,-60],o:'ride'}))+m(266,.42,F.farfalla(),{y:262})+m(268,-.9,P({h:58,gonna:1,trecce:1,a2:[24,-62],o:'ride'}))+inVolo(196,196,.62)),
+scena('giorno',{sole:[40,170,20],dietro:()=>lago(330)},()=>m(26,1.5,F.albero('#4f9a4c'),{y:352})+m(258,1.22,F.palazzo(),{y:340})+inVolo(120,232,.75)),
+scena('giorno',{sole:[340,170,20]},()=>g('translate(70 336) rotate(84)',`<rect x="-15" y="-60" width="30" height="110" fill="#fffdf4"/>`+s('M-6-58V48M6-58V48',2,'#d9cfb6'))+g('translate(350 340) rotate(96)',`<rect x="-14" y="-40" width="28" height="80" fill="#fffdf4"/>`+s('M-5-38V38M6-38V38',2,'#d9cfb6'))+m(272,1.15,F.biancofiore({h:84,dentro:m(0,.62,F.principe({o:'ride'}),{y:2})}))+m(160,1,F.biancofiore({h:46}))+m(166,1.05,G({a1:[-22,-84],a2:[24,-84],o:'ride'}),{y:342})+m(66,.95,W(),{y:312})),
+scena('rosa',{sole:[60,180,22]},()=>m(262,1.7,F.biancofiore({h:50,dentro:m(0,.6,F.principe({o:'ride',a1:[-26,-60],a2:[24,-66]}),{y:2})}))+m(150,1.2,G({a2:[30,-60],o:'ride'}))+m(56,1.15,W())),
+scena('rosa',{sole:[200,190,28]},()=>[34,366].map((x,i)=>m(x,.95,F.biancofiore({h:70,dentro:m(0,.5,i?F.principe({corona:0}):G({ali:1}),{y:0})}))).join('')+m(160,1.4,F.principe({corona:0,a2:[40,-76],o:'ride'}))+m(250,-1.4,G({corona:1,a1:[-20,-40],a2:[30,-54],o:'ride'}))),
+scena('rosa',{sole:[330,180,22]},()=>[50,130,210,290,366].map((x,i)=>m(x,.78,F.biancofiore({h:40+i%2*20}))).join('')+m(130,1.05,G({ali:1,corona:1,a1:[-30,-70],a2:[30,-70],o:'ride'}),{y:266})+m(222,1.05,F.principe({a1:[-28,-64],a2:[30,-74],o:'ride'}),{y:262})+m(330,.9,W({vola:1}),{y:196}))],
+()=>C(F.nido()+m(4,.95,W({canta:1}),{y:-16}),217,404,1.35));
+}
