@@ -2,7 +2,7 @@ import re,sys
 s=open('/home/claude/web/index.html').read()
 def rep(a,b):
     global s; assert s.count(a)==1,a[:60]; s=s.replace(a,b)
-rep('<meta name="viewport" content="width=device-width, initial-scale=1">','''<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+rep('<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">','''<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icona-192.png">
 <link rel="apple-touch-icon" href="icona-180.png">
