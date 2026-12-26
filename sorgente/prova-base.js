@@ -6,5 +6,5 @@ const nuova=async(ora)=>{const c=await b.newContext({viewport:{width:390,height:
 if(ora)await p.clock.install({time:new Date(ora)});
 await p.addInitScript(()=>{localStorage.setItem('bebo-chiesto','1');if(!localStorage.getItem('bebo-nome'))localStorage.setItem('bebo-nome','Luca')});
 await p.goto('http://localhost:'+port+'/');const w=ms=>ora?p.clock.runFor(ms):p.waitForTimeout(ms);const ev=x=>p.evaluate(x=>__ev(x),x);await w(1500);
-await ev('trEl.hidden=true;P.trailerVisto=1;P.nato=Date.now()-864e5;MONDO.prossMeteo=MONDO.prossPosto=Date.now()+1e10;B.prossima=Date.now()+1e10;P.boingProssimo=Date.now()+1e10;P.routine=oggiN();0');await w(4000);return{p,c,ev,w}};
+await ev('chiudiTrailer();P.trailerVisto=1;P.nato=Date.now()-864e5;MONDO.prossMeteo=MONDO.prossPosto=Date.now()+1e10;B.prossima=Date.now()+1e10;P.boingProssimo=Date.now()+1e10;P.routine=oggiN();0');await w(4000);return{p,c,ev,w}};
 try{await f({nuova,errs})}catch(e){console.log('ERR',e.stack.slice(0,900))}console.log('errori pagina',[...new Set(errs)]);await b.close();process.exit()};
