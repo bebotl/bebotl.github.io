@@ -1,4 +1,4 @@
-# BeBotl – sorgente (26/12/2026, versione 111)
+# BeBotl – sorgente (26/12/2026, versione 112)
 
 - `sorgente-index.html` = file principale (master). Le voci stanno nella cartella `voce/NOME.mp3` (nel sito sono i file `voce-NOME.mp3`).
 - `build_pwa.py bebo-NN` crea il sito (index.html + sw.js): legge `/home/claude/web/index.html`, scrive in `/home/claude/pwa/`.
@@ -21,6 +21,8 @@ Per ripartire in una sessione nuova: `web/index.html` = questo sorgente, `web/vo
 
 - **Favole (26/12/2026)**: cartella `favole/`, trenta libri da sfogliare che si aprono dentro l'app (`apriFavole`) con "Raccontami una favola". Il bambino sceglie "Leggo io" o "Leggi tu"; con la voce le pagine si girano da sole. `testi.js` = testi, `figure.js` e `scene.js` = disegni, `index.html` = scaffale e libro, `voci/N-P.mp3` = voce (N favola, P 0 titolo, 1-4 pagine, 5 morale). Le voci (12 MB) si scaricano solo quando si ascoltano, poi restano sul telefono (memoria `favole-voci1` in `sw.js`): se se ne rifa' una, cambiare anche quel nome. La voce e' Supertonic 3 (sid 4, lenta), scelta da BEDO, con gli accenti controllati parola per parola ("formìca", non "fòrmica"). BeBotl propone una favola ogni 35-60 minuti d'uso, mai mentre dorme. Prova: `node sorgente/prova-favole.js`.
 
+
+- **Favole da sbloccare (26/12/2026)**: tre favole aperte da subito (`FAV_PRIME`), le altre col lucchetto. Un gioco vinto o un "esame" superato (calcoli, forme, inglese: 3 giuste su 5; differenziata: 4 su 6) chiama `vinciFavola()`: il bambino sceglie un libro dallo scaffale, che resta aperto. I libri aperti sono in `P.favLibri` (numeri), quelli da scegliere in `P.favPremi`: ogni nome ha i suoi. Se si aggiungono favole, metterle IN CODA a `TESTI` (i numeri sono salvati sui telefoni) e alzare `FAV_TOT`. Fiabe a capitoli: una voce di `TESTI` per capitolo, con `cap:{s:"Pollicina",n:1,di:5}`; si aprono in ordine. Prova: `node sorgente/prova-lucchetti.js`.
 - **Niente zoom (26/12/2026)**: BEDO vuole che non si possa mai ingrandire niente. Lo fa `senza-zoom.js` (nella cartella principale; copiarlo anche in `web/`, `pwa/` e `store/`): ogni pagina o libro nuovo deve averlo nell'`<head>` (`<script src="../senza-zoom.js"></script>`) insieme a `maximum-scale=1, user-scalable=no` nel viewport, che da solo sull'iPhone non basta. I campi da scrivere devono avere lettere di almeno 16px, altrimenti l'iPhone ingrandisce da solo. Prova: `node sorgente/prova-zoom.js`.
 
 - **"La spirale del vento", sfoglio col dito (26/12/2026)**: la pagina segue il dito a ogni velocita', come nelle favole (prima, trascinandola piano in avanti, il libro tornava indietro). Prova: `node sorgente/prova-spirale.js`.
