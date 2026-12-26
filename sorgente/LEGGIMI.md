@@ -1,4 +1,4 @@
-# BeBotl – sorgente (25/12/2026, versione 109)
+# BeBotl – sorgente (26/12/2026, versione 110)
 
 - `sorgente-index.html` = file principale (master). Le voci stanno nella cartella `voce/NOME.mp3` (nel sito sono i file `voce-NOME.mp3`).
 - `build_pwa.py bebo-NN` crea il sito (index.html + sw.js): legge `/home/claude/web/index.html`, scrive in `/home/claude/pwa/`.
@@ -18,3 +18,5 @@ Per ripartire in una sessione nuova: `web/index.html` = questo sorgente, `web/vo
 - **Numero di versione**: a ogni pubblicazione cambiarlo in `sw.js`, nella riga "Versione N del ..." (libretto "Chi è BeBotl?") di `index.html` e `sorgente-index.html`, e in cima a questo file. Prima di pubblicare: `sh sorgente/prova-versione.sh`. Dalla 104 alla 107 il numero scritto era rimasto 103.
 
 - **Segno all'orizzonte (25/12/2026)**: nella mossa `voltati` ("Guarda lontano") `segnoOrizzonte` fa trasparire per due secondi uno degli otto segni del libro (`SEGNO`), dalla parte dove BeBotl guarda.
+
+- **Favole (26/12/2026)**: cartella `favole/`, trenta libri da sfogliare che si aprono dentro l'app (`apriFavole`) con "Raccontami una favola". Il bambino sceglie "Leggo io" o "Leggi tu"; con la voce le pagine si girano da sole. `testi.js` = testi, `figure.js` e `scene.js` = disegni, `index.html` = scaffale e libro, `voci/N-P.mp3` = voce (N favola, P 0 titolo, 1-4 pagine, 5 morale). Le voci (12 MB) si scaricano solo quando si ascoltano, poi restano sul telefono (memoria `favole-voci1` in `sw.js`): se se ne rifa' una, cambiare anche quel nome. La voce e' Supertonic 3 (sid 4, lenta), scelta da BEDO, con gli accenti controllati parola per parola ("formìca", non "fòrmica"). BeBotl propone una favola ogni 35-60 minuti d'uso, mai mentre dorme. Prova: `node sorgente/prova-favole.js`.

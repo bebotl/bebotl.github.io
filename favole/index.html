@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Le favole di BeBotl</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"IM Fell English";src:url(../font-imfell-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IM Fell English";font-style:italic;src:url(../font-imfell-400i.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#5a3216,#1c0e05 76%);color:#f3dfb0;font:400 17px/1.4 "IM Fell English",Georgia,serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+main{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+[hidden]{display:none!important}
+#esci{display:flex;width:auto;height:48px;margin:0 auto 14px;padding:0 18px;align-items:center;font:400 19px "IM Fell English",Georgia,serif}
+#torna{justify-self:start;width:auto;height:44px;padding:0 14px;display:flex;gap:8px;align-items:center;background:none;border-color:rgba(231,190,98,.55);color:#f3dfb0;font:italic 400 18px "IM Fell English",Georgia,serif}
+#sopra{display:flex;justify-content:space-between;gap:10px;padding:6px 14px 0}
+#voce{width:auto;height:44px;padding:0 14px;display:flex;gap:8px;align-items:center;font:400 18px "IM Fell English",Georgia,serif}
+#voce svg{flex:none}#voce.legge svg{display:none}
+#scelta{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:480px}
+#scelta button{width:auto;height:72px;padding:4px 8px;display:flex;gap:10px;align-items:center;justify-content:center;font:400 21px/1.1 "IM Fell English",Georgia,serif}
+#scaffale{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:26px 16px 40px;touch-action:pan-y}
+#scaffale header{text-align:center;max-width:640px;margin:0 auto 20px}#scaffale header h1{margin:0;font-weight:400;font-size:clamp(34px,8vw,52px);line-height:1.02;color:#e7be62}#scaffale header p{margin:6px 0 0;font-style:italic;font-size:18px}
+#libri{max-width:1080px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));column-gap:0}
+#libri a{display:block;padding:14px 12px 0;text-decoration:none;color:inherit;border-bottom:13px solid #6b3819;box-shadow:0 5px 0 #2a1408,inset 0 -12px 14px -8px rgba(0,0,0,.55);margin-bottom:22px}
+#libri a:focus-visible{outline:3px solid #e7be62;outline-offset:-3px}
+#libri a>span{position:relative;display:block;aspect-ratio:.655;box-shadow:5px 0 0 -2px #e9d3a2,7px 3px 9px rgba(0,0,0,.55);border-radius:3px 6px 6px 3px}
+#libri .cuoio b,#libri .cuoio p{display:none}
+#scena{display:grid;place-items:center;overflow:hidden;touch-action:none}
+#libro{border-radius:6px 12px 12px 6px;background:#3a1c0b;box-shadow:0 0 0 6px #4a2511,0 0 0 7px #2a1408,0 16px 34px 6px rgba(0,0,0,.55)}
+#libro.due{border-radius:12px}
+#libro.solo{background:none;box-shadow:none}
+.pg{overflow:hidden}
+.in{position:absolute;inset:0;container-type:inline-size;color:#3b2412;border-radius:2px 7px 7px 2px;overflow:hidden;background:radial-gradient(circle at 84% 78%,rgba(139,90,40,.2) 0 9%,transparent 13%),radial-gradient(circle at 14% 94%,rgba(139,90,40,.24),transparent 22%),radial-gradient(ellipse at 50% 46%,#f6e9c9 35%,#e9d3a2 78%,#c99f62 108%)}
+.in::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(50,25,8,.5),rgba(50,25,8,.12) 5%,transparent 13%);box-shadow:inset 0 0 5cqw rgba(110,65,20,.45)}
+.due .sx .in{border-radius:7px 2px 2px 7px}.due .sx .in::after{transform:scaleX(-1)}
+.q{position:absolute;left:8cqw;right:6cqw;top:6cqw;height:87cqw;border:.7cqw solid #6b3a1a;outline:.3cqw solid #8b5a28;outline-offset:1cqw;overflow:hidden}
+.q svg{display:block;width:100%;height:100%}
+.q::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(150,95,35,.14) 45%,rgba(80,40,10,.5) 120%)}
+.in p{position:absolute;left:8cqw;right:6cqw;top:98cqw;margin:0;font-size:5.75cqw;line-height:1.24}
+.in p::first-letter{float:left;font-size:3.05em;line-height:.74;margin:.07em .09em 0 0;color:#9b3a1a}
+.in p.Q::first-letter{font-family:Georgia,"Times New Roman",serif;font-size:2.7em;line-height:.8;margin:.05em .1em 0 0}
+.in i{position:absolute;left:0;right:0;bottom:3cqw;text-align:center;font:italic 400 max(14px,4.2cqw)/1 "IM Fell English",Georgia,serif;color:#6b4a2a}
+.cuoio{color:#e7be62;border-radius:7px 14px 14px 7px;background:radial-gradient(ellipse at 62% 38%,rgba(255,190,110,.2),transparent 62%),linear-gradient(92deg,var(--s),var(--m) 6%,var(--s) 9.5%,var(--c) 13%,var(--m) 60%,var(--s) 125%)}
+.cuoio::after{background:none;box-shadow:inset 0 0 0 1cqw rgba(42,20,8,.75),inset 0 0 12cqw rgba(30,12,3,.6)}
+.cuoio svg{position:absolute;inset:0;width:100%;height:100%}
+.cuoio h1{position:absolute;left:15cqw;right:9cqw;top:14cqw;height:36cqw;margin:0;display:grid;place-content:center;text-wrap:balance;text-align:center;font:400 12.4cqw/1 "IM Fell English",Georgia,serif;text-shadow:0 .3cqw .2cqw rgba(30,12,3,.8)}
+.cuoio h2{position:absolute;left:17cqw;right:11cqw;top:15cqw;height:35cqw;margin:0;display:grid;place-content:center;text-wrap:balance;text-align:center;font:italic 400 10cqw/1.1 "IM Fell English",Georgia,serif;text-shadow:0 .3cqw .2cqw rgba(30,12,3,.8)}
+.cuoio p{left:12cqw;right:6cqw;top:auto;bottom:19cqw;text-align:center;font-size:6cqw;font-style:italic}
+.cuoio p::first-letter{float:none;font-size:1em;line-height:inherit;margin:0;color:inherit}
+.cuoio b{position:absolute;right:28cqw;bottom:9.6cqw;transform:rotate(-4deg);border-bottom:1px solid rgba(231,190,98,.7);font:italic 400 max(13px,4cqw)/1.25 "IM Fell English",Georgia,serif}
+.retro .in>*{visibility:hidden}.retro .in::after{background:none}
+.gira *{animation-play-state:paused!important}
+footer{min-height:calc(104px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 16px calc(10px + env(safe-area-inset-bottom))}
+button{height:52px;width:60px;display:grid;place-items:center;padding:0;border:2px solid #6b3819;border-radius:12px;background:#f3e6c4;color:#4a2511;cursor:pointer}
+button:disabled{opacity:.35}
+button:focus-visible{outline:3px solid #e7be62;outline-offset:3px}
+#conta{width:112px;text-align:center;font-style:italic;font-size:18px}
+#robo{width:76px;height:90px;flex:none;overflow:visible}
+.a{transform-box:fill-box}
+@media(prefers-reduced-motion:no-preference){
+.dond{transform-origin:50% 100%;animation:dond 1.6s ease-in-out infinite alternate}
+.pas{transform-origin:50% 0;animation:pas .9s ease-in-out infinite alternate}.pas.b{animation-direction:alternate-reverse}
+.resp{transform-origin:50% 100%;animation:resp 1.9s ease-in-out infinite alternate}
+.z{animation:z 3.6s linear infinite}.z.b{animation-delay:-1.2s}.z.c{animation-delay:-2.4s}
+.piove{animation:piove 1.5s linear infinite}
+.nuv{animation:nuv 14s ease-in-out infinite alternate}
+.corre{animation:corre .42s ease-in-out infinite alternate}
+.occhi{transform-origin:50% 50%;animation:occ 4.5s infinite}
+}
+@keyframes dond{from{transform:rotate(-2deg)}to{transform:rotate(2.5deg)}}
+@keyframes pas{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+@keyframes resp{to{transform:scale(1.02,1.07)}}
+@keyframes z{0%{transform:translate(0,14px);opacity:0}25%{opacity:1}100%{transform:translate(16px,-34px);opacity:0}}
+@keyframes piove{from{transform:translateY(-9px);opacity:.35}50%{opacity:1}to{transform:translateY(16px);opacity:.35}}
+@keyframes nuv{to{transform:translateX(26px)}}
+@keyframes corre{to{transform:translateY(-7px) rotate(-2deg)}}
+@keyframes occ{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media(max-height:560px){#robo{width:54px;height:64px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="m" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#c3cad6"/><stop offset="1" stop-color="#66708a"/></radialGradient><radialGradient id="mr" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#e0a077"/><stop offset="1" stop-color="#8a4a28"/></radialGradient></defs></svg>
+<div id="scaffale"><button id="esci" type="button">Torna da BeBotl</button><header><h1>Le favole di BeBotl</h1><p>Trenta libretti da leggere o da ascoltare. Tocca una copertina.</p></header><nav id="libri" aria-label="Le favole"></nav></div>
+<main hidden><div id="sopra"><button id="torna" type="button">Tutte le favole</button><button id="voce" type="button" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8.5q3 3.5 0 7M18.5 5.5q6 6.5 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Leggi tu</span></button></div><div id="scena"><div id="libro"></div></div>
+<footer><div id="scelta" role="group" aria-label="Chi legge?"><button id="leggoio" type="button"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M15 6Q9 1 2 3v18q7-2 13 3 6-5 13-3V3q-7-2-13 3zM15 6v18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>Leggo io</button><button id="leggitu" type="button"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8.5q3 3.5 0 7M18.5 5.5q6 6.5 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Leggi tu</button></div><svg id="robo" viewBox="0 0 110 130" role="img" aria-label="BeBotl racconta">
+<path d="M55 28V16" stroke="#8791a6" stroke-width="4"/><circle cx="55" cy="9" r="7" fill="none" stroke="#e0302a" stroke-width="3.5"/>
+<path d="M28 88Q10 98 14 116M82 88Q100 96 97 112" fill="none" stroke="#a9b2c3" stroke-width="10" stroke-linecap="round"/>
+<ellipse cx="55" cy="102" rx="31" ry="28" fill="url(#m)"/><path d="M34 80Q55 90 76 80" fill="none" stroke="#14141c" stroke-width="5"/>
+<circle cx="55" cy="106" r="13" fill="#fff" stroke="#14141c" stroke-width="3"/><path d="M55 106l6-7" stroke="#e0302a" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55" cy="54" rx="46" ry="29" fill="url(#m)"/>
+<g class="a occhi"><ellipse cx="38" cy="53" rx="11" ry="13" fill="#fff"/><ellipse cx="66" cy="53" rx="11" ry="13" fill="#fff"/><circle cx="37" cy="50" r="6" fill="#14141c"/><circle cx="65" cy="50" r="6" fill="#14141c"/><circle cx="35" cy="47" r="2.2" fill="#fff"/><circle cx="63" cy="47" r="2.2" fill="#fff"/></g>
+<path d="M44 71q8 6 16 0" fill="none" stroke="#14141c" stroke-width="3" stroke-linecap="round"/></svg><button id="prima" type="button" aria-label="Pagina prima"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="conta" aria-live="polite">Copertina</span><button id="dopo" type="button" aria-label="Pagina dopo"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M7 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer></main>
+
+<script src="../libro/page-flip.js"></script>
+<script src="testi.js"></script>
+<script>const O='#e7be62',scuro='#4a2410';</script>
+<script src="figure.js"></script>
+<script src="scene.js"></script>
+<script>{
+const $=i=>document.getElementById(i);let favola=0;
+const angolo=(x,y,a,b)=>`<g transform="translate(${x} ${y}) scale(${a} ${b})"><path d="M0 52V0H52M10 62C10 34 34 10 62 10M10 10C34 12 40 24 34 34C28 42 18 36 22 28M10 10C12 34 24 40 34 34" fill="none" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/><circle cx="10" cy="10" r="4.5" fill="${O}"/><circle cx="66" cy="8" r="2.6" fill="${O}"/><circle cx="8" cy="66" r="2.6" fill="${O}"/></g>`;
+const fregi=`<g fill="none" stroke="${O}"><rect x="54" y="20" width="326" height="571" rx="5" stroke-width="3"/><path d="M130 32H304M130 579H304M66 110V501M368 110V501" stroke-width="1.4"/></g>`+angolo(66,32,1,1)+angolo(368,32,-1,1)+angolo(66,579,1,-1)+angolo(368,579,-1,-1);
+const medaglia=(x,id)=>`<defs><clipPath id="${id}"><circle cx="217" cy="335" r="118"/></clipPath></defs><circle cx="217" cy="335" r="131" fill="none" stroke="${O}" stroke-width="2"/><g>${Array.from({length:48},(_,i)=>`<circle cx="${(217+125*Math.cos(i*Math.PI/24)).toFixed(1)}" cy="${(335+125*Math.sin(i*Math.PI/24)).toFixed(1)}" r="1.9" fill="${O}"/>`).join('')}</g><circle cx="217" cy="335" r="118" fill="${scuro}" stroke="${O}" stroke-width="3"/><g clip-path="url(#${id})">${x}</g>`;
+const raggi=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${O}" stroke-width="2.4"/>`+Array.from({length:24},(_,i)=>{const a=i*Math.PI/12,p=r+7,q=r+(i%2?15:26);return `<path d="M${(x+p*Math.cos(a)).toFixed(1)} ${(y+p*Math.sin(a)).toFixed(1)}L${(x+q*Math.cos(a)).toFixed(1)} ${(y+q*Math.sin(a)).toFixed(1)}" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/>`}).join('');
+const terra=()=>p('M90 412Q217 398 345 412V470H90z',O)+erba(O,413);
+const medaglione=(f,id)=>{K=O;L=scuro;A=O;return medaglia(inOro(terra()+f()),id)};
+const CUOI=[['#3a1c0b','#6b3819','#7b4423'],['#122b20','#24503c','#2f6148'],['#3a0d14','#6a1d28','#7d2835'],['#121d33','#22375a','#2b4569'],['#291726','#4a2b43','#59364f']];
+const cuoio=n=>{const [a,b,c]=CUOI[n%5];return `--s:${a};--m:${b};--c:${c}`};
+// grandezza del titolo: righe da 15 lettere circa, piu' piccolo se le righe sono tre o piu'
+const corpo=(t,base)=>{const R=[''];t.split(' ').forEach(w=>{const u=R[R.length-1];(u+' '+w).trim().length<=15?R[R.length-1]=(u+' '+w).trim():R.push(w)});return (base*Math.min(1,14/Math.max(...R.map(x=>x.length)))*[1,1,1,.86,.74,.66][Math.min(5,R.length)]).toFixed(2)};
+const copertina=(n,retro)=>{const f=TESTI[n],t=T[n];return `<div class="in cuoio" style="${cuoio(n)}"><svg viewBox="0 0 400 611" preserveAspectRatio="none" aria-hidden="true">${fregi+medaglione(retro?t.retro:t.fronte,(retro?'r':'f')+n+'-'+uid++)}</svg>${retro?`<h2 style="font-size:${corpo(f.m,9.6)}cqw">${f.m}</h2><p>Fine</p>`:`<h1 style="font-size:${corpo(f.t,12.4)}cqw">${f.t}</h1><p>Una favola di BeBotl</p><b>BedoMax</b>`}</div>`};
+const pagina=(n,i)=>{const x=TESTI[n].p[i];return `<div class="pg${i%2?'':' sx'}"><div class="in"><div class="q"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${T[n].scene[i]()}</svg></div><p${/^«?Q/.test(x)?' class="Q"':''} style="font-size:${(5.75*Math.min(1,Math.sqrt(180/x.length))).toFixed(2)}cqw">${x}</p><i>${i+1}</i></div></div>`};
+const pagine=n=>`<div class="pg cop" data-density="hard">${copertina(n)}</div>${[0,1,2,3].map(i=>pagina(n,i)).join('')}<div class="pg sx fin" data-density="hard">${copertina(n,1)}</div>`;
+const libro=$('libro'),scena=$('scena'),tot=6,R=.655;let pf,F,qui=0,giu=null,torna=false;
+let ac;const fruscio=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const t=ac.currentTime,n=ac.sampleRate*.8|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n)**2;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(2400,t);f.frequency.linearRampToValueAtTime(800,t+.8);g.gain.value=.1;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t)}catch(e){}};
+const segna=()=>{qui=pf.getCurrentPageIndex();if(qui>0)scelto();const due=pf.getOrientation()=='landscape';libro.classList.toggle('solo',due&&(qui==0||qui>=tot-1));$('conta').textContent=qui==0?'Copertina':qui>=tot-1?'Fine':due?`Pagine ${qui}-${qui+1}`:`Pagina ${qui} di 4`;$('prima').disabled=qui==0;$('dopo').disabled=qui>=tot-1;riprendi()};
+// La lettura: sei pezzi per favola (0 titolo, 1-4 pagine, 5 morale). Finita una pagina, il libro si gira da solo.
+const suono=new Audio();suono.preload='auto';let ascolta=false,pezzo=-1,attesa=0;
+const scelto=()=>{if(!$('scelta').hidden)mostraScelta(false)};
+const mostraScelta=si=>{$('scelta').hidden=!si;['robo','prima','conta','dopo','voce'].forEach(i=>$(i).toggleAttribute('hidden',si))};
+const zitta=()=>{clearTimeout(attesa);suono.pause()};
+const scrivi=x=>{$('voce').classList.toggle('legge',ascolta);$('voce').lastElementChild.textContent=x||(ascolta?'Leggo io':'Leggi tu')};
+const smetti=x=>{ascolta=false;pezzo=-1;zitta();scrivi(x)};
+const leggi=i=>{pezzo=i;clearTimeout(attesa);suono.src=`voci/${favola+1}-${i}.mp3`;suono.play().catch(e=>{if(e.name!='AbortError')smetti('Voce non disponibile')})};
+const visibili=()=>pf.getOrientation()=='landscape'&&qui>0&&qui<tot-1?[qui,qui+1]:[qui];
+const avanti=()=>{clearTimeout(attesa);attesa=setTimeout(()=>{if(!ascolta||!pf||pf.getState()!='read')return;const v=visibili();if(pezzo<v[v.length-1])leggi(pezzo+1);else if(pezzo<tot-1)pf.flipNext('bottom');else smetti()},700)};
+suono.onended=()=>{if(ascolta)avanti()};
+// dopo un giro di pagina: se la pagina e' nuova la legge, se e' la stessa riprende da dove era
+const riprendi=()=>{if(!ascolta||!pf||pf.getState()!='read'||document.hidden)return;const v=visibili();if(!v.includes(pezzo))leggi(v[0]);else if(suono.ended)avanti();else if(suono.paused)suono.play().catch(()=>smetti())};
+const ascoltala=()=>{if(qui>=tot-1)pf.turnToPage(0);ascolta=true;scelto();scrivi();const v=visibili();leggi(v[0])};
+$('leggoio').onclick=()=>{scelto();pf.flipNext('bottom')};$('leggitu').onclick=ascoltala;$('voce').onclick=()=>ascolta?smetti():ascoltala();
+document.addEventListener('visibilitychange',()=>document.hidden?zitta():riprendi());
+const apri=()=>{const da=qui;if(pf)try{pf.destroy()}catch(e){}
+const W=scena.clientWidth-30,H=scena.clientHeight-30,due=W>=H*1.2,h=Math.floor(Math.min(H,(due?W/2:W)/R)),w=Math.floor(h*R);
+libro.className=due?'due':'';libro.innerHTML='<div></div>';libro.style.cssText=`width:${due?2*w:w}px;height:${h}px`;const el=libro.firstChild;el.innerHTML=pagine(favola);
+pf=new St.PageFlip(el,{width:w,height:h,size:'fixed',flippingTime:matchMedia('(prefers-reduced-motion:reduce)').matches?1:1000,usePortrait:!due,showCover:true,maxShadowOpacity:.3,drawShadow:true,mobileScrollSupport:false,swipeDistance:20,startPage:da});
+pf.loadFromHTML(el.querySelectorAll('.pg'));
+// col telefono dritto la libreria usa una copia della pagina come retro del foglio: qui diventa carta bianca
+new MutationObserver(L=>L.forEach(m=>m.addedNodes.forEach(x=>x.classList?.contains('pg')&&x.classList.add('retro')))).observe(el.querySelector('.stf__block'),{childList:true});
+// basta tirare un poco la pagina, poi si gira da sola (di suo la libreria vuole che il dito arrivi al bordo)
+F=pf.getFlipController();F.stopMove=function(){if(!this.calc)return;if(torna){chiudi(giu&&giu[3]>(Date.now()-giu[2]<350?18:this.getBoundsRect().pageWidth*.15));return}const p=this.calc.getPosition(),b=this.getBoundsRect(),y=this.calc.getCorner()=='bottom'?b.height:0,gira=giu?(this.calc.getDirection()?giu[3]:-giu[3])>(Date.now()-giu[2]<350?18:b.pageWidth*.15):p.x<b.pageWidth*.8;this.animateFlippingTo(p,{x:gira?-b.pageWidth:b.pageWidth,y},gira)};
+// il verso lo decide il dito: verso destra si torna indietro, verso sinistra si va avanti, da qualunque punto si parta
+const D=F.getDirectionByPoint;F.getDirectionByPoint=function(q){return torna?0:pf.getState()=='user_fold'&&giu&&giu[3]?+(giu[3]>0):D.call(this,q)};
+pf.on('flip',()=>{if(!torna)segna()});pf.on('changeState',e=>{if(e.data!='read'&&ascolta)zitta();if(e.data=='read'){if(torna){torna=false;setTimeout(segna)}else setTimeout(riprendi)}libro.classList.toggle('gira',e.data!='read');if(e.data=='flipping')fruscio()});segna()};
+$('prima').onclick=()=>indietro();$('dopo').onclick=()=>pf.flipNext('bottom');
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')$('dopo').click();if(e.key=='ArrowLeft')$('prima').click()});
+// Col telefono dritto, tornare indietro e' lo stesso giro di carta dell'andata, visto al contrario:
+// sotto si mette la pagina di prima e il foglio, gia' girato a sinistra, si riadagia verso destra.
+const posa=v=>{const b=F.getBoundsRect(),w=b.pageWidth,x=Math.max(-w+3,Math.min(w-3,v));F.fold({x:x+b.left+b.width/2,y:b.top+b.height*(1-.16*Math.sin(Math.PI*Math.min(1,Math.max(0,(x+w)/(2*w))))) -2})};
+const inizia=()=>{if(qui<1||pf.getState()!='read')return false;torna=true;pf.turnToPage(qui-1);posa(-1e4);return true};
+const chiudi=si=>{const b=F.getBoundsRect(),w=b.pageWidth;F.animateFlippingTo(F.calc.getPosition(),si?{x:w-3,y:b.height-3}:{x:-w,y:b.height},!si)};
+const indietro=()=>{if(pf.getOrientation()=='landscape')pf.flipPrev('bottom');else if(inizia()){pf.getUI();F.setState('flipping');chiudi(true)}};
+// il dito lo seguiamo noi: la pagina parte subito, in tutti e due i versi, da qualunque punto e anche col gesto ad arco del pollice
+const punto=x=>pf.getUI().getMousePos(x.clientX,x.clientY);let piega=false;
+const giuDito=e=>{e.stopPropagation();e.preventDefault();if(e.touches.length>1)return;if(pf.getState()=='flipping')pf.getRender().finishAnimation();const x=e.touches[0];piega=false;giu=[x.clientX,x.clientY,Date.now(),0]};
+const muovi=e=>{e.stopPropagation();e.preventDefault();if(!giu||e.touches.length>1)return;const x=e.touches[0],d=x.clientX-giu[0];giu[3]=d;if(!piega&&Math.abs(d)>7&&pf.getState()!='flipping'){if(d>0&&pf.getOrientation()!='landscape')piega=inizia();else piega=d>0?qui>0:qui<tot-1}if(piega){if(torna)posa(-F.getBoundsRect().pageWidth+2*Math.max(0,d));else F.fold(punto(x))}};
+const su=e=>{e.stopPropagation();if(!giu||e.touches.length)return;const x=e.changedTouches[0],r=libro.getBoundingClientRect(),d=giu[3];
+if(e.type=='touchcancel')giu[3]=0;if(piega)F.stopMove();else if(e.type=='touchend'&&Math.hypot(x.clientX-giu[0],x.clientY-giu[1])<12)x.clientX>r.left+r.width/2?pf.flipNext('bottom'):indietro();giu=null;piega=false};
+scena.addEventListener('touchstart',giuDito,{capture:true,passive:false});scena.addEventListener('touchmove',muovi,{capture:true,passive:false});scena.addEventListener('touchend',su,{capture:true});scena.addEventListener('touchcancel',su,{capture:true});
+// lo scaffale: ogni favola ha il suo indirizzo, #favola-1 ... #favola-30
+$('libri').innerHTML=TESTI.map((f,n)=>`<a href="#favola-${n+1}" aria-label="${f.t}"><span>${copertina(n)}</span></a>`).join('');
+const main=document.querySelector('main'),scaffale=$('scaffale');
+const mostra=()=>{const n=+(location.hash.match(/^#favola-(\d+)$/)||[])[1]-1,c=n>=0&&n<TESTI.length;main.hidden=!c;scaffale.hidden=c;smetti();if(c){lette=true;try{const l=JSON.parse(localStorage.getItem('bebo-favole'))||[];if(!l.includes(n+1))localStorage.setItem('bebo-favole',JSON.stringify([...l,n+1]))}catch(e){try{localStorage.setItem('bebo-favole',JSON.stringify([n+1]))}catch(e){}}favola=n;qui=0;torna=false;mostraScelta(true);document.title=TESTI[n].t;apri()}else{document.title='Le favole di BeBotl';if(pf){try{pf.destroy()}catch(e){}pf=null}}};
+let lette=false;$('esci').onclick=()=>{if(parent!==self&&parent.chiudiFavole)parent.chiudiFavole(lette);else location.href='../'};
+$('torna').onclick=()=>{location.hash='';mostra()};addEventListener('hashchange',mostra);
+let t,W0=innerWidth,H0=innerHeight;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(innerWidth!=W0||innerHeight!=H0){W0=innerWidth;H0=innerHeight;if(pf)apri()}},250)});
+mostra();
+}</script></body></html>
