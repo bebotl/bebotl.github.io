@@ -20,11 +20,26 @@ main{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #scelta button{width:auto;height:72px;padding:4px 8px;display:flex;gap:10px;align-items:center;justify-content:center;font:400 21px/1.1 "IM Fell English",Georgia,serif}
 #scaffale{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:26px 16px 40px;touch-action:pan-y}
 #scaffale header{text-align:center;max-width:640px;margin:0 auto 20px}#scaffale header h1{margin:0;font-weight:400;font-size:clamp(34px,8vw,52px);line-height:1.02;color:#e7be62}#scaffale header p{margin:6px 0 0;font-style:italic;font-size:18px}
-#libri{max-width:1080px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));column-gap:0}
-#libri a{display:block;padding:14px 12px 0;text-decoration:none;color:inherit;border-bottom:13px solid #6b3819;box-shadow:0 5px 0 #2a1408,inset 0 -12px 14px -8px rgba(0,0,0,.55);margin-bottom:22px}
-#libri a:focus-visible{outline:3px solid #e7be62;outline-offset:-3px}
-#libri a>span{position:relative;display:block;aspect-ratio:.655;box-shadow:5px 0 0 -2px #e9d3a2,7px 3px 9px rgba(0,0,0,.55);border-radius:3px 6px 6px 3px}
-#libri .cuoio b,#libri .cuoio p{display:none}
+.libri{max-width:1080px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));column-gap:0}
+.libri a{display:block;padding:14px 12px 0;text-decoration:none;color:inherit;border-bottom:13px solid #6b3819;box-shadow:0 5px 0 #2a1408,inset 0 -12px 14px -8px rgba(0,0,0,.55);margin-bottom:22px}
+.libri a:focus-visible{outline:3px solid #e7be62;outline-offset:-3px}
+.libri a>span{position:relative;display:block;aspect-ratio:.655;box-shadow:5px 0 0 -2px #e9d3a2,7px 3px 9px rgba(0,0,0,.55);border-radius:3px 6px 6px 3px}
+.libri .cuoio b,.libri .cuoio p{display:none}
+.libri a.chiuso .in{filter:brightness(.5) saturate(.55)}
+.libri a.chiuso .lucc{position:absolute;left:50%;top:55%;width:44%;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));overflow:visible}
+#scaffale h2.fila{max-width:1080px;margin:6px auto 2px;padding:0 12px;font-weight:400;font-size:26px;color:#e7be62}
+#scaffale.vinto .libri a.apribile .in{filter:brightness(.78)}
+#scaffale.vinto .libri a.apribile>span{outline:3px solid #ffd977;outline-offset:3px;animation:chiama 1.3s ease-in-out infinite alternate}
+.libri a.apre .in{filter:none!important;transition:filter .7s}
+.libri a.apre .arco{transform-box:fill-box;transform-origin:12% 100%;transform:rotate(-38deg);transition:transform .3s}
+.libri a.apre .lucc{top:130%;opacity:0;transition:top .7s .35s ease-in,opacity .5s .55s}
+#avviso{max-width:640px;margin:0 auto 20px;padding:12px 16px;border:2px solid #e7be62;border-radius:14px;background:#4a2410;text-align:center;font-size:22px;line-height:1.2}
+#cartello{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:16px;background:rgba(18,8,2,.72)}
+#cartello>div{width:min(380px,100%);padding:20px 18px;border:2px solid #6b3819;border-radius:16px;background:#f3e6c4;color:#3b2412;text-align:center}
+#cartello p{margin:0 0 16px;font-size:23px;line-height:1.2}
+#cartello nav{display:grid;gap:10px}
+#cartello button{width:100%;height:56px;font:400 21px/1.1 "IM Fell English",Georgia,serif;background:#fff6dc}
+#cartello button.si{background:#6b3819;color:#fff1cc}
 #scena{display:grid;place-items:center;overflow:hidden;touch-action:none}
 #libro{border-radius:6px 12px 12px 6px;background:#3a1c0b;box-shadow:0 0 0 6px #4a2511,0 0 0 7px #2a1408,0 16px 34px 6px rgba(0,0,0,.55)}
 #libro.due{border-radius:12px}
@@ -67,6 +82,7 @@ button:focus-visible{outline:3px solid #e7be62;outline-offset:3px}
 .corre{animation:corre .42s ease-in-out infinite alternate}
 .occhi{transform-origin:50% 50%;animation:occ 4.5s infinite}
 }
+@keyframes chiama{from{box-shadow:0 0 4px 0 rgba(255,217,119,.3)}to{box-shadow:0 0 20px 7px rgba(255,217,119,.75)}}
 @keyframes dond{from{transform:rotate(-2deg)}to{transform:rotate(2.5deg)}}
 @keyframes pas{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
 @keyframes resp{to{transform:scale(1.02,1.07)}}
@@ -78,7 +94,8 @@ button:focus-visible{outline:3px solid #e7be62;outline-offset:3px}
 @media(max-height:560px){#robo{width:54px;height:64px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="m" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#c3cad6"/><stop offset="1" stop-color="#66708a"/></radialGradient><radialGradient id="mr" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#e0a077"/><stop offset="1" stop-color="#8a4a28"/></radialGradient></defs></svg>
-<div id="scaffale"><button id="esci" type="button">Torna da BeBotl</button><header><h1>Le favole di BeBotl</h1><p>Trenta libretti da leggere o da ascoltare. Tocca una copertina.</p></header><nav id="libri" aria-label="Le favole"></nav></div>
+<div id="scaffale"><button id="esci" type="button">Torna da BeBotl</button><header><h1>Le favole di BeBotl</h1><p id="sotto"></p></header><p id="avviso" role="status" hidden></p><h2 class="fila" id="tit-libri">I tuoi libri</h2><nav id="libri" class="libri" aria-labelledby="tit-libri"></nav><h2 class="fila" id="tit-chiusi">Ancora chiusi</h2><nav id="chiusi" class="libri" aria-labelledby="tit-chiusi"></nav></div>
+<div id="cartello" hidden role="dialog" aria-modal="true" aria-labelledby="c-testo"><div><p id="c-testo"></p><nav id="c-tasti"></nav></div></div>
 <main hidden><div id="sopra"><button id="torna" type="button">Tutte le favole</button><button id="voce" type="button" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8.5q3 3.5 0 7M18.5 5.5q6 6.5 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Leggi tu</span></button></div><div id="scena"><div id="libro"></div></div>
 <footer><div id="scelta" role="group" aria-label="Chi legge?"><button id="leggoio" type="button"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M15 6Q9 1 2 3v18q7-2 13 3 6-5 13-3V3q-7-2-13 3zM15 6v18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>Leggo io</button><button id="leggitu" type="button"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8.5q3 3.5 0 7M18.5 5.5q6 6.5 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Leggi tu</button></div><svg id="robo" viewBox="0 0 110 130" role="img" aria-label="BeBotl racconta">
 <path d="M55 28V16" stroke="#8791a6" stroke-width="4"/><circle cx="55" cy="9" r="7" fill="none" stroke="#e0302a" stroke-width="3.5"/>
@@ -155,12 +172,37 @@ const muovi=e=>{e.stopPropagation();e.preventDefault();if(!giu||e.touches.length
 const su=e=>{e.stopPropagation();if(!giu||e.touches.length)return;const x=e.changedTouches[0],r=libro.getBoundingClientRect(),d=giu[3];
 if(e.type=='touchcancel')giu[3]=0;if(piega)F.stopMove();else if(e.type=='touchend'&&Math.hypot(x.clientX-giu[0],x.clientY-giu[1])<12)x.clientX>r.left+r.width/2?pf.flipNext('bottom'):indietro();giu=null;piega=false};
 scena.addEventListener('touchstart',giuDito,{capture:true,passive:false});scena.addEventListener('touchmove',muovi,{capture:true,passive:false});scena.addEventListener('touchend',su,{capture:true});scena.addEventListener('touchcancel',su,{capture:true});
-// lo scaffale: ogni favola ha il suo indirizzo, #favola-1 ... #favola-30
-$('libri').innerHTML=TESTI.map((f,n)=>`<a href="#favola-${n+1}" aria-label="${f.t}"><span>${copertina(n)}</span></a>`).join('');
+// lo scaffale: ogni favola ha il suo indirizzo, #favola-1 ... #favola-30.
+// I libri si aprono giocando (BEDO 26/12/2026): quali sono aperti e quanti se ne possono scegliere lo dice l'app (statoFavole, apriLibroVinto in ../index.html).
+// Se la pagina e' aperta da sola, fuori dall'app, sono tutti aperti.
+// Una fiaba lunga ha un libretto per capitolo, uno dopo l'altro in TESTI, con cap:{s:"Pollicina",n:1,di:5}: si aprono in ordine.
+const app=(()=>{try{return parent!==self&&parent.statoFavole?parent:null}catch(e){return null}})();
+const stato=()=>app?app.statoFavole():{aperti:TESTI.map((_,i)=>i+1),premi:0};
+const eAperto=n=>stato().aperti.includes(n+1),capPrima=n=>TESTI[n].cap&&TESTI[n].cap.n>1&&!eAperto(n-1);
+const LUCC=`<svg class="lucc" viewBox="0 0 60 72" aria-hidden="true"><path class="arco" d="M15 34V21a15 15 0 0 1 30 0v13" fill="none" stroke="#d9dde6" stroke-width="7" stroke-linecap="round"/><rect x="5" y="31" width="50" height="38" rx="8" fill="${O}" stroke="#6b3a1a" stroke-width="2.5"/><path d="M12 38H48" stroke="#fff3c9" stroke-width="3" stroke-linecap="round" opacity=".8"/><circle cx="30" cy="48" r="5" fill="#4a2410"/><path d="M30 49v10" stroke="#4a2410" stroke-width="5" stroke-linecap="round"/></svg>`;
+const nomeLibro=n=>{const f=TESTI[n];return f.cap?`${f.t}, capitolo ${f.cap.n}`:f.t};
+const riempi=()=>{const S=stato(),A=[],C=[];TESTI.forEach((f,n)=>(S.aperti.includes(n+1)?A:C).push(n));
+$('libri').innerHTML=A.map(n=>`<a href="#favola-${n+1}" aria-label="${nomeLibro(n)}"><span>${copertina(n)}</span></a>`).join('');
+$('chiusi').innerHTML=C.map(n=>`<a href="#favola-${n+1}" data-n="${n}" class="chiuso${capPrima(n)?'':' apribile'}" aria-label="${nomeLibro(n)}, ancora chiuso"><span>${copertina(n)}${LUCC}</span></a>`).join('');
+$('tit-libri').hidden=$('tit-chiusi').hidden=$('chiusi').hidden=!C.length;
+$('sotto').textContent=C.length?`Hai ${A.length} libri aperti su ${TESTI.length}. Ogni gioco vinto ne apre uno nuovo.`:'Tocca una copertina, per leggere o per ascoltare.';
+const v=C.length?S.premi:0;// con un libro da scegliere i chiusi vanno in cima
+$('avviso').after(...(v?['tit-chiusi','chiusi','tit-libri','libri']:['tit-libri','libri','tit-chiusi','chiusi']).map($));$('scaffale').classList.toggle('vinto',v>0);$('avviso').hidden=!v;$('avviso').textContent=v>1?`Hai vinto ${v} favole! Scegli i libri da aprire.`:v?'Hai vinto una favola! Scegli il libro da aprire.':''};
+// il cartello: una frase e i suoi bottoni; ogni bottone fa quello che dice
+const cartello=(t,tasti)=>{$('c-testo').textContent=t;$('c-tasti').replaceChildren(...tasti.map(([x,f],i)=>{const b=document.createElement('button');b.type='button';b.textContent=x;if(!i)b.className='si';b.onclick=()=>{$('cartello').hidden=true;if(f)f()};return b}));$('cartello').hidden=false;$('c-tasti').firstChild.focus({preventScroll:true})};
+$('cartello').onclick=e=>{if(e.target==$('cartello'))$('cartello').hidden=true};
+const scatto=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const t=ac.currentTime;[[0,523],[.14,659],[.28,784],[.42,1047]].forEach(([d,f])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.14,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.4);o.connect(g);g.connect(ac.destination);o.start(t+d);o.stop(t+d+.42)})}catch(e){}};
+let aprendo=false;
+const apriVinto=a=>{const n=+a.dataset.n;if(aprendo||!app.apriLibroVinto(n+1))return;aprendo=true;scatto();$('scaffale').classList.remove('vinto');a.classList.add('apre');setTimeout(()=>{aprendo=false;location.hash='favola-'+(n+1)},1250)};
+const gioca=che=>app.chiudiFavole(false,che);
+$('chiusi').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if(aprendo)return;const n=+a.dataset.n;
+if(capPrima(n))cartello(`Prima si apre il capitolo ${TESTI[n].cap.n-1}!`,[['Va bene']]);
+else if(stato().premi>0)cartello(`Apro «${nomeLibro(n)}»?`,[['Sì, questo!',()=>apriVinto(a)],['Ne scelgo un altro']]);
+else cartello('Questo libro è ancora chiuso. Vinci e lo apri tu!',[['Faccio un gioco',()=>gioca('gioco')],['Faccio un esame',()=>gioca('esame')],['Dopo']])};
 const main=document.querySelector('main'),scaffale=$('scaffale');
-const mostra=()=>{const n=+(location.hash.match(/^#favola-(\d+)$/)||[])[1]-1,c=n>=0&&n<TESTI.length;main.hidden=!c;scaffale.hidden=c;smetti();if(c){lette=true;try{const l=JSON.parse(localStorage.getItem('bebo-favole'))||[];if(!l.includes(n+1))localStorage.setItem('bebo-favole',JSON.stringify([...l,n+1]))}catch(e){try{localStorage.setItem('bebo-favole',JSON.stringify([n+1]))}catch(e){}}favola=n;qui=0;torna=false;mostraScelta(true);document.title=TESTI[n].t;apri()}else{document.title='Le favole di BeBotl';if(pf){try{pf.destroy()}catch(e){}pf=null}}};
-let lette=false;$('esci').onclick=()=>{if(parent!==self&&parent.chiudiFavole)parent.chiudiFavole(lette);else location.href='../'};
+const mostra=()=>{const n=+(location.hash.match(/^#favola-(\d+)$/)||[])[1]-1,c=n>=0&&n<TESTI.length&&eAperto(n);$('cartello').hidden=true;main.hidden=!c;scaffale.hidden=c;smetti();if(c){lette=true;try{const l=JSON.parse(localStorage.getItem('bebo-favole'))||[];if(!l.includes(n+1))localStorage.setItem('bebo-favole',JSON.stringify([...l,n+1]))}catch(e){try{localStorage.setItem('bebo-favole',JSON.stringify([n+1]))}catch(e){}}favola=n;qui=0;torna=false;mostraScelta(true);document.title=TESTI[n].t;apri()}else{riempi();document.title='Le favole di BeBotl';if(pf){try{pf.destroy()}catch(e){}pf=null}}};
+let lette=false;$('esci').onclick=()=>{if(app)app.chiudiFavole(lette);else location.href='../'};
 $('torna').onclick=()=>{location.hash='';mostra()};addEventListener('hashchange',mostra);
 let t,W0=innerWidth,H0=innerHeight;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(innerWidth!=W0||innerHeight!=H0){W0=innerWidth;H0=innerHeight;if(pf)apri()}},250)});
-mostra();
+mostra();if(stato().premi>0&&!scaffale.hidden)setTimeout(()=>$('avviso').scrollIntoView({block:'start'}));
 }</script></body></html>

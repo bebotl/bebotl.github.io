@@ -575,7 +575,7 @@ document.getElementById("r-bidoni").addEventListener("click",ev=>{const b=ev.tar
   if(b.dataset.b===r[2]){b.className="ok";RC.ok++;P.pianeta=lim((P.pianeta??60)+3);umore("festa",1.5);frase(pick(["Quema! Giusto!","Ahuiyac! Il pianeta ringrazia!","Cualli-cualli!"]),true);rInfo.textContent="Giusto! "+r[3]}
   else{b.className="no";document.querySelector(`#r-bidoni button[data-b="${r[2]}"]`).className="ok";umore("pensa",1.5);fumetto("Quasi! Va "+NEL[r[2]]+"!",2.5);B.parla=6;rInfo.textContent=r[3]}
   rPunti.textContent="Rifiuto "+RC.n+" di 6 · giusti: "+RC.ok;disegnaBarre();setTimeout(()=>{if(!riciEl.hidden)nuovoRifiuto()},Math.max(4500,tempoLettura(r[3],0)*1000))});
-function fineRiciclo(){B.prossima=Date.now()+8000;const n=RC.ok;riciEl.hidden=true;RC=null;if(n>(P.recordRiciclo||0))P.recordRiciclo=n;fatto("riciclo");salva();umore(n>=5?"festa":n>=3?"felice":"normale",3);
+function fineRiciclo(){B.prossima=Date.now()+8000;const n=RC.ok;riciEl.hidden=true;RC=null;if(n>(P.recordRiciclo||0))P.recordRiciclo=n;fatto("riciclo");if(n>=4)vinciFavola();salva();umore(n>=5?"festa":n>=3?"felice":"normale",3);
   frase((n>=5?"Ahuiyac! Il pianeta è fiero di te! ":n>=3?"Cualli! ":"Tlein? Riproviamo! ")+n+(n===1?" giusto":" giusti")+" su 6!",true)}
 document.getElementById("r-chiudi").addEventListener("click",()=>{riciEl.hidden=true;RC=null;B.prossima=Date.now()+5000});
 /* "Dove lo butto?": risposta veloce dentro "Fagli una domanda" */
@@ -644,6 +644,7 @@ function sceltaRisposta(l){const has=(...w)=>w.some(x=>new RegExp("(^|[^a-zà-ù
   if(has("giochi(?![a-z])","giochiamo","giocare","gioco(?![a-z])","partita"))return S(()=>gioca());
   if(has("piroetta"))return S(()=>mossa("piroetta"));
   if(has("balliamo"))return S(()=>ballo());
+  if(has("scegliamo il libro"))return S(()=>apriFavole());
   if(has("racconto una favola"))return S(()=>apriFavole(prossimaFavola()));
   if(has("ti è piaciuta"))return S(ok("Evviva! Dopo te ne racconto un'altra!"),no("Uffa! La prossima sarà più buffa!"));
   if(has("spaventato"))return["Sì!",ok("Ih ih! Scusa!","Era uno scherzo!"),"Per niente!",no("Sei coraggioso!","Uffa, non ci sono riuscito!")];
@@ -840,6 +841,7 @@ function disegnaGioco(g){const now=Date.now(),q=now-g.pross>0;
     c.fillStyle="#fff";c.strokeStyle="#0F2238";c.lineWidth=4;c.font="800 17px Nunito,sans-serif";c.textAlign="center";const tx=g.fase==="tocca"?"Tocca a te!":"Guarda…";c.strokeText(tx,W/2,y+r+38);c.fillText(tx,W/2,y+r+38);c.textAlign="start"}}
 function fineGioco(){const g=B.gioco,n=g.punti,d=g.d;B.gioco=null;P.allegria=lim(P.allegria+Math.min(45,8+n*3));P.energia=lim(P.energia-8);P.pancia=lim(P.pancia-4);
   const ch=g.tipo==="stelle"?"record":"rec_"+g.tipo,rec=n>(P[ch]||0);if(rec)P[ch]=n;umore(n>=5?"festa":"felice",4);frase((n>=5?"Goltl! ":"Ahuiyac! ")+(n===0?(B.riprova=()=>avviaGioco(g.tipo),"Riproviamo?"):g.tipo==="cucu"?"Mi hai trovato "+n+(n===1?" volta!":" volte!"):n+" "+(n===1?d.uno:d.piu)+"!")+(rec&&n>0?" Record!":""),true);statoEl.textContent="La prossima volta un gioco nuovo!";fatto("gioca");
+  if(n>=(g.tipo==="colori"?4:g.tipo==="cucu"?3:5))vinciFavola();
   P.ultimo=g.tipo;if(VELOCI.includes(g.tipo))P.veloci=[...(P.veloci||[]),Date.now()];
   if(CALMI.includes(g.tipo)&&n>=(g.tipo==="colori"?4:3)){P.veloci=[];const o=calmaOggi();if(o.n<3){o.n++;P.bulloni++;setTimeout(()=>{toast("Hai guardato con attenzione: +1 bullone 🔩");disegnaMissione()},4600)}}
   disegnaBarre();salva()}
@@ -1054,7 +1056,7 @@ kRisp.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)re
   kPunti.textContent="Conto "+KC.n+" di 5 · giusti: "+KC.ok;setTimeout(()=>{if(!calcEl.hidden&&KC===io)nuovoConto()},KC.err>1?5500:2200)});
 function fineCalcoli(){B.prossima=Date.now()+8000;const n=KC.ok,c0="recordCalc"+KC.l,rec=n>(P[c0]||0);if(rec)P[c0]=n;calcEl.hidden=true;KC=null;P.allegria=lim(P.allegria+4+n);disegnaBarre();salva();
   if(n>=4){umore("festa",4);for(let i=0;i<50;i++)B.coriandoli.push({x:B.x+(Math.random()-.5)*60,y:-Math.random()*60,vx:(Math.random()-.5)*1.5,vy:Math.random()*1.5+.5,c:["#FF1744","#FFC107","#2ECC71","#00B0FF","#D500F9","#fff"][i%6]})}else umore("felice",3);
-  fatto("calcoli");frase((n>=4?"Ahuiyac! ":"Tlazohcamati! ")+(n===0?(B.riprova=apriCalcoli,"Riproviamo insieme?"):n+(n===1?" conto giusto":" conti giusti")+" al primo colpo!")+(rec&&n>0?" Record!":""),true)}
+  if(n>=3)vinciFavola();fatto("calcoli");frase((n>=4?"Ahuiyac! ":"Tlazohcamati! ")+(n===0?(B.riprova=apriCalcoli,"Riproviamo insieme?"):n+(n===1?" conto giusto":" conti giusti")+" al primo colpo!")+(rec&&n>0?" Record!":""),true)}
 document.getElementById("k-chiudi").addEventListener("click",()=>{calcEl.hidden=true;KC=null;B.prossima=Date.now()+5000});
 /* ---------- Gioco delle forme (BEDO 21/12/2026): figure piane, solidi, e le forme negli oggetti ---------- */
 const poli=(n,r,g)=>Array.from({length:n},(_,i)=>{const a=g+i*2*Math.PI/n;return(100+r*Math.cos(a)).toFixed(1)+","+(75+r*Math.sin(a)).toFixed(1)}).join(" ");
@@ -1088,7 +1090,7 @@ fRisp.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)re
   else{b.classList.add("no");FO.err++;umore("pensa",1.6);if(FO.err<2){fumetto("Quasi! Guardala bene e riprova.",2.5);fNota.textContent="Quasi! Guardala bene e riprova.";B.parla=6;return}FO.fatto=true;fRisp.querySelectorAll("button").forEach(x=>{if(x.dataset.f===FO.nome)x.classList.add("ok")});fumetto("Era questa: "+FO.nome+"!",3);B.parla=8}
   if(FO.l===2)fFig.innerHTML=FO.gr[FO.nome][0];fNota.textContent=(FO.err<2?"Giusto! ":"Era questa: "+FO.nome+". ")+sp;fPunti.textContent="Forma "+FO.n+" di 5 · giuste: "+FO.ok;setTimeout(()=>{if(!formeEl.hidden&&FO===io)nuovaForma()},Math.max(3800,tempoLettura(sp,0)*1000))});
 function fineForme(){B.prossima=Date.now()+8000;const n=FO.ok,c0="recordForme"+FO.l,rec=n>(P[c0]||0);if(rec)P[c0]=n;formeEl.hidden=true;FO=null;P.allegria=lim(P.allegria+4+n);disegnaBarre();salva();umore(n>=4?"festa":"felice",4);
-  fatto("forme");frase((n>=4?"Ahuiyac! ":"Tlazohcamati! ")+(n===0?(B.riprova=apriForme,"Riproviamo insieme?"):n+(n===1?" forma giusta":" forme giuste")+" al primo colpo!")+(rec&&n>0?" Record!":""),true)}
+  if(n>=3)vinciFavola();fatto("forme");frase((n>=4?"Ahuiyac! ":"Tlazohcamati! ")+(n===0?(B.riprova=apriForme,"Riproviamo insieme?"):n+(n===1?" forma giusta":" forme giuste")+" al primo colpo!")+(rec&&n>0?" Record!":""),true)}
 document.getElementById("f-chiudi").addEventListener("click",()=>{formeEl.hidden=true;FO=null;B.prossima=Date.now()+5000});
 /* ---------- Parole in inglese (BEDO 21/12/2026: prima chiedeva le parole dell'Aztlan (prima ocramese), ma e' una lingua inventata e poteva confondere i bambini) ---------- */
 const quizEl=document.getElementById("quiz"),qParola=document.getElementById("q-parola"),qRisp=document.getElementById("q-risposte"),qPunti=document.getElementById("q-punti");
@@ -1114,7 +1116,7 @@ qRisp.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)re
   qFig.textContent=p[2];qAiuto.textContent=p[1]+" vuol dire "+p[0]+".";setTimeout(()=>inInglese(p[1]),700);qPunti.textContent="Parola "+Q.n+" di 5 · giuste: "+Q.ok;setTimeout(()=>{if(!quizEl.hidden&&Q===io)nuovaParola()},3800)});
 function fineQuiz(){B.prossima=Date.now()+8000;const n=Q.ok,c0="recordInglese"+Q.l,rec=n>(P[c0]||0);if(rec)P[c0]=n;quizEl.hidden=true;Q=null;P.allegria=lim(P.allegria+4+n);disegnaBarre();salva();umore(n>=4?"festa":"felice",4);
   if(n>=4)for(let i=0;i<50;i++)B.coriandoli.push({x:B.x+(Math.random()-.5)*60,y:-Math.random()*60,vx:(Math.random()-.5)*1.5,vy:Math.random()*1.5+.5,c:["#FF1744","#FFC107","#2ECC71","#00B0FF","#D500F9","#fff"][i%6]});
-  frase((n>=4?"Ahuiyac! ":"Tlazohcamati! ")+(n===0?(B.riprova=apriQuiz,"Riproviamo insieme?"):n+(n===1?" parola giusta":" parole giuste")+" al primo colpo!")+(rec&&n>0?" Record!":""),true);fatto("parole")}
+  frase((n>=4?"Ahuiyac! ":"Tlazohcamati! ")+(n===0?(B.riprova=apriQuiz,"Riproviamo insieme?"):n+(n===1?" parola giusta":" parole giuste")+" al primo colpo!")+(rec&&n>0?" Record!":""),true);fatto("parole");if(n>=3)vinciFavola()}
 document.getElementById("q-chiudi").addEventListener("click",()=>{quizEl.hidden=true;Q=null;B.prossima=Date.now()+5000});
 const MODI_NOTA={tranquillo:"Parla solo quando lo tocchi. Niente proposte, poche lamentele.",normale:"Parla da solo ogni tanto, a voce solo se lo stai usando. Di notte (21:30–8) solo fumetti.",chiacchierone:"Parla e propone spesso, come un amico che non sta mai zitto."};
 function mostraModo(){document.querySelectorAll("#modi button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===modo()));document.getElementById("modonota").textContent=MODI_NOTA[modo()]}
@@ -2221,14 +2223,41 @@ setInterval(()=>{const now=Date.now();if(P.nanna||B.att||B.mossa||B.gioco||B.chi
 /* ---------- BEDO 25/12/2026: le favole (cartella favole/: trenta libri da sfogliare, letti dal bambino o dalla voce).
    BeBotl ne propone una ogni tanto, mai mentre dorme o fa altro; tra le trenta sceglie prima quelle non ancora aperte ---------- */
 const favEl=document.getElementById("favole");
-function prossimaFavola(){let l=[];try{l=JSON.parse(localStorage.getItem("bebo-favole"))||[]}catch(e){}const t=Array.from({length:30},(_,i)=>i+1),n=t.filter(x=>!l.includes(x));return pick(n.length?n:t)}
+/* BEDO 26/12/2026: le favole si aprono giocando. Un gioco vinto o un "esame" superato (calcoli, forme, inglese, differenziata) regala un libro,
+   che il bambino sceglie dallo scaffale. Un libro aperto resta aperto. Tutto sta in P, quindi ogni nome ha i suoi libri:
+   P.favLibri = numeri dei libri aperti, P.favPremi = libri vinti e non ancora scelti.
+   FAV_TOT = quante favole ci sono in favole/testi.js (lo controlla sorgente/prova-lucchetti.js) */
+const FAV_TOT=30,FAV_PRIME=[1,2,3];
+const unici=l=>[...new Set(l)].filter(n=>Number.isInteger(n)&&n>0),letteFavole=()=>{try{const l=JSON.parse(localStorage.getItem("bebo-favole"));return Array.isArray(l)?l:[]}catch(e){return[]}};
+/* chi aveva gia' l'app (fino alla 110 erano tutte aperte) tiene i libri che ha gia' aperto; succede una volta sola, per tutti i nomi */
+{let gia="1";try{gia=localStorage.getItem("bebo-lucchetti")}catch(e){}const base=gia?FAV_PRIME:unici([...FAV_PRIME,...letteFavole()]);
+ if(!Array.isArray(P.favLibri))P.favLibri=base.slice();
+ if(!gia){const pr=leggiProfili();let c=0;for(const n in pr)if(pr[n]&&!Array.isArray(pr[n].favLibri)){pr[n].favLibri=base.slice();c++}if(c)scriviProfili(pr);salva();try{localStorage.setItem("bebo-lucchetti","1")}catch(e){}}}
+const favChiusi=()=>Math.max(0,FAV_TOT-P.favLibri.filter(n=>n<=FAV_TOT).length);
+let favDaDire=(P.favPremi||0)>0,favDaDireDopo=Date.now()+20000;
+function scriviFavBottone(){const n=Math.min(P.favPremi||0,favChiusi()),b=document.getElementById("t-favola");if(b)b.lastChild.textContent=n?"Scegli il libro che hai vinto":"Raccontami una favola"}
+/* da chiamare quando un gioco e' vinto o un esame superato */
+function vinciFavola(){if((P.favPremi||0)>=favChiusi())return;P.favPremi=(P.favPremi||0)+1;favDaDire=true;favDaDireDopo=Date.now()+4500;prossProposta=Math.max(prossProposta,Date.now()+60000);scriviFavBottone();salva()}
+const ESAMI=[()=>apriCalcoli(),()=>apriForme(),()=>apriQuiz(),()=>apriRiciclo()];
+/* le usa la pagina delle favole */
+window.statoFavole=()=>({aperti:P.favLibri.slice(),premi:Math.min(P.favPremi||0,favChiusi())});
+window.apriLibroVinto=n=>{if(!(P.favPremi>0)||!Number.isInteger(n)||n<1||n>FAV_TOT||P.favLibri.includes(n))return false;P.favPremi--;P.favLibri.push(n);favDaDire=false;scriviFavBottone();salva();return true};
+scriviFavBottone();
+function prossimaFavola(){const l=letteFavole(),t=P.favLibri.filter(n=>n<=FAV_TOT),n=t.filter(x=>!l.includes(x));return pick(n.length?n:t)}
 function apriFavole(n){if(FAVOLE||B.gioco||CURA||inStudio())return;sblocca();sveglia();fermaScena();if(P.nanna)nanna(false);chiudiPannello();if(PROP)chiudiProposta(600000);fum.classList.remove("su");B.testo=null;B.prossima=Date.now()+1e9;
   try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}FAVOLE=true;favEl.innerHTML='<iframe title="Le favole di BeBotl" allow="autoplay" src="favole/index.html'+(n?"#favola-"+n:"")+'"></iframe>';favEl.hidden=false}
 /* la chiama la pagina delle favole; lette = ha aperto almeno un libro */
-window.chiudiFavole=lette=>{if(!FAVOLE)return;FAVOLE=false;favEl.hidden=true;favEl.innerHTML="";B.ultimoTocco=Date.now();B.prossima=Date.now()+6000;P.favProssima=Date.now()+2400000;salva();if(lette){umore("felice",3);frase("Cualli-cualli! Che bella favola!",true)}};
+window.chiudiFavole=(lette,poi)=>{if(!FAVOLE)return;FAVOLE=false;favEl.hidden=true;favEl.innerHTML="";B.ultimoTocco=Date.now();B.prossima=Date.now()+6000;P.favProssima=Date.now()+2400000;salva();
+  if(poi){umore("felice",2);setTimeout(()=>{if(B.gioco||dialoghiAperti())return;poi==="esame"?pick(ESAMI)():gioca()},300);return}
+  if(lette){umore("felice",3);frase("Cualli-cualli! Che bella favola!",true)}};
+const favOccupato=()=>P.nanna||B.att||B.mossa||B.gioco||B.chiuso||CURA||PROP||PORTA||VIA||STZ||B.testo||B.preso||B.affranto||TV||inStudio()||dialoghiAperti()||!pannello.hidden||!benvEl.hidden||!trEl.hidden||B.umore!=="normale"||Date.now()-B.ultimoTocco>90000;
+setInterval(()=>{if(!favDaDire||FAVOLE||Date.now()<favDaDireDopo||favOccupato())return;favDaDire=false;if(!(P.favPremi>0))return;proponiCosa("Hai vinto una favola! Scegliamo il libro?",()=>apriFavole())},500);
 setInterval(()=>{const now=Date.now();if(FAVOLE){B.ultimoTocco=now;return}
-  if(P.nanna||B.att||B.mossa||B.gioco||B.chiuso||CURA||PROP||PORTA||VIA||STZ||B.testo||B.preso||B.affranto||TV||inStudio()||dialoghiAperti()||!pannello.hidden||B.umore!=="normale"||modo()==="tranquillo"||now-B.ultimoTocco>90000)return;
-  if(!P.favProssima){P.favProssima=now+360000;return}if(now<P.favProssima)return;P.favProssima=now+(35+Math.random()*25)*60000;salva();proponiCosa("Ti racconto una favola?",()=>apriFavole(prossimaFavola()))},5000);
+  if(favOccupato()||modo()==="tranquillo")return;
+  if(!P.favProssima){P.favProssima=now+360000;return}if(now<P.favProssima)return;P.favProssima=now+(35+Math.random()*25)*60000;salva();
+  /* se ha gia' aperto tutti i suoi libri, una volta su due gli propone di vincerne uno nuovo */
+  if(favChiusi()&&!(P.favPremi>0)&&P.energia>30&&P.favLibri.every(n=>letteFavole().includes(n))&&Math.random()<.5)proponiCosa("Facciamo un gioco e vinciamo una favola nuova?",()=>gioca());
+  else proponiCosa("Ti racconto una favola?",()=>apriFavole(prossimaFavola()))},5000);
 /* ---------- BEDO 23/12/2026: in ogni stanza gli si puo' dire cosa fare (bagno: denti; cucina: cucinare; ...) ---------- */
 const FARE={bagno:[["🪥","Lavati i denti","#26A69A",()=>avviaScena("denti")],["🫧","Fai le bolle di sapone","#42A5F5",()=>avviaScena("bolle")],["🛁","Fai il bagnetto","#5C6BC0",()=>{lava();disegnaBarre()}]],
  cucina:[["🍳","Cucina le frittelle","#EF6C00",()=>avviaScena("cucina")],["🍎","Mangia un frutto","#E53935",()=>avviaScena("caffe")],["🍽️","Dagli da mangiare","#8D6E63",()=>apriMangia()]],
