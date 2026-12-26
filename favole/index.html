@@ -26,6 +26,7 @@ main{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .libri a:focus-visible{outline:3px solid #e7be62;outline-offset:-3px}
 .libri a>span{position:relative;display:block;aspect-ratio:.655;box-shadow:5px 0 0 -2px #e9d3a2,7px 3px 9px rgba(0,0,0,.55);border-radius:3px 6px 6px 3px}
 .libri .cuoio b,.libri .cuoio p{display:none}
+.libri em{position:absolute;left:12%;right:4%;bottom:9%;text-align:center;font-size:17px;color:#e7be62}
 .libri a.chiuso .in{filter:brightness(.5) saturate(.55)}
 .libri a.chiuso .lucc{position:absolute;left:50%;top:55%;width:44%;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));overflow:visible}
 #scaffale h2.fila{max-width:1080px;margin:6px auto 2px;padding:0 12px;font-weight:400;font-size:26px;color:#e7be62}
@@ -187,9 +188,10 @@ const stato=()=>app?app.statoFavole():{aperti:TESTI.map((_,i)=>i+1),premi:0,via:
 const eAperto=n=>{const S=stato();return S.aperti.includes(n+1)&&!S.via.includes(n+1)},capPrima=n=>TESTI[n].cap&&TESTI[n].cap.n>1&&!eAperto(n-1);
 const LUCC=`<svg class="lucc" viewBox="0 0 60 72" aria-hidden="true"><path class="arco" d="M15 34V21a15 15 0 0 1 30 0v13" fill="none" stroke="#d9dde6" stroke-width="7" stroke-linecap="round"/><rect x="5" y="31" width="50" height="38" rx="8" fill="${O}" stroke="#6b3a1a" stroke-width="2.5"/><path d="M12 38H48" stroke="#fff3c9" stroke-width="3" stroke-linecap="round" opacity=".8"/><circle cx="30" cy="48" r="5" fill="#4a2410"/><path d="M30 49v10" stroke="#4a2410" stroke-width="5" stroke-linecap="round"/></svg>`;
 const nomeLibro=n=>{const f=TESTI[n];return f.cap?`${f.t}, capitolo ${f.cap.n}`:f.t};
+const capitolo=n=>TESTI[n].cap?`<em>Capitolo ${TESTI[n].cap.n}</em>`:'';
 const riempi=()=>{const S=stato(),A=[],C=[];TESTI.forEach((f,n)=>{if(!S.via.includes(n+1))(S.aperti.includes(n+1)?A:C).push(n)});
-$('libri').innerHTML=A.map(n=>`<a href="#favola-${n+1}" aria-label="${nomeLibro(n)}"><span>${copertina(n)}</span></a>`).join('');
-$('chiusi').innerHTML=C.map(n=>`<a href="#favola-${n+1}" data-n="${n}" class="chiuso${capPrima(n)?'':' apribile'}" aria-label="${nomeLibro(n)}, ancora chiuso"><span>${copertina(n)}${LUCC}</span></a>`).join('');
+$('libri').innerHTML=A.map(n=>`<a href="#favola-${n+1}" aria-label="${nomeLibro(n)}"><span>${copertina(n)}${capitolo(n)}</span></a>`).join('');
+$('chiusi').innerHTML=C.map(n=>`<a href="#favola-${n+1}" data-n="${n}" class="chiuso${capPrima(n)?'':' apribile'}" aria-label="${nomeLibro(n)}, ancora chiuso"><span>${copertina(n)}${capitolo(n)}${LUCC}</span></a>`).join('');
 $('tit-libri').hidden=$('tit-chiusi').hidden=$('chiusi').hidden=!C.length;
 $('sotto').textContent=C.length?`Hai ${A.length} libri aperti su ${A.length+C.length}. Ogni gioco vinto ne apre uno nuovo.`:'Tocca una copertina, per leggere o per ascoltare.';
 const v=C.length?S.premi:0;// con un libro da scegliere i chiusi vanno in cima

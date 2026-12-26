@@ -77,11 +77,33 @@ function copertina(){aperto=false;libro.style.background="";if(pf){try{pf.destro
 function apri(da){aperto=true;libro.style.background="";if(pf){try{pf.destroy()}catch(e){}pf=null}const due=doppio();doppioOra=due;const H=Math.max(200,scena.clientHeight-16),Wd=Math.max(150,scena.clientWidth-24);let w=Math.min(due?Wd/2:Wd,H*740/1242);w=Math.floor(w);const h=Math.floor(w*1242/740);
   libro.innerHTML="";libro.style.height=h+"px";libro.style.width=(due?2*w:w)+"px";const el=document.createElement("div");libro.appendChild(el);
   pf=new St.PageFlip(el,{width:w,height:h,size:"fixed",flippingTime:1500,usePortrait:!due,showCover:false,maxShadowOpacity:.65,drawShadow:true,mobileScrollSupport:true,swipeDistance:25,startPage:da||0,autoSize:true,showPageCorners:true});
-  pf.on("flip",()=>{etichetta();piano()});pf.on("changeState",e=>{if(e.data==="flipping")fruscio()});pf.loadFromImages(IMGS);setTimeout(etichetta,50)}
+  let ora=da||0;const segna=()=>{const p=pf.getCurrentPageIndex();etichetta();if(p!==ora){ora=p;piano()}};
+  pf.on("flip",()=>{if(!torna)segna()});pf.on("changeState",e=>{if(e.data==="flipping")fruscio();if(e.data==="read"&&torna){torna=false;setTimeout(()=>{if(pf)segna()})}});pf.loadFromImages(IMGS);
+  torna=piega=false;giu=null;F=pf.getFlipController();
+  // basta tirare un poco la pagina, poi si gira da sola (di suo la libreria vuole che il dito arrivi al bordo)
+  F.stopMove=function(){if(!this.calc)return;const b=this.getBoundsRect(),w=b.pageWidth,soglia=giu&&Date.now()-giu.t<350?18:w*.15;if(torna){chiudi(!!giu&&giu.d>soglia);return}
+    const p=this.calc.getPosition(),gira=giu?(this.calc.getDirection()?giu.d:-giu.d)>soglia:p.x<w*.8;this.animateFlippingTo(p,{x:gira?-w:w,y:this.calc.getCorner()==="bottom"?b.height:0},gira)};
+  // il verso lo decide il dito: verso destra si torna indietro, verso sinistra si va avanti, da qualunque punto si parta
+  const verso=F.getDirectionByPoint;F.getDirectionByPoint=function(q){return torna?0:pf.getState()==="user_fold"&&giu&&giu.d?+(giu.d>0):verso.call(this,q)};setTimeout(etichetta,50)}
+/* 26/12/2026: la pagina segue il dito anche se si trascina piano (prima, tirandola piano in avanti, il libro tornava indietro). Stesso metodo di favole/index.html.
+   Col telefono dritto tornare indietro e' lo stesso giro di carta dell'andata, al contrario: sotto si mette la pagina di prima e il foglio si riadagia verso destra. */
+let F=null,torna=false,giu=null,piega=false;
+const posa=v=>{const b=F.getBoundsRect(),w=b.pageWidth,x=Math.max(-w+3,Math.min(w-3,v));F.fold({x:x+b.left+b.width/2,y:b.top+b.height*(1-.16*Math.sin(Math.PI*(x+w)/(2*w)))-2})};
+const inizia=()=>{const p=pf.getCurrentPageIndex();if(p<1||pf.getState()!=="read")return false;torna=true;pf.turnToPage(p-1);posa(-1e4);return true};
+const chiudi=si=>{const b=F.getBoundsRect(),w=b.pageWidth;F.animateFlippingTo(F.calc.getPosition(),si?{x:w-3,y:b.height-3}:{x:-w,y:b.height},!si)};
+const indietro=()=>{if(pf.getOrientation()==="landscape")pf.flipPrev("bottom");else if(inizia()){F.setState("flipping");chiudi(true)}};
+{const opz={capture:true,passive:false};
+scena.addEventListener("touchstart",e=>{if(!pf)return;e.stopPropagation();e.preventDefault();if(e.touches.length>1)return;if(pf.getState()==="flipping")pf.getRender().finishAnimation();const x=e.touches[0];piega=false;giu={x:x.clientX,y:x.clientY,t:Date.now(),d:0}},opz);
+scena.addEventListener("touchmove",e=>{if(!pf)return;e.stopPropagation();e.preventDefault();if(!giu||e.touches.length>1)return;const x=e.touches[0],d=giu.d=x.clientX-giu.x,due=pf.getOrientation()==="landscape",p=pf.getCurrentPageIndex();
+  if(!piega&&Math.abs(d)>7&&pf.getState()!=="flipping")piega=d>0?(due?p>0:inizia()):p<N-(due?2:1);
+  if(piega){if(torna)posa(-F.getBoundsRect().pageWidth+2*Math.max(0,d));else F.fold(pf.getUI().getMousePos(x.clientX,x.clientY))}},opz);
+const su=e=>{if(!pf)return;e.stopPropagation();if(!giu||e.touches.length)return;const x=e.changedTouches[0],b=libro.getBoundingClientRect();
+  if(e.type==="touchcancel")giu.d=0;if(piega)F.stopMove();else if(e.type==="touchend"&&Math.hypot(x.clientX-giu.x,x.clientY-giu.y)<12)x.clientX>b.left+b.width/2?pf.flipNext("bottom"):indietro();giu=null;piega=false};
+scena.addEventListener("touchend",su,{capture:true});scena.addEventListener("touchcancel",su,{capture:true})}
 /* BEDO 25/12/2026: chi sfoglia di corsa viene invitato a fermarsi e guardare */
 let giri=[],pianoT=0;const sott=document.querySelector("header p"),sott0=sott.textContent;
 function piano(){const t=Date.now();if(giri.length&&t-giri[giri.length-1]<600)return;giri=giri.filter(x=>t-x<9000);giri.push(t);if(giri.length<4||t-pianoT<40000)return;pianoT=t;giri=[];sott.textContent="Piano, piano… fermati su una pagina e guarda bene le figure.";sott.style.color="var(--oro)";setTimeout(()=>{sott.textContent=sott0;sott.style.color=""},6000)}
-prima.onclick=()=>{if(!aperto)return;if(pf.getCurrentPageIndex()<=0){copertina();return}pf.flipPrev("top")};
+prima.onclick=()=>{if(!aperto)return;if(pf.getCurrentPageIndex()<=0){copertina();return}indietro()};
 dopo.onclick=()=>{if(!aperto){apri(0);return}pf.flipNext("top")};
 addEventListener("keydown",e=>{if(e.key==="ArrowRight")dopo.click();else if(e.key==="ArrowLeft")prima.click()});
 let rt=null;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!aperto){copertina();return}if(doppio()!==doppioOra||true)apri(pf?pf.getCurrentPageIndex():pagina)},250)});

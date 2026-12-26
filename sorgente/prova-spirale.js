@@ -1,0 +1,20 @@
+// "La spirale del vento": la pagina segue il dito a ogni velocita', avanti e indietro, sul telefono dritto e coricato
+const {chromium}=require(process.env.PW||'/opt/node-tools/node_modules/playwright');const http=require('http'),fs=require('fs'),path=require('path');
+const D=process.env.SITO||path.join(__dirname,'..'),T={'.html':'text/html','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2'};
+const srv=http.createServer((q,r)=>{let f=path.join(D,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'Content-Type':T[path.extname(f)]||'text/plain'});r.end(e?'':b)})}).listen(8943);
+let no=0;const FOTO=process.env.FOTO;
+const prova=async(nome,vista)=>{const b=await chromium.launch(),c=await b.newContext({viewport:vista,hasTouch:true,isMobile:true,serviceWorkers:'block'}),p=await c.newPage(),err=[];p.on('pageerror',e=>err.push(e.message));
+  await p.goto('http://localhost:8943/libro/');await p.waitForTimeout(1000);const cd=await c.newCDPSession(p),due=vista.width>vista.height,passo=due?2:1,W=vista.width,y=vista.height*.55;let att=1;
+  const tocco=(t,...q)=>cd.send('Input.dispatchTouchEvent',{type:t,touchPoints:q.map(([x,y])=>({x,y}))}),num=async()=>+((await p.textContent('#num')).match(/\d+/)||[0])[0];
+  const ok=async(n,k)=>{att+=k*passo;const v=await num(),si=v===att;if(!si){no++;att=v}console.log(si?'ok  ':'NO  ',nome,n,'pagina',v)};
+  const dito=async(a,z,N,ms,arco=0,fine='touchEnd',foto)=>{await tocco('touchStart',[a*W,y]);for(let i=1;i<=N;i++){await tocco('touchMove',[(a+(z-a)*i/N)*W,y-arco*Math.sin(Math.PI*i/N/2)]);await p.waitForTimeout(ms);if(foto&&FOTO&&i===Math.ceil(N/2))await p.screenshot({path:FOTO+'/'+nome+foto+'.jpg',type:'jpeg'})}await tocco(fine);await p.waitForTimeout(1900)};
+  await p.click('#dopo');await p.waitForTimeout(600);await ok('aperto',0);
+  await dito(.85,.2,12,60,0,'touchEnd','-avanti');await ok('avanti piano',1);await dito(.85,.4,20,50);await ok('avanti pianissimo',1);await dito(.8,.35,4,15);await ok('avanti veloce',1);await dito(.85,.4,8,20,90);await ok('avanti ad arco',1);
+  await dito(.15,.8,12,60,0,'touchEnd','-indietro');await ok('indietro piano',-1);await dito(.2,.7,4,15);await ok('indietro veloce',-1);
+  await dito(.55,.55-12/W,6,90);await ok('tirata appena, resta',0);await dito(.45,.45+12/W,6,90);await ok('tirata appena indietro, resta',0);await dito(.8,.3,6,30,0,'touchCancel');await ok('gesto interrotto, resta',0);
+  await p.touchscreen.tap(W*.7,y);await p.waitForTimeout(1900);await ok('tocco a destra',1);await p.touchscreen.tap(W*.3,y);await p.waitForTimeout(1900);await ok('tocco a sinistra',-1);
+  await p.click('#dopo');await p.waitForTimeout(1900);await ok('freccia avanti',1);await p.click('#prima');await p.waitForTimeout(1900);await ok('freccia indietro',-1);
+  if(FOTO)await p.screenshot({path:FOTO+'/'+nome+'-fermo.jpg',type:'jpeg'});
+  while(await num()>1){await p.click('#prima');await p.waitForTimeout(1900)}att=1;await dito(.2,.8,6,40);await ok('prima pagina, indietro: resta',0);await p.click('#prima');await p.waitForTimeout(300);const cop=await p.textContent('#num');if(cop!=='Copertina')no++;console.log(cop==='Copertina'?'ok  ':'NO  ',nome,'la freccia torna alla copertina');
+  await dito(.55,.1,6,40);att=1;await ok('la copertina si apre col dito',0);if(err.length)no++;console.log(nome,'errori',err);await b.close()};
+Promise.all([prova('dritto',{width:390,height:844}),prova('coricato',{width:844,height:390})]).then(()=>{srv.close();process.exit(no?1:0)});

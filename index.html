@@ -2239,7 +2239,9 @@ const unici=l=>[...new Set(l)].filter(n=>Number.isInteger(n)&&n>0),letteFavole=(
 /* chi aveva gia' i lucchetti riceve le nuove favole aperte da subito, senza perdere i libri e i premi che ha */
 {const manca=FAV_PRIME.filter(n=>!P.favLibri.includes(n));if(manca.length){P.favLibri.push(...manca);salva()}}
 const favChiusi=()=>Math.max(0,FAV_TOT-FAV_VIA.length-P.favLibri.filter(favVale).length);
-let favDaDire=(P.favPremi||0)>0,favDaDireDopo=Date.now()+20000;
+/* i libri aperti che ora sono tolti dallo scaffale diventano premi, una volta sola per nome e al massimo quanti sono i libri ancora chiusi */
+if(!P.favResi){const n=P.favLibri.filter(n=>n>3&&FAV_VIA.includes(n)).length;P.favPremi=Math.max(P.favPremi||0,Math.min((P.favPremi||0)+n,favChiusi()));P.favResi=1;salva()}
+let favDaDire=(P.favPremi||0)>0&&favChiusi()>0,favDaDireDopo=Date.now()+20000;
 function scriviFavBottone(){const n=Math.min(P.favPremi||0,favChiusi()),b=document.getElementById("t-favola");if(b)b.lastChild.textContent=n?"Scegli il libro che hai vinto":"Raccontami una favola"}
 /* da chiamare quando un gioco e' vinto o un esame superato */
 function vinciFavola(){if((P.favPremi||0)>=favChiusi())return;P.favPremi=(P.favPremi||0)+1;favDaDire=true;favDaDireDopo=Date.now()+4500;prossProposta=Math.max(prossProposta,Date.now()+60000);scriviFavBottone();salva()}
