@@ -1,4 +1,4 @@
-# BeBotl – sorgente (27/12/2026, versione 118)
+# BeBotl – sorgente (27/12/2026, versione 119)
 
 - `sorgente-index.html` = file principale (master). Le voci stanno nella cartella `voce/NOME.mp3` (nel sito sono i file `voce-NOME.mp3`).
 - `build_pwa.py bebo-NN` crea il sito (index.html + sw.js): legge `/home/claude/web/index.html`, scrive in `/home/claude/pwa/`.
@@ -33,3 +33,5 @@ Per ripartire in una sessione nuova: `web/index.html` = questo sorgente, `web/vo
 - **Parole da toccare (27/12/2026)**: `dici()` tace se l'ultimo tocco (`B.ultimoTocco`) e' vecchio: oltre un minuto, di notte, o in modalita' tranquilla. Ogni bottone che fa parlare BeBotl deve quindi segnare `B.ultimoTocco=Date.now()` PRIMA di `dici()`. Nel libretto "Chi e' BeBotl?" mancava, e dopo un minuto di lettura le parole restavano mute. Prova: `node sorgente/prova-libretto.js`.
 
 - **Togliere tutto (27/12/2026)**: nel guardaroba ogni cosa si puo' togliere, anche quelle che BeBotl si mette da solo (`DASOLO`: cappello delle feste, mascherina di carnevale, occhiali per il sole, sciarpina, medaglietta e cintura dell'eta'). Quello che il bambino toglie resta tolto (`P.noFesta`, `P.noSole`...) finche' non lo rimette lui. Se si aggiunge una cosa che compare da sola, metterla in `DASOLO`. I colori del corpo non sono vestiti: "Togli tutto" non li tocca. Prova: `node sorgente/prova-togli.js`.
+
+- **La curiosita' del giorno (27/12/2026)**: testi in `curiosita.js` (cartella principale; copiarlo anche in `web/`, `pwa/` e `store/`), chiave "mese-giorno". Si scrive "Oggi e' la giornata..." (campo `g`) solo per giornate vere e controllate; negli altri giorni c'e' una curiosita' semplice, senza `g`. Ogni fatto va controllato su una fonte affidabile prima di scriverlo, mai a memoria. I giorni che mancano non mostrano niente e il tasto sparisce. BeBotl la propone al massimo due volte al giorno, poi ci torna sopra con le frasi `r`, ognuna una volta sola. Prova: `node sorgente/prova-curiosita.js`.
