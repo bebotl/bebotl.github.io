@@ -1,4 +1,4 @@
-# BeBotl – sorgente (27/12/2026, versione 117)
+# BeBotl – sorgente (27/12/2026, versione 118)
 
 - `sorgente-index.html` = file principale (master). Le voci stanno nella cartella `voce/NOME.mp3` (nel sito sono i file `voce-NOME.mp3`).
 - `build_pwa.py bebo-NN` crea il sito (index.html + sw.js): legge `/home/claude/web/index.html`, scrive in `/home/claude/pwa/`.
@@ -31,3 +31,5 @@ Per ripartire in una sessione nuova: `web/index.html` = questo sorgente, `web/vo
 - **Tempi dei fumetti (26/12/2026)**: pensati per un bimbo che legge piano. `leggi()` = quasi un secondo a parola: prima di allora una frase detta da BeBotl da solo aspetta in `CODA`, e la scena si ferma ad aspettare (`passoCoda`). Se il bambino tocca, la risposta e' subito. Una domanda con i bottoni non scade: si chiude con un bottone, con la ✕, toccando BeBotl, cominciando un'altra cosa o quando BeBotl si addormenta (tre minuti senza tocchi). Prova: `node sorgente/prova-fumetti.js 8915 tempi` (anche `attesa`, `fumetti`, `chiedi`, `mangia`, `viaggi`).
 
 - **Parole da toccare (27/12/2026)**: `dici()` tace se l'ultimo tocco (`B.ultimoTocco`) e' vecchio: oltre un minuto, di notte, o in modalita' tranquilla. Ogni bottone che fa parlare BeBotl deve quindi segnare `B.ultimoTocco=Date.now()` PRIMA di `dici()`. Nel libretto "Chi e' BeBotl?" mancava, e dopo un minuto di lettura le parole restavano mute. Prova: `node sorgente/prova-libretto.js`.
+
+- **Togliere tutto (27/12/2026)**: nel guardaroba ogni cosa si puo' togliere, anche quelle che BeBotl si mette da solo (`DASOLO`: cappello delle feste, mascherina di carnevale, occhiali per il sole, sciarpina, medaglietta e cintura dell'eta'). Quello che il bambino toglie resta tolto (`P.noFesta`, `P.noSole`...) finche' non lo rimette lui. Se si aggiunge una cosa che compare da sola, metterla in `DASOLO`. I colori del corpo non sono vestiti: "Togli tutto" non li tocca. Prova: `node sorgente/prova-togli.js`.
