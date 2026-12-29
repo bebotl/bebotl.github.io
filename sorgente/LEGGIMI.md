@@ -1,4 +1,4 @@
-# BeBotl – sorgente (29/12/2026, versione 125)
+# BeBotl – sorgente (29/12/2026, versione 126)
 
 - `sorgente-index.html` = file principale (master). Le voci stanno nella cartella `voce/NOME.mp3` (nel sito sono i file `voce-NOME.mp3`).
 - `build_pwa.py bebo-NN` crea il sito (index.html + sw.js): legge `/home/claude/web/index.html`, scrive in `/home/claude/pwa/`.
@@ -42,3 +42,5 @@ Per ripartire in una sessione nuova: `web/index.html` = questo sorgente, `web/vo
 - **Saldatura di spalle e stanze dal mare (29/12/2026, versione 124)**: BEDO ha visto sull'iPhone che dal mare "In laboratorio" finiva in soggiorno: `vaiCasaStanza` ora ricorda la stanza anche lungo la strada (`VIA.stanza` -> `PORTA.poi`). Quando salda BeBotl si mette davanti al banco e si gira di spalle: `B.ysal` (0 = ci guarda, pi greco = di spalle) lo muove `passoSalda`, `robot()` lo usa come le piroette (`SAL`), la maschera e' `maschera()` dentro la testa, e tubo, luce e scintille stanno in `dietro` di `officina`, cioe' dietro a lui. I tasti in alto stanno 14 px piu' in basso sugli iPhone con la tacca (`--alto`), perche' iOS sfoca quello che sta vicino alla barra dell'ora. Prova: `node sorgente/prova-stanze.js PORTA mare|giardino|fare|salda`.
 
 - **Albero di Natale, pacchetti, premi e tesori disegnati (29/12/2026, versione 125)**: due fogli nuovi fatti con `sorgente/grafica/regali.py`. `figure/premi.webp` (9x7, caselle da 176) per i menu: `PRE` dice la casella di ogni premio o cosa del guardaroba, i tesori cominciano dalla 36 nell'ordine di `TESORI`; `pre(n)` crea la figura. `figure/regali.webp` per la scena: mappa `REG`, funzioni `reg`, `regPosa`, `alberoNatale`, `pacchettoBello`. Se si aggiunge un premio o un tesoro serve anche la sua figura. I colori dei vestiti nelle figure sono quelli che BeBotl ha davvero addosso. Le missioni usano le figure dei menu (`FIG_COSE`). Senza `regali.webp` si vedono i disegni di prima.
+
+- **Fiori che appassiscono (29/12/2026, versione 126)**: `figure/fiori.webp` (da `sorgente/grafica/fiori.py`), funzione `fioreVivo`. Sotto il 78% d'acqua (`P.fiori`) la sete cresce poco alla volta: la testa scende, foglie e petali seccano, poi cadono i petali. L'acqua che si vede e' `FIO.v`: mentre BeBotl annaffia sale piano, un fiore dopo l'altro, e i fiori si rialzano. Prova: `node sorgente/prova-fiori.js PORTA`.
