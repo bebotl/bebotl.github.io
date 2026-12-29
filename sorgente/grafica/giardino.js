@@ -1,6 +1,6 @@
 /* ---------- Il giardino disegnato (BEDO 29/12/2026): figure/*.webp. Finche' le immagini non sono arrivate si vede quello di prima ---------- */
 const PAE={},FIORI_N={"#E91E63":3,"#FF9800":4,"#9C27B0":5},TINTE_P={notte:"rgba(14,24,62,.62)",grigio:"rgba(88,102,120,.5)"};
-for(const n of["casa","albero","colline","staccionata","prato","pezzi"]){const i=new Image();i.onload=()=>{PAE[n]={g:i,w:i.naturalWidth,h:i.naturalHeight}};i.src="figure/"+n+".webp"}
+for(const n of["casa","albero","colline","staccionata","prato","pezzi","mobili","marepezzi","promontorio","sabbia"]){const i=new Image();i.onload=()=>{PAE[n]={g:i,w:i.naturalWidth,h:i.naturalHeight}};i.src="figure/"+n+".webp"}
 /* copia scurita (notte) o ingrigita (brutto tempo), fatta una volta sola */
 function tinta(n,t){const p=PAE[n];if(!p||!t)return p&&p.g;if(p[t])return p[t];const o=document.createElement("canvas");o.width=p.w;o.height=p.h;const x=o.getContext("2d");x.drawImage(p.g,0,0);x.globalCompositeOperation="source-atop";x.fillStyle=TINTE_P[t];x.fillRect(0,0,p.w,p.h);return p[t]=o}
 /* pezzi.webp: 0-1 nuvole, 2 sole, 3-5 fiori, 6 luna, 7 cespuglio; centrati in x,y e larghi d */
