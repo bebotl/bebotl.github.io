@@ -1,5 +1,5 @@
 const {chromium}=require('/opt/node-tools/node_modules/playwright');const http=require('http'),fs=require('fs'),path=require('path');
-const D=process.env.SITO||'/home/user/bebotl.github.io';const T={'.html':'text/html','.js':'text/javascript','.mp3':'audio/mpeg','.png':'image/png','.woff2':'font/woff2','.webmanifest':'application/json','.jpg':'image/jpeg'};
+const D=process.env.SITO||'/home/user/bebotl.github.io';const T={'.html':'text/html','.js':'text/javascript','.mp3':'audio/mpeg','.png':'image/png','.woff2':'font/woff2','.webmanifest':'application/json','.jpg':'image/jpeg','.webp':'image/webp'};
 module.exports=async(port,f)=>{const srv=http.createServer((q,r)=>{let f=path.join(D,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,b)=>{if(!e&&f===D+'/index.html')b=b.toString().replace('window.__bebo.gioca=','window.__ev=x=>eval(x);window.__bebo.gioca=');r.writeHead(e?404:200,{'Content-Type':T[path.extname(f)]||'text/plain'});r.end(e?'':b)})}).listen(port);
 const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const errs=[];
 const nuova=async(ora,curiosita)=>{const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Europe/Rome',serviceWorkers:'block'});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.stack.slice(0,300)));
