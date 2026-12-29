@@ -1,4 +1,4 @@
-# BeBotl – sorgente (29/12/2026, versione 126)
+# BeBotl – sorgente (29/12/2026, versione 127)
 
 - `sorgente-index.html` = file principale (master). Le voci stanno nella cartella `voce/NOME.mp3` (nel sito sono i file `voce-NOME.mp3`).
 - `build_pwa.py bebo-NN` crea il sito (index.html + sw.js): legge `/home/claude/web/index.html`, scrive in `/home/claude/pwa/`.
@@ -44,3 +44,5 @@ Per ripartire in una sessione nuova: `web/index.html` = questo sorgente, `web/vo
 - **Albero di Natale, pacchetti, premi e tesori disegnati (29/12/2026, versione 125)**: due fogli nuovi fatti con `sorgente/grafica/regali.py`. `figure/premi.webp` (9x7, caselle da 176) per i menu: `PRE` dice la casella di ogni premio o cosa del guardaroba, i tesori cominciano dalla 36 nell'ordine di `TESORI`; `pre(n)` crea la figura. `figure/regali.webp` per la scena: mappa `REG`, funzioni `reg`, `regPosa`, `alberoNatale`, `pacchettoBello`. Se si aggiunge un premio o un tesoro serve anche la sua figura. I colori dei vestiti nelle figure sono quelli che BeBotl ha davvero addosso. Le missioni usano le figure dei menu (`FIG_COSE`). Senza `regali.webp` si vedono i disegni di prima.
 
 - **Fiori che appassiscono (29/12/2026, versione 126)**: `figure/fiori.webp` (da `sorgente/grafica/fiori.py`), funzione `fioreVivo`. Sotto il 78% d'acqua (`P.fiori`) la sete cresce poco alla volta: la testa scende, foglie e petali seccano, poi cadono i petali. L'acqua che si vede e' `FIO.v`: mentre BeBotl annaffia sale piano, un fiore dopo l'altro, e i fiori si rialzano. Prova: `node sorgente/prova-fiori.js PORTA`.
+
+- **Quando ha freddo (29/12/2026, versione 127)**: BEDO ha visto che tremava ma parlava d'altro e non si capiva cosa fare. Ora, dopo due secondi di freddo, `chiediFreddo` chiede "Mi porti in casa o mi metti la sciarpa?" con i bottoni "In casa" e "Sciarpa", che lo fanno davvero; lo chiede anche se lo tocchi. Questa domanda prende il posto di un'altra rimasta aperta, dopo il tempo di leggerla (prima "Hai visto le luci?" copriva il freddo per sempre). Con la x torna dopo un minuto o piu'; se passa il freddo si chiude da sola. Mentre trema, `geloZitto` ferma le frasi spontanee che non parlano di freddo: se si aggiunge una frase o una domanda spontanea, controllare anche `freddo()`. In basso c'e' scritto "Ha freddo" (`nomeNormale`). Prova: `node sorgente/prova-freddo.js PORTA 1..6`.
