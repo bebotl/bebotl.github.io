@@ -1,4 +1,4 @@
-# BeBotl – sorgente (29/12/2026, versione 127)
+# BeBotl – sorgente (29/12/2026, versione 128)
 
 - `sorgente-index.html` = file principale (master). Le voci stanno nella cartella `voce/NOME.mp3` (nel sito sono i file `voce-NOME.mp3`).
 - `build_pwa.py bebo-NN` crea il sito (index.html + sw.js): legge `/home/claude/web/index.html`, scrive in `/home/claude/pwa/`.
@@ -46,3 +46,5 @@ Per ripartire in una sessione nuova: `web/index.html` = questo sorgente, `web/vo
 - **Fiori che appassiscono (29/12/2026, versione 126)**: `figure/fiori.webp` (da `sorgente/grafica/fiori.py`), funzione `fioreVivo`. Sotto il 78% d'acqua (`P.fiori`) la sete cresce poco alla volta: la testa scende, foglie e petali seccano, poi cadono i petali. L'acqua che si vede e' `FIO.v`: mentre BeBotl annaffia sale piano, un fiore dopo l'altro, e i fiori si rialzano. Prova: `node sorgente/prova-fiori.js PORTA`.
 
 - **Quando ha freddo (29/12/2026, versione 127)**: BEDO ha visto che tremava ma parlava d'altro e non si capiva cosa fare. Ora, dopo due secondi di freddo, `chiediFreddo` chiede "Mi porti in casa o mi metti la sciarpa?" con i bottoni "In casa" e "Sciarpa", che lo fanno davvero; lo chiede anche se lo tocchi. Questa domanda prende il posto di un'altra rimasta aperta, dopo il tempo di leggerla (prima "Hai visto le luci?" copriva il freddo per sempre). Con la x torna dopo un minuto o piu'; se passa il freddo si chiude da sola. Mentre trema, `geloZitto` ferma le frasi spontanee che non parlano di freddo: se si aggiunge una frase o una domanda spontanea, controllare anche `freddo()`. In basso c'e' scritto "Ha freddo" (`nomeNormale`). Prova: `node sorgente/prova-freddo.js PORTA 1..6`.
+
+- **Bisogni che si capiscono (29/12/2026, versione 128)**: come per il freddo, anche per fame, sonno, sporco, solitudine e fiori assetati. `bisognoOra` trova il bisogno piu' forte (sotto 30, o sotto 35 se lo tocchi), `chiediBisogno` lo dice con parole chiare e due bottoni che fanno davvero la cosa: Pizza/Frutta, Nanna/Vento (Dopo se e' notte o nevica), Bagno/Dopo, Coccola/Giochiamo, Annaffia/Dopo. `puoChiedere` e `domandaVecchia` decidono quando si puo' chiedere (le usa anche il freddo, che viene prima di tutto). Con la x o con "Dopo" aspetta almeno due minuti. In basso si legge "Ha fame", "È stanco", "È sporco" o "Si sente solo" (`NOMI_BIS`). Prova: `node sorgente/prova-bisogni.js PORTA 1..7`.
