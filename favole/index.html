@@ -154,7 +154,7 @@ document.addEventListener('visibilitychange',()=>document.hidden?zitta():riprend
 const apri=()=>{const da=qui;if(pf)try{pf.destroy()}catch(e){}
 const W=scena.clientWidth-30,H=scena.clientHeight-30,due=W>=H*1.2,h=Math.floor(Math.min(H,(due?W/2:W)/R)),w=Math.floor(h*R);
 libro.className=due?'due':'';libro.innerHTML='<div></div>';libro.style.cssText=`width:${due?2*w:w}px;height:${h}px`;const el=libro.firstChild;el.innerHTML=pagine(favola);
-pf=new St.PageFlip(el,{width:w,height:h,size:'fixed',flippingTime:matchMedia('(prefers-reduced-motion:reduce)').matches?1:1000,usePortrait:!due,showCover:true,maxShadowOpacity:.3,drawShadow:true,mobileScrollSupport:false,swipeDistance:20,startPage:da});
+pf=new St.PageFlip(el,{width:w,height:h,size:'fixed',flippingTime:matchMedia('(prefers-reduced-motion:reduce)').matches?350:1000,usePortrait:!due,showCover:true,maxShadowOpacity:.3,drawShadow:true,mobileScrollSupport:false,swipeDistance:20,startPage:da});
 pf.loadFromHTML(el.querySelectorAll('.pg'));
 // col telefono dritto la libreria usa una copia della pagina come retro del foglio: qui diventa carta bianca
 new MutationObserver(L=>L.forEach(m=>m.addedNodes.forEach(x=>x.classList?.contains('pg')&&x.classList.add('retro')))).observe(el.querySelector('.stf__block'),{childList:true});
