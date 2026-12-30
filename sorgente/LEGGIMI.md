@@ -1,4 +1,4 @@
-# BeBotl – sorgente (30/12/2026, versione 131)
+# BeBotl – sorgente (30/12/2026, versione 132)
 
 - `sorgente-index.html` = file principale (master). Le voci stanno nella cartella `voce/NOME.mp3` (nel sito sono i file `voce-NOME.mp3`).
 - `build_pwa.py bebo-NN` crea il sito (index.html + sw.js): legge `/home/claude/web/index.html`, scrive in `/home/claude/pwa/`.
@@ -9,7 +9,7 @@ Per ripartire in una sessione nuova: `web/index.html` = questo sorgente, `web/vo
 
 - **Prima di pubblicare** controllare su GitHub se un'altra chat ha pubblicato nel frattempo (`git fetch; git log origin/main`): se la versione online non e' quella da cui sei partito, unire i lavori (`git merge-file`) e usare il numero successivo. Il 21/12/2026 due chat avevano fatto due "versione 50" diverse: unite nella 51.
 
-- **Voce A (25/12/2026)**: voce sintetica scelta da BEDO, col timbro delle sue registrazioni. Con questa voce sono fatti `voce-yolic.mp3`, `voce-ehecatl.mp3`, `voce-xocotl.mp3` e il file `parole-a.bin` (parole che il bambino insegna a BeBotl; elenco `PAROLE_A` nel sorgente). Le parole fuori elenco le dice la voce del telefono. Se si rifa' `parole-a.bin`, cambiare anche il nome della memoria `parole-a1` in `sw.js`, altrimenti i telefoni tengono quello vecchio.
+- **Voce di BeBotl (30/12/2026)**: voce nuova da bambino scelta da BEDO (la "1e"): Supertonic 3 sid 0, alzata 1,25, lenta. Sostituisce la voce A in tutte le `voce-*.mp3` e nel file `parole-b.bin` (parole che il bambino insegna; elenco `PAROLE_A` nel sorgente). La risata e' quella registrata da BEDO, alzata. Regole di BEDO: ogni parola ha una melodia sua, sempre lenta, con l'accento giusto; bagno e coccole (`VERSI`) solo suoni corti e allegri, mai vocali lunghe o sospiri. Le parole fuori elenco le dice la voce del telefono. Se si rifa' il file, cambiargli nome (e il nome della memoria `parole-b1` in `sw.js`), altrimenti i telefoni tengono quello vecchio. Ricetta: `lista.py`, `tutte1e.py`, `pacco1e.py` nella cartella del progetto `voce-bebotl/ricetta`.
 
 - **Domande e bottoni (25/12/2026)**: se si aggiunge una frase che finisce con "?", aggiungere anche la sua risposta in `sceltaRisposta`: ogni bottone deve fare davvero quello che dice. Senza una risposta adatta i bottoni non compaiono.
 
