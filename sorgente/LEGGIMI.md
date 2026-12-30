@@ -1,4 +1,4 @@
-# BeBotl – sorgente (30/12/2026, versione 130)
+# BeBotl – sorgente (30/12/2026, versione 131)
 
 - `sorgente-index.html` = file principale (master). Le voci stanno nella cartella `voce/NOME.mp3` (nel sito sono i file `voce-NOME.mp3`).
 - `build_pwa.py bebo-NN` crea il sito (index.html + sw.js): legge `/home/claude/web/index.html`, scrive in `/home/claude/pwa/`.
@@ -52,3 +52,5 @@ Per ripartire in una sessione nuova: `web/index.html` = questo sorgente, `web/vo
 - **Il bacio (29/12/2026, versione 129)**: scena `ATT.bacio`, tasto "Bacio" in Cura (`figure/bacio.webp`), dalla chat ("ti do un bacio") o chiesta da BeBotl (prima volta dopo tre minuti, poi al massimo ogni venti, `P.bacioProssimo`; mai con freddo, bisogni o modalita' tranquilla). Il viso si avvicina (`zoom`), il bambino lo bacia col dito o con la bocca, resta il segno, BeBotl diventa rosso (`B.rosso`, i colori `MET` e `BRA` si mescolano con `ROSSI` solo mentre `robot()` disegna), si smonta e si rimonta. I tempi sono in `BACIO`, i pezzi in `pezziOra` (corpo, braccia, testa, ruota) e `robot()` li sposta con `mettiPezzo`; i vestiti seguono il loro pezzo. La bocca fa un tocco largo, piu' tocchi insieme o un tocco annullato: il bacio conta appena arriva (`touchstart`), e `SCUDO` ferma i tasti vicini finche' la bocca e' appoggiata. Senza bacio, dopo 25 secondi lascia stare. Prova: `node sorgente/prova-bacio.js PORTA 1..6`.
 
 - **Chiuso nel guscio, piu' tenero (30/12/2026, versione 130)**: BEDO ha chiesto di togliere le sopracciglia quando e' chiuso. Ora il viso sul guscio lo disegna `occhiGuscio`: occhi grandi e lucidi che guardano intorno e ogni tanto si chiudono, guance rosa; se ha fame guarda in su. Quando dorme gli occhi restano chiusi, con le guance.
+
+- **Nome nuovo con conferma (30/12/2026, versione 131)**: a un bambino l'app era ripartita da capo. scrivere un nome anche di una sola lettera diverso ("Marko") in "+ Un altro nome" apriva subito un BeBotl nuovo. Ora `nomeNuovo` chiede "Ti chiami Marko?" con "Sì, sono Marko" e "No, sono Marco". I progressi di prima restano in "Chi gioca". Inoltre `cambiaChi` con la memoria del telefono piena li perdeva: ora non cambia nome e rimette tutto com'era. Se invece il telefono cancella la memoria del sito, l'app non puo' accorgersene: serve il codice di "cambio telefono". Prova: `node sorgente/prova-nome-nuovo.js`.
