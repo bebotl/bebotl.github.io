@@ -1,4 +1,4 @@
-# BeBotl – sorgente (30/12/2026, versione 133)
+# BeBotl – sorgente (30/12/2026, versione 134)
 
 - `sorgente-index.html` = file principale (master). Le voci stanno nella cartella `voce/NOME.mp3` (nel sito sono i file `voce-NOME.mp3`).
 - `build_pwa.py bebo-NN` crea il sito (index.html + sw.js): legge `/home/claude/web/index.html`, scrive in `/home/claude/pwa/`.
@@ -56,3 +56,5 @@ Per ripartire in una sessione nuova: `web/index.html` = questo sorgente, `web/vo
 - **Nome nuovo con conferma (30/12/2026, versione 131)**: a un bambino l'app era ripartita da capo. scrivere un nome anche di una sola lettera diverso ("Marko") in "+ Un altro nome" apriva subito un BeBotl nuovo. Ora `nomeNuovo` chiede "Ti chiami Marko?" con "Sì, sono Marko" e "No, sono Marco". I progressi di prima restano in "Chi gioca". Inoltre `cambiaChi` con la memoria del telefono piena li perdeva: ora non cambia nome e rimette tutto com'era. Se invece il telefono cancella la memoria del sito, l'app non puo' accorgersene: serve il codice di "cambio telefono". Prova: `node sorgente/prova-nome-nuovo.js`.
 
 - **Stanza richiesta (30/12/2026)**: `vaiCasaStanza(s)` e' la richiesta del bambino: `META` la ricorda e riprova finche' BeBotl non e' arrivato, poi `B.resta` lo tiene li' un minuto. Se ci va di testa sua passare `solo` (`vaiCasaStanza(s,1)`). Lo scherzo della luce dimenticata (torna indietro a spegnerla) vale solo quando gira da solo. Prova: `node sorgente/prova-stanze.js PORTA richieste`.
+
+- **Cibi (30/12/2026, versione 134)**: BEDO ha chiesto formaggio, verdure e pasta al posto del cioccolato, tolto da tasti, frasi e libretto. Un cibo nuovo va messo in `CIBI` (tasto e valori), `BEBOTL` e `G_VOC` (parola), `GUSTO` (preferito), `sceltaRisposta`, `OGG` + `SCALA_OGG` (disegno) e nella riga che disegna `B.cibo`, piu' `voce-NOME.mp3` in `sw.js`. "quilitl" e' una parola nahuatl vera (verdure, erbe da mangiare); "pastatl" e "formaggiotl" sono inventate come "pizzatl". `preferito()` ignora i cibi che non ci sono piu'. Prova: `node sorgente/prova-cibi.js PORTA`.
