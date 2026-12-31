@@ -1683,7 +1683,7 @@ function robot(){
   const MS=mascheraGiu();if(MS&&cyw<0)maschera(MS,cyw,syw);
   palla(35,23.6,17.6,14.4,MET);faccia(10.5);
   // dove guarda: il dito, se lo hai toccato da poco
-  let g=Math.max(-2.5,Math.min(2.5,(B.tx-B.x)/k*.05)),gs=0;const SG=B.sg;if(SG&&Date.now()<SG.fino&&!B.att){g=SG.x;gs=SG.y}if(B.att&&B.att.tipo==="libro"){g=Math.max(-2.2,Math.min(2.2,((t*.05)%1)*4.4-2.2));gs=.9}const GU=B.att&&B.att.tipo==="libro"?null:B.guarda;if(GU&&Date.now()<GU.fino){g=Math.max(-2.8,Math.min(2.8,(GU.x-B.x)/k*.07));gs=Math.max(-1.4,Math.min(1.4,(GU.y-(G+B.y-40*k))/k*.05))}
+  let g=Math.max(-2.5,Math.min(2.5,(B.tx-B.x)/k*.05)),gs=0;const SG=B.sg;if(SG&&Date.now()<SG.fino&&!B.att){g=SG.x;gs=SG.y}if(B.att&&B.att.tipo==="libro"){g=Math.max(-2.2,Math.min(2.2,((t*.05)%1)*4.4-2.2));gs=.9}const GU=B.att&&B.att.tipo==="libro"?null:B.guarda;if(GU&&Date.now()<GU.fino){g=Math.max(-2.8,Math.min(2.8,(GU.x-B.x)/k*.07));gs=Math.max(-1.4,Math.min(B.att&&B.att.tipo==="soldatino"?2.4:1.4,(GU.y-(G+B.y-40*k))/k*.05))}
   if(TRE&&!PIR)g=Math.max(-2.8,Math.min(2.8,g+syw*3));if(Math.abs(B.lean||0)>.03)gs=Math.max(gs,Math.abs(B.lean)*7);const chiusi=dorme||B.blink>0;
   // BeBotl store: niente bocca, due occhi grandi che dicono tutto (palpebre, pupille, riflessi)
   {const INK="#2B3A4A",PELLE=RO?mescola("#E3E9EF","#F58A86",RO*.92):"#E3E9EF",EX=[28.9,41.1],EY=24.2,RX=5.0,RY=5.7;
@@ -3794,7 +3794,7 @@ function effetti(){
 
 function posFumetto(){if(!fum.classList.contains("su"))return;
   if(B.stretto){const x=Math.min(W*.5,B.x+17*k);fum.style.maxWidth=(W-x-6)+"px";fum.style.visibility="";const h=fum.offsetHeight;fum.style.left=x+"px";fum.style.top=Math.max(sotto+8,Math.min(G-h-26,G-58*k))+"px";fum._x=null;fum._t=null;codaFum(0);return}
-  if(fum.style.maxWidth)fum.style.maxWidth="";if(B.zoom>.35||(B.gioco&&(B.gioco.tipo==="cucu"||B.gioco.tipo==="colori"))){fum.style.left=(W-fum.offsetWidth)/2+"px";codaFum(fum.offsetWidth/2-11);fum.style.top=H*(B.gioco&&B.gioco.tipo==="colori"?.4:.13)+"px";fum._x=null;fum._t=null;return}const w=fum.offsetWidth,h=fum.offsetHeight;const destra=B.x<W*.55;let x=destra?B.x+14*k:B.x-14*k-w;x=Math.max(6,Math.min(W-w-6,x));/* fumetto fermo: non segue i salti, e in orizzontale si sposta piano (BEDO 21/12) */const vol=B.mossa&&B.mossa.tipo==="vola",yb=B.preso||vol||(B.volo&&B.att&&ATT[B.att.tipo].tap)?B.y:B.att&&B.att.tipo==="misura"?62*k-76*Math.min(H/92,W/105):B.ombrello&&!B.preso?-27*k:0;let y=G+yb-62*k-h-6;if(vol&&y<62){fum.style.visibility="hidden";return}if(fum._x!=null&&fum._t===B.testo){const dx=x-fum._x;x=Math.abs(dx)<40?fum._x:fum._x+dx*.06}fum._x=x;fum._t=B.testo;y=Math.max(H>520?74:6,y);for(const id of["armadio","riciclo","quiz","calc","forme","compiti","benv"]){const el=document.getElementById(id);if(el&&!el.hidden){const sb=el.firstElementChild.getBoundingClientRect().bottom-palco.getBoundingClientRect().top;if(y<sb+10)y=sb+10}}fum.style.left=x+"px";fum.style.top=y+"px";codaFum(B.x-x-6);fum.style.visibility=""}
+  if(fum.style.maxWidth)fum.style.maxWidth="";if(B.zoom>.35||(B.gioco&&(B.gioco.tipo==="cucu"||B.gioco.tipo==="colori"))){fum.style.left=(W-fum.offsetWidth)/2+"px";codaFum(fum.offsetWidth/2-11);fum.style.top=H*(B.gioco&&B.gioco.tipo==="colori"?.4:.13)+"px";fum._x=null;fum._t=null;return}const w=fum.offsetWidth,h=fum.offsetHeight;const destra=B.x<W*.55;let x=destra?B.x+14*k:B.x-14*k-w;x=Math.max(6,Math.min(W-w-6,x));/* fumetto fermo: non segue i salti, e in orizzontale si sposta piano (BEDO 21/12) */const vol=B.mossa&&B.mossa.tipo==="vola",yb=B.preso||vol||(B.volo&&B.att&&ATT[B.att.tipo].tap)?B.y:B.att&&B.att.tipo==="misura"?62*k-76*Math.min(H/92,W/105):B.att&&B.att.tipo==="soldatino"?Math.max(B.y,62*k-G+62):B.ombrello&&!B.preso?-27*k:0;let y=G+yb-62*k-h-6;if(vol&&y<62){fum.style.visibility="hidden";return}if(fum._x!=null&&fum._t===B.testo){const dx=x-fum._x;x=Math.abs(dx)<40?fum._x:fum._x+dx*.06}fum._x=x;fum._t=B.testo;y=Math.max(H>520?74:6,y);for(const id of["armadio","riciclo","quiz","calc","forme","compiti","benv"]){const el=document.getElementById(id);if(el&&!el.hidden){const sb=el.firstElementChild.getBoundingClientRect().bottom-palco.getBoundingClientRect().top;if(y<sb+10)y=sb+10}}fum.style.left=x+"px";fum.style.top=y+"px";codaFum(B.x-x-6);fum.style.visibility=""}
 
 /* ---------- BEDO 31/12/2026: il soldatino a molla. BeBotl lo costruisce in laboratorio pezzo per pezzo, lo carica e lui marcia via; poi ogni tanto ripassa davanti e se ne va ---------- */
 const PEZZI_S=["Il meccanismo","Le gambe","La giubba","Il tamburo","La testa","Il cappello","Le braccia","La chiavetta"];
@@ -3803,7 +3803,7 @@ const PEZZI_S=["Il meccanismo","Le gambe","La giubba","Il tamburo","La testa","I
 function soldatino(x,y,s,o){const O="#2B2430",p=o.p||(()=>1),m=o.mar||0,ph=o.ph||0,sn=Math.sin(ph),giu=24*(1-p(1)),bob=-Math.abs(sn)*1.6*m;
   c.save();c.translate(x,y);if(!o.aria)ell(0,.5*s,19*s*Math.max(.3,p(0)),3*s,"rgba(8,20,36,.32)");c.scale(s*(o.d===undefined?1:Math.abs(o.d)<.12?.12*(o.d<0?-1:1):o.d),s);if(m)c.rotate(sn*.035*m);c.lineJoin=c.lineCap="round";
   const bordo=(w=1.3)=>{c.lineWidth=w;c.strokeStyle=O;c.stroke()},tinta=(g,w)=>{c.fillStyle=g;c.fill();bordo(w)},
-   pezzo=(i,cx,cy,f)=>{const q=p(i);if(q<=0)return;c.save();c.translate(0,giu+(i===1?0:bob));if(q<1&&o.da){const[a,b]=o.da(i),e=1-q;c.translate((a-cx)*e,(b-cy-giu)*e-Math.sin(q*Math.PI)*16);c.translate(cx,cy);c.rotate(e*1.6);c.translate(-cx,-cy)}f();c.restore()},
+   pezzo=(i,cx,cy,f)=>{const q=p(i);if(q<=0)return;c.save();c.translate(0,giu+(i===1?0:bob));if(q<1&&o.da){const[a,b]=o.da(i),e=1-q;c.translate((a-cx)*e,(b-cy-giu)*e-Math.sin(q*Math.PI)*22);c.translate(cx,cy);c.rotate(e*1.6);c.translate(-cx,-cy)}f();c.restore()},
    gamba=(fx,up,lon)=>{rr(fx-4.4,-27,8.8,20-up,2);tinta(lg(fx-4,0,fx+5,0,lon?[[0,"#CFC5B2"],[1,"#B5AA96"]]:[[0,"#FFFFFF"],[1,"#D9CFBC"]]),1.1);c.beginPath();c.moveTo(fx-5,-10-up);c.lineTo(fx+5,-10-up);c.lineTo(fx+5,-6-up);c.quadraticCurveTo(fx+11.5,-5.5-up,fx+11.5,-up);c.lineTo(fx-5,-up);c.closePath();tinta(lon?"#4E2C1C":lg(0,-10-up,0,-up,[[0,"#8A5236"],[1,"#5B331F"]]),1.1)},
    braccio=(sx,col,alza)=>{const hx=13,hy=-41-alza;c.beginPath();c.moveTo(sx,-51);c.quadraticCurveTo(sx+1,-39,hx-2+sx*.4,hy+1);c.lineWidth=9.4;c.strokeStyle=O;c.stroke();c.lineWidth=7;c.strokeStyle=col;c.stroke();linea(hx+sx*.4,hy,24+sx*.3,-37-alza*1.7,2.5,O);linea(hx+sx*.4,hy,24+sx*.3,-37-alza*1.7,1.4,"#E2BF8C");ell(24+sx*.3,-37-alza*1.7,2.1,2.1,O);ell(24+sx*.3,-37-alza*1.7,1.5,1.5,"#E2BF8C");ell(hx+sx*.4,hy,3.7,3.7,O);ell(hx+sx*.4,hy,2.8,2.8,"#FFF8EA")},
    batte=k2=>Math.max(0,Math.sin(ph+k2))*4.5*m,passoX=sn*7*m;
@@ -3813,16 +3813,30 @@ function soldatino(x,y,s,o){const O="#2B2430",p=o.p||(()=>1),m=o.mar||0,ph=o.ph|
   if(p(2)<1)pezzo(0,-1,-40,()=>{rr(-12,-53,23,27,2.5);tinta(lg(-12,0,11,0,[[0,"#E8ECF0"],[1,"#A9B4BF"]]),1.2);const g=(gx,gy,r,n,col,a)=>{c.beginPath();for(let i=0;i<n*2;i++){const w=a+i*Math.PI/n,R=i%2?r:r*1.22;c.lineTo(gx+Math.cos(w)*R,gy+Math.sin(w)*R)}c.closePath();tinta(col,.8);ell(gx,gy,r*.3,r*.3,O)};const a=(o.ch||0)*.5+B.t*.05;g(-3,-43,6.6,12,"#E3B23C",a);g(5.6,-34,3.8,8,"#D9B45A",-a*1.7);c.beginPath();for(let i=0;i<40;i++){const w=i*.42,R=.6+i*.1;c.lineTo(-5+Math.cos(w)*R,-32+Math.sin(w)*R)}c.lineWidth=.8;c.strokeStyle="#455A74";c.stroke()});
   pezzo(1,2,-14,()=>gamba(-1+passoX,Math.max(0,Math.cos(ph))*4*m,0));
   pezzo(2,-1,-40,()=>{rr(-15,-57,29,34,6.5);tinta(lg(-15,0,14,0,[[0,"#8E1B22"],[.35,"#D23A40"],[.7,"#C22D34"],[1,"#A3232A"]]),1.4);c.fillStyle="#FFF4DE";c.fillRect(-14.4,-39,27.8,4.6);c.lineWidth=.7;c.strokeStyle=O;c.strokeRect(-14.4,-39,27.8,4.6);rr(5.5,-39.8,5.6,6.2,1);tinta("#E3B23C",.8);for(const by of[-50,-44,-29])for(const bx of[7.5]){ell(bx,by,1.7,1.7,O);ell(bx,by,1.2,1.2,"#F2CB5E")}rr(-6,-59.5,15,4.5,1.8);tinta("#B0262D",1)});
-  pezzo(3,21,-30,()=>{const X=22,Y=-34,rx=10.5;c.beginPath();c.moveTo(X-rx,Y);c.lineTo(X-rx,Y+13);c.quadraticCurveTo(X,Y+19,X+rx,Y+13);c.lineTo(X+rx,Y);c.closePath();tinta(lg(X-rx,0,X+rx,0,[[0,"#24566F"],[.4,"#4C9CC2"],[1,"#24566F"]]),1.2);for(const u of[0,13]){c.beginPath();c.moveTo(X-rx,Y+u);c.quadraticCurveTo(X,Y+u+6,X+rx,Y+u);c.lineWidth=3.6;c.strokeStyle=O;c.stroke();c.lineWidth=2.2;c.strokeStyle="#E3B23C";c.stroke()}c.beginPath();c.moveTo(X-8,Y+4);for(let i=1;i<=6;i++)c.lineTo(X-8+i*2.7,i%2?Y+14:Y+5);c.lineWidth=.7;c.strokeStyle="#F3EAD8";c.stroke();c.beginPath();c.ellipse(X,Y,rx,3.4,0,0,7);tinta("#F7EEDC",1.2)});
+  pezzo(3,21,-34,()=>{const X=20,Y=-34,rx=10.5;/* la tracolla lo tiene appeso al petto */c.beginPath();c.moveTo(-6,-56);c.quadraticCurveTo(4,-49,X-rx+2,Y+1);c.lineWidth=4.2;c.strokeStyle=O;c.stroke();c.lineWidth=2.9;c.strokeStyle="#FFF4DE";c.stroke();c.beginPath();c.moveTo(X-rx,Y);c.lineTo(X-rx,Y+13);c.quadraticCurveTo(X,Y+19,X+rx,Y+13);c.lineTo(X+rx,Y);c.closePath();tinta(lg(X-rx,0,X+rx,0,[[0,"#24566F"],[.4,"#4C9CC2"],[1,"#24566F"]]),1.2);for(const u of[0,13]){c.beginPath();c.moveTo(X-rx,Y+u);c.quadraticCurveTo(X,Y+u+6,X+rx,Y+u);c.lineWidth=3.6;c.strokeStyle=O;c.stroke();c.lineWidth=2.2;c.strokeStyle="#E3B23C";c.stroke()}c.beginPath();c.moveTo(X-8,Y+4);for(let i=1;i<=6;i++)c.lineTo(X-8+i*2.7,i%2?Y+14:Y+5);c.lineWidth=.7;c.strokeStyle="#F3EAD8";c.stroke();c.beginPath();c.ellipse(X,Y,rx,3.4,0,0,7);tinta("#F7EEDC",1.2)});
   pezzo(4,1,-66,()=>{rr(-9.5,-76,20,18.5,6);tinta(lg(-9,0,11,0,[[0,"#D79F78"],[.45,"#F8CFAC"],[1,"#EBB78F"]]),1.2);const chi=B.t%47<2;for(const ex of[2.6,8]){if(chi)linea(ex-1.2,-68,ex+1.2,-68,.8,O);else{ell(ex,-68,1.35,1.9,"#26313F");ell(ex+.4,-68.8,.45,.55,"#FFF")}}ell(-1.5,-64.5,2,1.3,"rgba(236,64,90,.35)");ell(6.6,-65,2.2,2.1,"#DD7A5E");ell(6.1,-65.6,.8,.6,"rgba(255,255,255,.55)");c.beginPath();c.moveTo(5.8,-63.3);c.quadraticCurveTo(1,-63.6,-1.5,-60.6);c.quadraticCurveTo(-3,-60.6,-2.6,-62.3);c.quadraticCurveTo(-.6,-59,5.8,-60.6);c.quadraticCurveTo(10.6,-59.4,12,-62.4);c.quadraticCurveTo(9.6,-63.6,5.8,-63.3);c.fillStyle="#6B3F2A";c.fill();bordo(.5)});
   pezzo(5,0,-86,()=>{c.beginPath();c.moveTo(-1,-95);c.quadraticCurveTo(-3.4,-101,0,-108);c.quadraticCurveTo(4.6,-102,3,-95);c.closePath();tinta(lg(-3,0,4,0,[[0,"#FFFFFF"],[1,"#D8CDB8"]]),1);c.beginPath();c.moveTo(-10.5,-74);c.lineTo(-12.5,-94);c.quadraticCurveTo(.5,-99,13.5,-94);c.lineTo(11.5,-74);c.quadraticCurveTo(.5,-70.5,-10.5,-74);c.closePath();tinta(lg(-12,0,13,0,[[0,"#142C57"],[.4,"#315FAE"],[1,"#1B3D78"]]),1.4);c.beginPath();c.moveTo(-12.4,-93);c.quadraticCurveTo(.5,-89,13.4,-93);c.lineWidth=3.4;c.strokeStyle=O;c.stroke();c.lineWidth=2.1;c.strokeStyle="#E3B23C";c.stroke();c.beginPath();c.moveTo(-1,-74.4);c.quadraticCurveTo(12,-75.5,18,-71.2);c.quadraticCurveTo(9,-70.2,-1,-72);c.closePath();tinta("#122648",1);c.beginPath();for(let i=0;i<10;i++){const w=-Math.PI/2+i*Math.PI/5,R=i%2?1.9:4.4;c.lineTo(5.4+Math.cos(w)*R,-82.5+Math.sin(w)*R)}c.closePath();tinta("#F2CB5E",.8)});
   pezzo(6,8,-46,()=>{braccio(-3,"#D23A40",batte(0));ell(-3,-52,5.2,3.6,O);ell(-3,-52,4.2,2.7,"#E9BD4A")});c.restore()}
 function tamburino(forte){if(!suoniOk()||!voceSpontaneaOk())return;tono(forte?190:150,85,.08,forte?.07:.045,"triangle");fruscio(1700,.05,forte?.05:.03)}
 /* tempi della costruzione, in secondi */
-const SOL={via:3.4,ogni:2.3,vola:.8,carica:22.6,fineCarica:28,salta:28.8,terra:29.6,marcia:30.4};
+const SOL={sale:1.5,su:2.4,via:3.4,ogni:2.3,vola:.9,carica:22.6,fineCarica:28,salta:28.8,terra:29.6,marcia:30.4},
+ /* il centro di ogni pezzo, dove va la mano */
+ POSTO_S=[[-1,-40],[2,-14],[-1,-40],[21,-34],[1,-66],[0,-86],[8,-46],[-22,-41]];
+const morbido=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+/* il banco davanti a BeBotl: lui sta dietro, su uno sgabello, e lavora con le mani davanti (BEDO 31/12/2026: prima lavorava con le braccia all'indietro) */
+function bancoDavanti(){const L=labGeo(),u=Math.min(H/92,W/105),w=L.bx1-L.bx0;if(mobOk()){const h=(G+u-L.by)/.79;mob("banco",L.bx0,G+u-h,w,h,momento()==="notte"?"sera":0);return}
+ for(const x of[L.bx0+3*k,L.bx1-6*k]){c.fillStyle="#5D4037";c.fillRect(x,L.by,2.6*k,G-L.by)}rr(L.bx0,L.by,w,3.2*k,k);c.fillStyle="#C8A06A";c.fill()}
+function sgabello(x,h){const y=G-h;for(const d of[-1,1])linea(x+d*6*k,y+k,x+d*8.5*k,G+.5*k,2.6*k,"#4A2C22"),linea(x+d*6*k,y+k,x+d*8.5*k,G+.5*k,1.7*k,"#B9803F");linea(x-7.4*k,G-h*.4,x+7.4*k,G-h*.4,1.4*k,"#8D5F2C");rr(x-10*k,y,20*k,3*k,1.4*k);c.fillStyle="#D29B55";c.fill();c.lineWidth=.6*k;c.strokeStyle="#4A2C22";c.stroke()}
 ATT.soldatino={n:"Costruisce il soldatino",dove:"casa",ok:()=>stanzaOra()==="laboratorio"&&!STZ&&(!P.soldatino||Math.random()<.2),dur:46000,
-  avvio(a){const L=labGeo();a.v={x:L.bx0+(L.bx1-L.bx0)*.49,y:L.by,f:{},n:0,ch:0,ph:0,px:0};MONDO.prossPosto=Math.max(MONDO.prossPosto,Date.now()+70000);SOLD=null;B.tx=Math.min(W-24*k,a.v.x+33*k);if(D&&conDado())D.tx=W-13*k;fumetto("Costruisco un soldatino a molla!",2.4);B.parla=8},
-  mani:a=>{const s=secondi(a),v=a.v;if(Math.abs(B.x-B.tx)>4*k||s>SOL.fineCarica)return null;if(s>SOL.carica){const w=v.ch;return[[35+(v.x+9.5*k-B.x)/k,62-(G-v.y)/k-10.5+Math.sin(w)*1.6],null]}const e=(s-SOL.via)%SOL.ogni;if(s<SOL.via)return null;return[[e<SOL.vola?12:16,e<SOL.vola?34:46],null]},
+  avvio(a){const L=labGeo(),x=L.bx0+(L.bx1-L.bx0)*.47;a.v={x,y:L.by+.6*k,bx:Math.max(24*k,x+6*k),alt:Math.max(10*k,Math.min(24*k,G-72*k)),f:{},n:0,ch:0,ph:0,px:0};MONDO.prossPosto=Math.max(MONDO.prossPosto,Date.now()+70000);SOLD=null;B.tx=a.v.bx;if(D&&conDado())D.tx=W-13*k;fumetto("Costruisco un soldatino a molla!",2.4);B.parla=8},
+  /* dove prende i pezzi (la cassetta sul banco) e dove li mette */
+  pezzo(a,s){const v=a.v,L=labGeo(),i=Math.floor((s-SOL.via)/SOL.ogni),e=(s-SOL.via)-i*SOL.ogni,q=morbido(e/SOL.vola),A=[L.bx0+(L.bx1-L.bx0)*.76,L.by-7*k],z=.275*k;if(i<0||i>7)return null;
+   const g=i<1?24:i===1?24*(1-q):0,C=POSTO_S[i],M=[v.x-C[0]*z,v.y+(C[1]+g)*z];return{i,e,q,A,M,x:A[0]+(M[0]-A[0])*q,y:A[1]+(M[1]-A[1])*q-Math.sin(q*Math.PI)*5*k}},
+  mani(a){const s=secondi(a),v=a.v;if(!v.dietro||v.giu||s>SOL.salta)return null;const R=(x,y)=>[35+(x-B.x)/k,62+(y-G-B.y)/k];
+   if(s>=SOL.carica){const w=v.ch;return[R(v.x-7.5*k,v.y-9*k),R(v.x+9*k+Math.sin(w)*.5*k,v.y-11.3*k+Math.cos(w)*2*k)]}
+   const o=s>SOL.via&&this.pezzo(a,s);if(!o)return[R(v.x-9*k,v.y-3*k),R(v.x+11*k,v.y-3*k)];const lav=o.e>SOL.vola&&o.e<SOL.ogni-.35,m=lav?Math.sin(B.t*1.5):0,tieni=[v.x-7.5*k,Math.min(v.y-3*k,o.M[1]+2*k)];
+   if(o.e>=SOL.ogni-.35){const r=morbido((o.e-SOL.ogni+.35)/.35);return[R(...tieni),R(o.M[0]+4*k+(o.A[0]-o.M[0]-4*k)*r,o.M[1]+(o.A[1]-o.M[1])*r)]}
+   return[R(tieni[0],tieni[1]+m*.4*k),R(o.x+(2+2*o.q)*k,o.y+m*1.1*k)]},
   ogni(a){const v=a.v,f=v.f,s=secondi(a),una=(n,t,g)=>{if(s>t&&!f[n]){f[n]=1;g()}};
    const n=Math.max(0,Math.min(8,Math.floor((s-SOL.via-SOL.vola)/SOL.ogni)+1));if(n>v.n){v.n=n;tono(620,1150,.07,.07,"triangle");fruscio(3200,.05,.04);luccichii(3,v.x,v.y-9*k)}
    const i=Math.floor((s-SOL.via)/SOL.ogni);if(i>=0&&i<8&&v.i!==i){v.i=i;statoEl.textContent=PEZZI_S[i]}
@@ -3833,16 +3847,22 @@ ATT.soldatino={n:"Costruisce il soldatino",dove:"casa",ok:()=>stanzaOra()==="lab
    una("g",SOL.fineCarica,()=>{statoEl.textContent="Pronto!";umore("felice",3);fumetto("È carico! Via!",1.8);B.parla=6});
    una("s",SOL.salta,()=>tono(300,760,.3,.07));una("t",SOL.terra,()=>{tamburino(1);statoEl.textContent="Il soldatino marcia"});
    una("m",SOL.marcia+3.2,()=>{B.saluta=26;fumetto("Ciao, soldatino!",2.2);B.parla=7});
-   if(v.fuori&&!f.x){f.x=1;a.inizio=Date.now()-a.dur*2}},
-  mondo(a){const v=a.v,s=secondi(a),e=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},gy=G+2*k;
+   if(v.fine&&!f.x){f.x=1;a.inizio=Date.now()-a.dur*2}},
+  dietro(a){const v=a.v,s=secondi(a);sgabello(v.bx,v.alt);bancoDavanti();
+   /* aspetta di essere arrivato, poi salta sullo sgabello dietro al banco; alla fine torna giu' davanti */
+   if(!v.ok&&s>=SOL.sale){if(Math.abs(B.x-v.bx)<3*k||(v.att=(v.att||0)+F)>600)v.ok=1;else a.inizio+=16.67*F}
+   if(!v.ok||s<SOL.sale||B.preso)return;B.volo=true;B.vy=0;B.tx=v.bx;const salto=(q,da,al)=>-(da+(al-da)*q)-Math.sin(q*Math.PI)*18*k;
+   if(v.giu){const q=Math.min(1,(s-v.giu)/.8);B.y=salto(q,v.alt,0);if(q>.45)v.dietro=0;if(q>=1){B.y=0;v.fine=1}}
+   else{const q=Math.min(1,(s-SOL.sale)/(SOL.su-SOL.sale));B.y=salto(q,0,v.alt);if(q>.5)v.dietro=1}},
+  mondo(a){const v=a.v,s=secondi(a),gy=G+2*k,z=.275*k;if(v.dietro)bancoDavanti();
    if(s<SOL.salta){if(s>SOL.carica+.7&&s<SOL.fineCarica){v.ch+=.17*F;const g=Math.floor(v.ch/.8);if(g!==v.cr){v.cr=g;tono(1900,1500,.022,.035,"square")}}
-    if(s>SOL.via)soldatino(v.x,v.y,.225*k,{d:-1,ch:v.ch,p:i=>e((s-SOL.via-i*SOL.ogni)/SOL.vola),da:()=>[(v.x-(B.x-23*k))/(.225*k),(G-28*k-v.y)/(.225*k)]});return}
-   if(s<SOL.terra){const q=(s-SOL.salta)/(SOL.terra-SOL.salta);soldatino(v.x+3*k*q,v.y+(gy-v.y)*q*q-Math.sin(q*Math.PI)*9*k,(.225+.025*q)*k,{d:-1,aria:1,ch:v.ch});return}
-   if(s<SOL.marcia){v.px=v.x+3*k;soldatino(v.px,gy,.25*k,{d:-Math.cos(Math.PI*e((s-SOL.terra-.15)/.55)),ch:v.ch});return}
-   if(v.fuori)return;const m=Math.min(1,(s-SOL.marcia)/.5);marciaSold(v,1,m);B.guarda={x:v.px,y:G-10*k,fino:Date.now()+300};soldatino(v.px,gy,.25*k,{d:1,mar:m,ph:v.ph,ch:v.ch});if(v.px>W+9*k)v.fuori=1},
-  fine(){P.soldatino={g:Date.now(),p:Date.now()+(150+Math.random()*120)*1000*fattore()};salva();episodio("soldatino");P.allegria=lim(P.allegria+6);umore("felice",3);fumetto("Ogni tanto torna a trovarci!",3);B.parla=8}};
+    if(s>SOL.via){const o=this.pezzo(a,s);B.guarda={x:(o&&o.e<SOL.vola?o.x:v.x)-14*k,y:v.y+22*k,fino:Date.now()+300};soldatino(v.x,v.y,z,{d:-1,ch:v.ch,p:i=>morbido((s-SOL.via-i*SOL.ogni)/SOL.vola),da:()=>[(v.x-o.A[0])/z,(o.A[1]-v.y)/z]})}return}
+   if(s<SOL.terra){const q=(s-SOL.salta)/(SOL.terra-SOL.salta);soldatino(v.x+3*k*q,v.y+(gy-v.y)*q*q-Math.sin(q*Math.PI)*9*k,(.275+.025*q)*k,{d:-1,aria:1,ch:v.ch});return}
+   if(s<SOL.marcia){v.px=v.x+3*k;soldatino(v.px,gy,.3*k,{d:-Math.cos(Math.PI*morbido((s-SOL.terra-.15)/.55)),ch:v.ch});return}
+   if(v.giu)return;const m=Math.min(1,(s-SOL.marcia)/.5);marciaSold(v,1,m);B.guarda={x:v.px,y:G-10*k,fino:Date.now()+300};soldatino(v.px,gy,.3*k,{d:1,mar:m,ph:v.ph,ch:v.ch});if(v.px>W+9*k)v.giu=s},
+  fine(){B.volo=false;P.soldatino={g:Date.now(),p:Date.now()+(150+Math.random()*120)*1000*fattore()};salva();episodio("soldatino");P.allegria=lim(P.allegria+6);umore("felice",3);fumetto("Ogni tanto torna a trovarci!",3);B.parla=8}};
 /* un passo di marcia: i piedi vanno d'accordo con la strada fatta, la chiavetta gira all'indietro mentre la molla si scarica */
-function marciaSold(v,d,m){v.px+=d*.235*k*F*m;const pr2=Math.floor(v.ph/Math.PI);v.ph+=.2*F*m;v.ch-=.045*F*m;if(Math.floor(v.ph/Math.PI)!==pr2)tamburino(pr2%2)}
+function marciaSold(v,d,m){v.px+=d*.28*k*F*m;const pr2=Math.floor(v.ph/Math.PI);v.ph+=.2*F*m;v.ch-=.045*F*m;if(Math.floor(v.ph/Math.PI)!==pr2)tamburino(pr2%2)}
 /* le visite: solo dopo che BeBotl l'ha costruito e solo quando non disturba */
 let SOLD=null;
 function soldLibero(){return puoChiedere()&&!PROP&&!B.testo&&!freddo()&&!bisognoOra()&&!B.chiuso&&B.umore==="normale"&&!B.trova&&!SOLD&&!(D&&D.s==="boing")}
@@ -3853,10 +3873,10 @@ function disegnaSoldatino(){const S=SOLD;if(!S)return;if(S.posto!==P.posto||S.po
   const alt=n<(S.fermo||0);S.m=Math.max(0,Math.min(1,(S.m===undefined?1:S.m)+(alt?-.12:.08)*F));marciaSold(S,S.d,S.m);
   if(!S.via&&!B.att&&!B.mossa)B.guarda={x:S.px,y:G-10*k,fino:n+300};
   if(S.detto&&!S.via&&Math.abs(S.px-B.x)<16*k){S.detto=false;if(!B.testo&&!PROP&&!B.att){B.saluta=22;fumetto(pick(["Ciao, soldatino!","Ecco il mio soldatino!","Un, due! Un, due!"]),2.2);B.parla=6}}
-  c.save();c.globalAlpha=Math.max(0,S.a);soldatino(S.px,G+2*k-(alt?Math.abs(Math.sin((S.fermo-n)/130))*2*k:0),.25*k,{d:S.d,mar:S.m,ph:S.ph,ch:S.ch});c.restore();
+  c.save();c.globalAlpha=Math.max(0,S.a);soldatino(S.px,G+2*k-(alt?Math.abs(Math.sin((S.fermo-n)/130))*2*k:0),.3*k,{d:S.d,mar:S.m,ph:S.ph,ch:S.ch});c.restore();
   if(S.d>0?S.px>W+9*k:S.px<-9*k)SOLD=null}
 /* se lo tocchi si ferma, saltella con un rullo di tamburo e riparte */
-function toccaSoldatino(x,y){const S=SOLD;if(!S||S.via||Math.abs(x-S.px)>9*k||y<G-28*k||y>G+5*k)return false;const n=Date.now();if(n>(S.fermo||0)){S.fermo=n+1300;for(let i=0;i<7;i++)setTimeout(()=>{if(SOLD===S)tamburino(i%3===0)},i*130);luccichii(6,S.px,G-20*k)}return true}
+function toccaSoldatino(x,y){const S=SOLD;if(!S||S.via||Math.abs(x-S.px)>9*k||y<G-33*k||y>G+5*k)return false;const n=Date.now();if(n>(S.fermo||0)){S.fermo=n+1300;for(let i=0;i<7;i++)setTimeout(()=>{if(SOLD===S)tamburino(i%3===0)},i*130);luccichii(6,S.px,G-20*k)}return true}
 
 // Il tempo va come sul PC: un "passo" di BeBotl = 70 millesimi di secondo, qualunque sia lo schermo (60 o 120 Hz).
 let t0=null,tPrec=null,nPasso=0,F=1;
