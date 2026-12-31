@@ -10,10 +10,10 @@ if(quale==='mangia'){
   if(pancia===20){await tocca();await w(300);ok('tocco con tanta fame',/dai/.test(await ev('B.testo||""')),await ev('italiano(B.testo||"")')+' ['+await vis()+']')}else{await ev('fumetto("Ho un po\' di fame… mi dai qualcosa?");0');await w(300)}
   await p.click('#p-si');await w(300);if(await ev('!!B.cibo')){ok('Sì: mangia subito, dov è',await dove()==='giardino/soggiorno');await calmo({posto:'giardino',pancia:20});await ev('daiCibo();0')}else ok('Sì apre il cibo',await ev('!pannello.hidden&&!cibi.hidden'));
   await ev('MONDO.prossPosto=0;MONDO.prossMeteo=0;0');await w(9000);ok('col pannello aperto non si sposta',await dove()==='giardino/soggiorno',await dove());
-  await p.click('#cibi button[data-c=pizzatl]');await w(500);ok('mangia sul prato',await ev('!!B.cibo&&P.posto==="giardino"&&!PORTA&&!VIA'),await ev('italiano(B.testo||"")'));
+  await p.click('#cibi button[data-c=pizza]');await w(500);ok('mangia sul prato',await ev('!!B.cibo&&P.posto==="giardino"&&!PORTA&&!VIA'),await ev('italiano(B.testo||"")'));
   await w(26000);ok('dopo mangiato resta sul prato',await dove()==='giardino/soggiorno',await dove());await ev('MONDO.prossPosto=Date.now()+1e10;MONDO.prossMeteo=Date.now()+1e10;0')}
  await calmo({posto:'giardino',pancia:50});await ev('vaiIn("casa");0');await w(1600);await ev('mangia("xocotl");0');await w(9000);ok('stava andando in casa: si ferma a mangiare',await dove()==='giardino/soggiorno',await dove());
- for(const st of['cucina','bagno','cameretta']){await calmo({posto:'casa',stanza:st,pancia:50});await w(300);await ev('mangia("pizzatl");0');await w(6000);ok('mangia in '+st,await dove()==='casa/'+st)}
+ for(const st of['cucina','bagno','cameretta']){await calmo({posto:'casa',stanza:st,pancia:50});await w(300);await ev('mangia("pizza");0');await w(6000);ok('mangia in '+st,await dove()==='casa/'+st)}
 }
 if(quale==='viaggi'){
  await calmo({posto:'giardino',pancia:80,energia:90,allegria:80,pulizia:90});await ev('B.ultimoTocco=Date.now()-60000;MONDO.prossPosto=0;0');await w(16000);ok('da solo cambia ancora posto',(await dove()).startsWith('casa'),await dove());

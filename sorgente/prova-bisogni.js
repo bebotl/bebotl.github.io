@@ -4,7 +4,7 @@ const inizio=async(v,posto='giardino',ora)=>{const o=await nuova(ora||'2026-12-2
 const st=ev=>ev('({t:B.testo&&italiano(B.testo),et:statoEl.textContent,b:propEl.classList.contains("su")?pSi.textContent+"|"+pNo.textContent:"",nanna:P.nanna,cura:CURA&&CURA.tipo,cibo:B.cibo&&B.cibo.k,ann:!!B.annaffia,gioco:!!B.gioco,vento:Date.now()<(MONDO.fineVento||0),pancia:Math.round(P.pancia),chiuso:!!B.chiuso})');
 const attesa=async(o,re,max=70)=>{for(let i=0;i<max;i++){const q=await st(o.ev);if(re.test(q.b))return q;await o.w(1000)}return st(o.ev)};
 const caso=async(n,v,et,bot,re,si,noo,posto)=>{for(const[b,f]of[['p-si',si],['p-no',noo]]){const o=await inizio(v,posto);await o.w(1500);const q0=await st(o.ev);if(b==='p-si')ok(n+': etichetta',q0.et===et||q0.chiuso&&/guscio/.test(q0.et),q0.et);const q=await attesa(o,bot);ok(n+': chiede',bot.test(q.b)&&re.test(q.t),q.t+' ['+q.b+']');if(F&&b==='p-si')await o.p.screenshot({path:F+'/bis-'+n+'.png'});await o.p.click('#'+b);await o.w(900);const r=await st(o.ev);ok(n+': '+q.b.split('|')[b==='p-si'?0:1],f(r),JSON.stringify(r));await o.p.close()}};
-if(fai(1))await caso('fame',{pancia:15},'Ha fame',/Pizza\|Frutta/,/pizza o la frutta/,r=>r.cibo==='pizzatl'&&r.pancia>40,r=>r.cibo==='xocotl');
+if(fai(1))await caso('fame',{pancia:15},'Ha fame',/Pizza\|Frutta/,/pizza o la frutta/,r=>r.cibo==='pizza'&&r.pancia>40,r=>r.cibo==='xocotl');
 if(fai(2))await caso('sonno',{energia:20},'È stanco',/Nanna\|Vento/,/nanna o mi porti al vento/,r=>r.nanna,r=>r.vento);
 if(fai(3))await caso('sporco',{pulizia:20},'È sporco',/Bagno\|Dopo/,/sporco/,r=>r.cura==='lava',r=>/dopo|aspetto/.test(r.t),'casa');
 if(fai(4))await caso('solo',{allegria:20},'Si sente solo',/Coccola\|Giochiamo/,/coccola o giochiamo/,r=>r.cura==='coccole',r=>r.gioco);
